@@ -133,3 +133,53 @@
     </section>
   </div>
 </template>
+
+<style scoped>
+  .tickets-detail-btn {
+    margin-left: auto;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 0.375rem;
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.16));
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .tickets-detail-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .tickets-detail-box {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
+    background: rgba(0, 0, 0, 0.18);
+  }
+  .tickets-detail-msg {
+    margin: 0;
+    white-space: pre-wrap;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .tickets-diag {
+    margin-top: 0.75rem;
+  }
+  .tickets-diag summary {
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .tickets-diag pre {
+    margin: 0.5rem 0 0;
+    padding: 0.75rem;
+    max-height: 20rem;
+    overflow: auto;
+    border-radius: 0.375rem;
+    background: rgba(0, 0, 0, 0.35);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+</style>
