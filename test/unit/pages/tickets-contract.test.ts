@@ -144,7 +144,9 @@ describe('ticket pages with real API response shapes', () => {
     const detail = await useTicketsApi().getTriageDetail('triage-uuid')
     expect(detail.diagnostics).toEqual({ ok: true })
     expect(
-      fetchMock.mock.calls.some((c) => String(c[0]).endsWith('/v1/tickets/admin/triage/triage-uuid')),
+      fetchMock.mock.calls.some((c) =>
+        String(c[0]).endsWith('/v1/tickets/admin/triage/triage-uuid'),
+      ),
     ).toBe(true)
   })
 })

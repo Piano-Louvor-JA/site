@@ -145,7 +145,9 @@
     background: transparent;
     color: inherit;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
   }
   .tickets-detail-btn:hover {
     background: rgba(255, 255, 255, 0.06);
