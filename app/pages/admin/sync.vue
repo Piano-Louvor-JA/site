@@ -76,7 +76,9 @@
         if (!pollTimer) startPolling()
       } else {
         stopPolling()
-        conflictMsg.value = ''
+        // não limpar conflictMsg aqui: o caminho 409 recarrega o status
+        // (que pode estar running ou não) e o aviso deve permanecer até
+        // o próximo trigger explícito (handleSync limpa no início).
       }
     } catch (e: unknown) {
       errorMsg.value = e instanceof Error ? e.message : 'Erro ao consultar status'
@@ -137,89 +139,87 @@
 </script>
 
 <template>
-  <div class="admin-sync">
-    <header class="admin-sync__header">
-      <div>
-        <h1>Sincronização do Catálogo</h1>
-        <p class="admin-sync__subtitle">
-          Dispare manualmente a sincronização do catálogo upstream (api.louvorja.com.br) para a API
-          de produção.
-        </p>
-      </div>
-      <button
-        v-if="isAuthenticated"
-        type="button"
-        class="btn-sync"
-        :disabled="isRunning || triggering"
-        @click="handleSync"
-      >
-        <i class="ti ti-refresh" :class="{ spin: isRunning || triggering }" aria-hidden="true" />
-        <span>{{ isRunning ? 'Sincronizando…' : 'Sincronizar catálogo' }}</span>
-      </button>
+  <div class="admin-content">
+    <header class="admin-content__header">
+      <h1><i class="ti ti-refresh" aria-hidden="true" /> Sync do Catálogo</h1>
+      <nav class="admin-content__nav">
+        <button
+          type="button"
+          data-testid="sync-trigger"
+          :disabled="!isAuthenticated || isRunning || triggering"
+          @click="handleSync"
+        >
+          <i class="ti ti-player-play" aria-hidden="true" />
+          <span>{{ isRunning || triggering ? 'Sincronizando…' : 'Sincronizar' }}</span>
+        </button>
+        <button v-if="isAuthenticated" type="button" :disabled="loadingStatus" @click="loadStatus">
+          <i class="ti ti-rotate" aria-hidden="true" />
+          <span>Atualizar</span>
+        </button>
+      </nav>
     </header>
 
-    <section v-if="!isAuthenticated" class="sync-card sync-card--login">
-      <h2>Autenticação da API Piano</h2>
-      <p>Entre com sua conta admin da API para gerenciar a sincronização.</p>
-      <form class="login-form" @submit.prevent="handleLogin">
+    <p class="hint">
+      Dispara a sincronização do catálogo upstream (api.louvorja.com.br) para a API de produção.
+    </p>
+
+    <p v-if="conflictMsg" class="admin-content__msg warn" data-testid="sync-conflict">
+      {{ conflictMsg }}
+    </p>
+    <p v-if="errorMsg" class="admin-content__msg" data-testid="sync-error">
+      {{ errorMsg }}
+    </p>
+
+    <section v-if="!isAuthenticated" class="admin-content__login">
+      <h2><i class="ti ti-key" aria-hidden="true" /> Autenticação da API Piano</h2>
+      <p class="hint">Entre com sua conta admin da API para gerenciar a sincronização.</p>
+      <form @submit.prevent="handleLogin">
         <input v-model="loginEmail" type="email" placeholder="E-mail" required />
         <input v-model="loginPassword" type="password" placeholder="Senha" required />
-        <button type="submit" :disabled="loginLoading">
+        <button type="submit" class="submit-btn" :disabled="loginLoading">
           {{ loginLoading ? 'Entrando…' : 'Entrar' }}
         </button>
-        <p v-if="loginError" class="msg-error">
+        <p v-if="loginError" class="error">
           {{ loginError }}
         </p>
       </form>
     </section>
 
     <template v-else>
-      <div v-if="conflictMsg" class="banner banner--warn" role="status">
-        {{ conflictMsg }}
-      </div>
-      <div v-if="errorMsg" class="banner banner--error" role="alert">
-        {{ errorMsg }}
-      </div>
+      <section class="admin-content__panel" aria-label="Status atual">
+        <h2><i class="ti ti-activity" aria-hidden="true" /> Último Run</h2>
 
-      <section class="sync-card" aria-label="Status atual">
-        <div class="sync-card__top">
-          <h2>Último Run</h2>
-          <button type="button" class="btn-ghost" :disabled="loadingStatus" @click="loadStatus">
-            Atualizar
-          </button>
-        </div>
+        <p v-if="!current" class="hint">Nenhuma sincronização registrada ainda.</p>
 
-        <p v-if="!current" class="muted">Nenhuma sincronização registrada ainda.</p>
-
-        <div v-else class="status-box" :class="`status-box--${current.status}`">
-          <div class="status-box__row">
+        <div v-else class="run" :class="`run--${current.status}`">
+          <div class="run__row">
             <strong>#{{ current.run_id }}</strong>
-            <span class="badge">{{ current.status }}</span>
-            <span v-if="current.phase" class="muted">Fase: {{ current.phase }}</span>
-            <span class="muted">Por: {{ current.started_by ?? current.trigger }}</span>
-            <span class="muted">Início: {{ formatDateTime(current.started_at) }}</span>
+            <span class="run__badge">{{ current.status }}</span>
+            <span class="muted">origem: {{ current.trigger }}</span>
+            <span class="muted">fase: {{ current.phase ?? '—' }}</span>
+            <span class="muted">por: {{ current.started_by ?? '—' }}</span>
+            <span class="muted">início: {{ formatDateTime(current.started_at) }}</span>
+            <span class="muted">fim: {{ formatDateTime(current.finished_at) }}</span>
           </div>
 
-          <div v-if="current.result" class="counters">
-            <span>Requests: {{ current.result.requests ?? 0 }}</span>
-            <span>Aplicado: {{ current.result.applied ? 'Sim' : 'Não (warm)' }}</span>
-            <span
-              >Mídia: {{ current.result.media_downloaded ?? 0 }} ok /
-              {{ current.result.media_skip ?? 0 }} skip /
-              {{ current.result.media_fail ?? 0 }} fail</span
-            >
+          <div v-if="current.result" class="run__counters">
+            <span>requests: {{ current.result.requests ?? 0 }}</span>
+            <span>aplicado: {{ current.result.applied ? 'sim' : 'não (warm)' }}</span>
+            <span>mídia ok: {{ current.result.media_downloaded ?? 0 }}</span>
+            <span>skip: {{ current.result.media_skip ?? 0 }}</span>
+            <span>fail: {{ current.result.media_fail ?? 0 }}</span>
           </div>
 
-          <p v-if="current.error" class="msg-error">
+          <p v-if="current.error" class="error">
             {{ current.error }}
           </p>
         </div>
       </section>
 
-      <section class="sync-card" aria-label="Histórico">
-        <h2>Histórico recente</h2>
-        <p v-if="!history.length" class="muted">Sem histórico.</p>
-        <table v-else class="history-table">
+      <section class="admin-content__panel" aria-label="Histórico">
+        <h2><i class="ti ti-history" aria-hidden="true" /> Histórico recente</h2>
+        <p v-if="!history.length" class="hint">Sem histórico.</p>
+        <table v-else class="run-table">
           <thead>
             <tr>
               <th>ID</th>
@@ -247,129 +247,262 @@
 </template>
 
 <style scoped lang="scss">
-  .admin-sync {
+  .admin-content__header {
     display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .admin-sync__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
   }
-  .admin-sync__subtitle {
-    opacity: 0.75;
-    margin-top: 0.25rem;
-  }
-  .btn-sync {
-    display: inline-flex;
+
+  .admin-content__header h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    display: flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.65rem 1.2rem;
-    border-radius: 0.5rem;
-    border: none;
-    background: var(--accent, #2563eb);
+  }
+
+  .admin-content__header h1 i {
+    color: var(--piano-cyan);
+  }
+
+  .admin-content__nav {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+
+  .admin-content__nav button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid #353534;
+    border-radius: 8px;
+    background: #1e1e1e;
+    color: var(--piano-text-on-dark-secondary, rgba(255, 255, 255, 0.85));
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+
+  .admin-content__nav button:hover:not(:disabled) {
+    border-color: var(--piano-cyan);
+  }
+
+  .admin-content__nav button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .hint {
+    font-size: 0.85rem;
+    color: var(--piano-text-on-dark-muted, rgba(255, 255, 255, 0.7));
+    margin: 0 0 1.25rem;
+  }
+
+  .admin-content__msg {
+    width: 100%;
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .admin-content__msg.warn {
+    background: rgba(234, 179, 8, 0.12);
+    border-color: rgba(234, 179, 8, 0.4);
+    color: #fde68a;
+  }
+
+  /* ---------- login ---------- */
+  .admin-content__login {
+    background: #1e1e1e;
+    border: 1px solid #353534;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 26rem;
+    margin: 3rem auto;
+  }
+
+  .admin-content__login h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .admin-content__login h2 i {
+    color: var(--piano-cyan);
+  }
+
+  .admin-content__login form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .admin-content__login .error {
+    color: #fca5a5;
+    font-size: 0.85rem;
+  }
+
+  .admin-content__login .submit-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--piano-accent);
+    border-radius: 8px;
+    background: var(--piano-accent);
     color: #fff;
     font-weight: 600;
     cursor: pointer;
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
   }
-  .btn-ghost {
-    padding: 0.35rem 0.75rem;
-    border-radius: 0.375rem;
-    border: 1px solid currentColor;
-    background: transparent;
-    cursor: pointer;
+
+  .admin-content__login .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
-  .sync-card {
-    padding: 1.25rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(128, 128, 128, 0.25);
-  }
-  .sync-card__top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.75rem;
-  }
-  .login-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    max-width: 320px;
-    margin-top: 0.75rem;
-    input {
-      padding: 0.5rem 0.75rem;
-      border-radius: 0.375rem;
-      border: 1px solid rgba(128, 128, 128, 0.4);
-    }
-  }
-  .banner {
-    padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
-    font-weight: 500;
-    &--warn {
-      background: rgba(234, 179, 8, 0.15);
-      border: 1px solid #eab308;
-    }
-    &--error {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid #ef4444;
-    }
-  }
-  .status-box {
-    padding: 0.75rem;
-    border-radius: 0.5rem;
-    border-left: 4px solid currentColor;
-    &--completed {
-      border-color: #22c55e;
-    }
-    &--failed {
-      border-color: #ef4444;
-    }
-    &--running {
-      border-color: #3b82f6;
-    }
-  }
-  .status-box__row,
-  .counters {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .counters {
-    margin-top: 0.5rem;
+
+  /* ---------- inputs ---------- */
+  input,
+  select,
+  textarea {
+    background: #131313;
+    border: 1px solid #353534;
+    border-radius: 8px;
+    color: var(--piano-text-on-dark, #fff);
+    padding: 0.5rem 0.75rem;
+    font: inherit;
     font-size: 0.9rem;
+    transition: border-color 0.15s;
   }
-  .history-table {
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--piano-cyan);
+  }
+
+  /* ---------- panels ---------- */
+  .admin-content__panel {
+    background: #1e1e1e;
+    border: 1px solid #353534;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .admin-content__panel h2 {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .admin-content__panel h2 i {
+    color: var(--piano-cyan);
+  }
+
+  .run {
+    border-left: 3px solid #353534;
+    padding: 0.75rem 1rem;
+    background: #131313;
+    border-radius: 8px;
+  }
+
+  .run--completed {
+    border-left-color: #22c55e;
+  }
+  .run--failed {
+    border-left-color: #ef4444;
+  }
+  .run--running {
+    border-left-color: var(--piano-cyan);
+  }
+
+  .run__row,
+  .run__counters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+    font-size: 0.85rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .run__row strong {
+    font-size: 1rem;
+  }
+
+  .run__badge {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .run--completed .run__badge {
+    color: #86efac;
+  }
+  .run--failed .run__badge {
+    color: #fca5a5;
+  }
+  .run--running .run__badge {
+    color: var(--piano-cyan);
+  }
+
+  .run__counters {
+    opacity: 0.85;
+  }
+
+  .muted {
+    color: var(--piano-text-on-dark-muted, rgba(255, 255, 255, 0.7));
+  }
+
+  .error {
+    color: #fca5a5;
+    font-size: 0.85rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .run-table {
     width: 100%;
     border-collapse: collapse;
-    th,
-    td {
-      text-align: left;
-      padding: 0.5rem;
-      border-bottom: 1px solid rgba(128, 128, 128, 0.2);
-    }
+    font-size: 0.85rem;
   }
-  .muted {
-    opacity: 0.7;
+
+  .run-table th,
+  .run-table td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid #353534;
   }
-  .msg-error {
-    color: #ef4444;
-    margin-top: 0.5rem;
+
+  .run-table th {
+    color: var(--piano-text-on-dark-muted, rgba(255, 255, 255, 0.7));
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
   }
-  .spin {
-    animation: spin 1s linear infinite;
-  }
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
+
+  .run-table tr:last-child td {
+    border-bottom: none;
   }
 </style>
