@@ -14,6 +14,7 @@
     { to: '/admin/comunidade', label: 'Comunidade', icon: 'ti-users-group' },
     { to: '/admin/gestao', label: 'Gestão', icon: 'ti-settings' },
     { to: '/admin/newsletter', label: 'Newsletter', icon: 'ti-mail' },
+    { to: '/admin/tickets', label: 'Tickets', icon: 'ti-ticket' },
   ] as const
 </script>
 

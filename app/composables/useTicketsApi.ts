@@ -101,6 +101,14 @@ export function useTicketsApi(opts: { getToken?: GetToken } = {}) {
     postMessage: (id: string, body: string) =>
       request<{ id: string }>(`${ticketPath(id)}/messages`, 'POST', { body, visibility: 'public' }),
     listIntake: () => request<{ data: IntakeItem[] }>('/admin/triage'),
+    getTriageDetail: (id: string) =>
+      request<
+        IntakeItem & {
+          requester_email: string
+          message: string
+          diagnostics: Record<string, unknown> | null
+        }
+      >(`/admin/triage/${encodeURIComponent(id)}`),
     triageIntake: (id: string, input: { tenant_id: string; note?: string }) =>
       request<{ ticket_id: string }>(
         `/admin/triage/${encodeURIComponent(id)}/convert`,

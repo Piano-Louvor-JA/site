@@ -15,6 +15,25 @@
   const loading = ref(true)
   const error = ref('')
   const triageTenant = ref<Record<string, string>>({})
+  const selectedDetail = ref<{
+    id: string
+    message: string
+    diagnostics: Record<string, unknown> | null
+  } | null>(null)
+
+  async function openDetail(id: string) {
+    if (selectedDetail.value?.id === id) {
+      selectedDetail.value = null
+      return
+    }
+    error.value = ''
+    try {
+      const d = await api.getTriageDetail(id)
+      selectedDetail.value = { id: d.id, message: d.message, diagnostics: d.diagnostics }
+    } catch (e) {
+      error.value = e instanceof Error ? e.message : t('tickets.error.api')
+    }
+  }
 
   async function load() {
     loading.value = true
@@ -70,6 +89,16 @@
             <span class="tickets-ref">{{ it.protocol }}</span>
             <span>{{ it.subject }} — {{ it.requester_name }}</span>
             <span class="tickets-badge" :data-status="it.status">{{ it.status }}</span>
+            <button type="button" class="tickets-detail-btn" @click="openDetail(it.id)">
+              {{ selectedDetail?.id === it.id ? 'Fechar' : 'Detalhes' }}
+            </button>
+          </div>
+          <div v-if="selectedDetail?.id === it.id" class="tickets-detail-box">
+            <p class="tickets-detail-msg">{{ selectedDetail.message }}</p>
+            <details v-if="selectedDetail.diagnostics" class="tickets-diag">
+              <summary>Diagnóstico</summary>
+              <pre>{{ JSON.stringify(selectedDetail.diagnostics, null, 2) }}</pre>
+            </details>
           </div>
           <form
             v-if="it.status === 'new' || it.status === 'in_review'"
