@@ -89,7 +89,8 @@
             <div class="tickets-card__head">
               <span class="tickets-ref">{{ it.protocol }}</span>
               <span class="tickets-card__subject"
-                >{{ it.subject }} <span class="tickets-card__who">· {{ it.requester_name }}</span></span
+                >{{ it.subject }}
+                <span class="tickets-card__who">· {{ it.requester_name }}</span></span
               >
               <span class="tickets-badge" :data-status="it.status">{{ it.status }}</span>
               <button type="button" class="tickets-detail-btn" @click="openDetail(it.id)">
