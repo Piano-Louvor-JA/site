@@ -97,6 +97,18 @@ describe('S1 /login (AC1b, AC12)', () => {
 })
 
 describe('S2 /perfil (AC10, AC12)', () => {
+  it('exibe erros de gravação mesmo depois de carregar o perfil', async () => {
+    getMeMock.mockResolvedValueOnce({ name: 'Membro', status: 'pendente' })
+    patchMeMock.mockRejectedValueOnce(new Error('Falha ao salvar'))
+    const { default: PerfilPage } = await import('~/pages/perfil.vue')
+    const w = await mountPage(PerfilPage)
+    await flushPromises()
+    await w.find('form').trigger('submit')
+    await flushPromises()
+    expect(w.find('[data-testid="profile-error"]').text()).toContain('Falha ao salvar')
+    expect(w.find('[data-testid="profile-name"]').exists()).toBe(true)
+  })
+
   it('mostra status revisao + review_note e salva whitelist', async () => {
     getMeMock.mockResolvedValueOnce({
       name: 'Gaviao',

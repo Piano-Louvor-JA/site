@@ -112,6 +112,9 @@
     </p>
 
     <template v-else>
+      <p v-if="errorMsg" role="alert" data-testid="profile-error">
+        {{ errorMsg }}
+      </p>
       <p
         v-if="statusLabel"
         class="member-profile__status"
