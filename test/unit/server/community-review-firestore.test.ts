@@ -90,6 +90,7 @@ process.env.NUXT_PUBLIC_WHATSAPP_URL = 'https://chat.whatsapp.com/test'
 // Firestore mock — handler importa 'firebase-admin/firestore' explicitamente
 const fsState = vi.hoisted(() => ({
   docExists: true,
+  existingData: { gm: true } as Record<string, unknown>,
   setCalls: [] as Array<{ id: string; data: Record<string, unknown>; opts: unknown }>,
   getThenSet: [] as string[],
   failSet: false,
@@ -97,7 +98,7 @@ const fsState = vi.hoisted(() => ({
 
 const mockDocRef: { __id: string; get: ReturnType<typeof vi.fn>; set: ReturnType<typeof vi.fn> } = {
   __id: '',
-  get: vi.fn(async () => ({ exists: fsState.docExists })),
+  get: vi.fn(async () => ({ exists: fsState.docExists, data: () => fsState.existingData })),
   set: vi.fn(async (data: Record<string, unknown>, opts: unknown) => {
     if (fsState.failSet) throw new Error('firestore down')
     fsState.setCalls.push({ id: mockDocRef.__id, data, opts })
@@ -137,6 +138,7 @@ beforeEach(() => {
   sheetState.putOk = true
   sheetState.putCalls = []
   fsState.docExists = true
+  fsState.existingData = { gm: true }
   fsState.setCalls = []
   fsState.getThenSet = []
   fsState.failSet = false
@@ -154,7 +156,7 @@ describe('SPEC piano-admin-comunidade-aprovacao — ponte sheet→Firestore', ()
     expect(call.id).toBe('members/garciajeydson@gmail.com')
     expect(call.data.status).toBe('aprovado')
     expect(call.data.tenant_id).toBe('pianolouvorja')
-    expect(call.data.gm).toBe(false)
+    expect(call.data).not.toHaveProperty('gm')
     expect(call.data.name).toBe('Jeydson')
     expect(call.data.bio).toBe('bio do testador')
     expect(call.data.avatar_url).toBe('https://avatar.example/j.png')
@@ -175,6 +177,7 @@ describe('SPEC piano-admin-comunidade-aprovacao — ponte sheet→Firestore', ()
     fsState.docExists = false
     await handler({})
     const data = fsState.setCalls[0]!.data
+    expect(data.gm).toBe(false)
     expect(data.since).toEqual({ __timestamp: 'now' })
     expect(data.created_at).toEqual({ __timestamp: 'now' })
   })
@@ -233,5 +236,10 @@ describe('SPEC piano-admin-comunidade-aprovacao — ponte sheet→Firestore', ()
     await handler({})
     expect(mockDb.collection).not.toHaveBeenCalled()
     expect(fsState.setCalls.length).toBe(0)
+  })
+  it('moderação preserva a permissão GM de um membro existente', async () => {
+    fsState.existingData = { gm: true }
+    await handler({})
+    expect(fsState.setCalls[0]!.data).not.toHaveProperty('gm')
   })
 })

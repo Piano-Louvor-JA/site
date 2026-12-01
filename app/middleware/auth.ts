@@ -24,4 +24,14 @@ export default defineNuxtRouteMiddleware(async (to) => {
   if (!user.value) {
     return navigateTo('/admin/login')
   }
+
+  // Uma sessão de membro não concede acesso administrativo.
+  try {
+    const token = await user.value.getIdToken()
+    await $fetch('/api/auth/verify', {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+  } catch {
+    return navigateTo('/')
+  }
 })

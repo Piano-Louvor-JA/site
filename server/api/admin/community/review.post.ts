@@ -150,12 +150,12 @@ export default defineEventHandler(async (event) => {
         // arrayUnion preserva roles existentes (AC2/AC3 — idempotente)
         roles: FieldValue.arrayUnion(tab === 'testadores' ? 'tester' : 'dev'),
         status: novoStatus,
-        gm: false,
         updated_at: Timestamp.now(),
       }
       // doc novo → cria since/created_at; existente → preserva (AC2, merge)
       const snap = await ref.get()
       if (!snap.exists) {
+        data.gm = false
         data.since = Timestamp.now()
         data.created_at = Timestamp.now()
       }
