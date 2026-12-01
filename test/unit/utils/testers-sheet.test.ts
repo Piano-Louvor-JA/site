@@ -164,13 +164,30 @@ describe('normalizeTesterRow', () => {
 
   it('fallback de avatar é sempre neutro em gênero (sem 1f468/1f469/1f977)', () => {
     const nomes = [
-      'Willen', 'Angelita', 'Felipe', 'Filipe', 'Jeydson', 'Mateus',
-      'Natan', 'Thayson', 'Rafael', 'Ezequias', 'Ana', 'Bruno', 'Carla',
-      'João', 'Maria', 'Pedro', 'Lucas', 'Marina',
+      'Willen',
+      'Angelita',
+      'Felipe',
+      'Filipe',
+      'Jeydson',
+      'Mateus',
+      'Natan',
+      'Thayson',
+      'Rafael',
+      'Ezequias',
+      'Ana',
+      'Bruno',
+      'Carla',
+      'João',
+      'Maria',
+      'Pedro',
+      'Lucas',
+      'Marina',
     ]
     for (const nome of nomes) {
       const p = normalizeTesterProfileRow({ nome, ativo: 'sim' }, 0)
-      expect(p.avatar).toMatch(/^https:\/\/cdn\.jsdelivr\.net\/gh\/twitter\/twemoji@14\.0\.2\/assets\/svg\/1f9d1-200d-1f/)
+      expect(p.avatar).toMatch(
+        /^https:\/\/cdn\.jsdelivr\.net\/gh\/twitter\/twemoji@14\.0\.2\/assets\/svg\/1f9d1-200d-1f/,
+      )
       expect(p.avatar).not.toMatch(/1f468|1f469|1f977/)
     }
   })
