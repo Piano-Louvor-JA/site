@@ -11,6 +11,9 @@ vi.stubGlobal('defineNuxtRouteMiddleware', (fn: (to: unknown) => unknown) => fn)
 // Mock useFirebaseAuth with controllable user/loading
 const mockUser = ref<unknown>(null)
 const mockLoading = ref(false)
+const mockGetIdToken = vi.fn(async () => 'id-token')
+const mockFetch = vi.fn(async () => ({ authenticated: true, uid: '123' }))
+vi.stubGlobal('$fetch', mockFetch)
 
 vi.stubGlobal('useFirebaseAuth', () => ({
   user: mockUser,
@@ -24,6 +27,8 @@ describe('auth middleware', () => {
     vi.clearAllMocks()
     mockUser.value = null
     mockLoading.value = false
+    mockFetch.mockResolvedValue({ authenticated: true, uid: '123' })
+    mockGetIdToken.mockResolvedValue('id-token')
   })
 
   it('redirects to login when user is null and not loading', async () => {
@@ -36,7 +41,7 @@ describe('auth middleware', () => {
   })
 
   it('does not redirect when user is authenticated', async () => {
-    mockUser.value = { uid: '123', email: 'admin@test.com' }
+    mockUser.value = { uid: '123', email: 'admin@test.com', getIdToken: mockGetIdToken }
 
     const result = await middleware({ path: '/admin' } as never)
     expect(mockNavigateTo).not.toHaveBeenCalled()
@@ -67,12 +72,25 @@ describe('auth middleware', () => {
 
     // Resolve loading + set user after 150ms
     setTimeout(() => {
-      mockUser.value = { uid: '123' }
+      mockUser.value = { uid: '123', getIdToken: mockGetIdToken }
       mockLoading.value = false
     }, 150)
 
     const result = await middleware({ path: '/admin' } as never)
     expect(mockNavigateTo).not.toHaveBeenCalled()
     expect(result).toBeUndefined()
+  })
+  it('membro autenticado sem GM não entra no painel', async () => {
+    mockUser.value = { uid: 'member', getIdToken: mockGetIdToken }
+    mockFetch.mockRejectedValueOnce(Object.assign(new Error('Forbidden'), { statusCode: 403 }))
+    await middleware({ path: '/admin' } as never)
+    expect(mockNavigateTo).toHaveBeenCalledWith('/')
+  })
+
+  it('indisponibilidade da autorização não libera o painel', async () => {
+    mockUser.value = { uid: 'member', getIdToken: mockGetIdToken }
+    mockFetch.mockRejectedValueOnce(Object.assign(new Error('Unavailable'), { statusCode: 503 }))
+    await middleware({ path: '/admin' } as never)
+    expect(mockNavigateTo).toHaveBeenCalledWith('/')
   })
 })

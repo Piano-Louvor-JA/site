@@ -178,7 +178,7 @@ describe('SPEC piano-admin-comunidade-aprovacao — ponte sheet→Firestore', ()
     expect(call.id).toBe('members/garciajeydson@gmail.com')
     expect(call.data.status).toBe('aprovado')
     expect(call.data.tenant_id).toBe('pianolouvorja')
-    expect(call.data.gm).toBe(false)
+    expect(call.data).not.toHaveProperty('gm')
     expect(call.data.name).toBe('Jeydson')
     expect(call.data.bio).toBe('bio do testador')
     expect(call.data.avatar_url).toBe('https://avatar.example/j.png')
@@ -199,6 +199,7 @@ describe('SPEC piano-admin-comunidade-aprovacao — ponte sheet→Firestore', ()
     fsState.docExists = false
     await handler({})
     const data = fsState.setCalls[0]!.data
+    expect(data.gm).toBe(false)
     expect(data.since).toEqual({ __timestamp: 'now' })
     expect(data.created_at).toEqual({ __timestamp: 'now' })
   })
@@ -257,6 +258,11 @@ describe('SPEC piano-admin-comunidade-aprovacao — ponte sheet→Firestore', ()
     await handler({})
     expect(mockDb.collection).not.toHaveBeenCalled()
     expect(fsState.setCalls.length).toBe(0)
+  })
+  it('moderação preserva a permissão GM de um membro existente', async () => {
+    fsState.existingDoc = { gm: true }
+    await handler({})
+    expect(fsState.setCalls[0]!.data).not.toHaveProperty('gm')
   })
 })
 
