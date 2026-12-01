@@ -30,6 +30,7 @@ vi.mock('~/composables/useMemberApi', () => ({
 
 const loginMock = vi.fn()
 const googleMock = vi.fn()
+const logoutMock = vi.fn(async (_redirect?: string) => undefined)
 const userRef = { value: null as null | { email: string } }
 
 const getMeMock = mocks.getMe
@@ -41,6 +42,7 @@ vi.stubGlobal('useFirebaseAuth', () => ({
   user: userRef,
   login: loginMock,
   googleLogin: googleMock,
+  logout: logoutMock,
   sendPasswordReset: vi.fn(),
 }))
 vi.stubGlobal('useMemberApi', () => ({
@@ -157,6 +159,18 @@ describe('S3 /minha-area (AC6)', () => {
     w = await mountPage(AreaPage)
     await flushPromises()
     expect(w.find('[data-testid="member-area-comum"]').exists()).toBe(true)
+  })
+})
+
+describe('saída da área de membro', () => {
+  it('Sair encerra a sessão e retorna ao login de membro', async () => {
+    getMeMock.mockResolvedValueOnce({ roles: [], status: 'aprovado' })
+    userRef.value = { email: 'member@example.test' }
+    const { default: AreaPage } = await import('~/pages/minha-area.vue')
+    const wrapper = await mountPage(AreaPage)
+    await flushPromises()
+    await wrapper.find('[data-testid="member-area-logout-link"]').trigger('click')
+    expect(logoutMock).toHaveBeenCalledWith('/login')
   })
 })
 

@@ -15,6 +15,7 @@
   })
 
   const { getMe } = useMemberApi()
+  const { logout } = useFirebaseAuth()
 
   const roles = ref<string[]>([])
   const status = ref('')
@@ -96,7 +97,9 @@
 
       <nav class="member-area__nav">
         <NuxtLink to="/perfil" data-testid="member-area-profile-link">Meu perfil</NuxtLink>
-        <a href="/login" data-testid="member-area-logout-link">Sair</a>
+        <button type="button" data-testid="member-area-logout-link" @click="logout('/login')">
+          Sair
+        </button>
       </nav>
     </template>
   </div>

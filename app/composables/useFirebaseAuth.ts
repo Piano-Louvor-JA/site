@@ -78,11 +78,12 @@ export function useFirebaseAuth() {
     }
   }
 
-  async function logout() {
+  async function logout(redirectTo: string | Event = '/admin/login') {
     if (!auth) return
     await signOut(auth)
     user.value = null
-    await navigateTo('/admin/login')
+    // @click=logout nas telas admin entrega MouseEvent, não um destino.
+    await navigateTo(typeof redirectTo === 'string' ? redirectTo : '/admin/login')
   }
 
   async function getToken(): Promise<string | null> {
