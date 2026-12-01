@@ -131,13 +131,12 @@ export interface SheetTester {
   inactive: boolean
 }
 
-/** Emoji default quando o testador não informa avatar ( deterministic por nome). */
+/** Emoji default quando o testador não informa avatar (determinístico por nome).
+ *  SEMPRE neutro em gênero (1f9d1 = "pessoa") — nunca atribuir aparência
+ *  de homem/mulher aleatoriamente (Willen/Angelita, 2026-12). */
 const AVATAR_EMOJIS = [
-  '1f977', // 🥻 -> usa raccoon-like; fallback visual ok
   '1f9d1-200d-1f4bb', // pessoa no computador
   '1f9d1-200d-1f3eb', // pessoa professora
-  '1f469-200d-1f4bb', // mulher no computador
-  '1f468-200d-1f4bb', // homem no computador
   '1f9d1-200d-1f52c', // pessoa cientista
 ]
 
