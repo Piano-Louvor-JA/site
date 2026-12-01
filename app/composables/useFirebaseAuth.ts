@@ -5,6 +5,8 @@ import {
   verifyPasswordResetCode,
   signOut,
   onAuthStateChanged,
+  GoogleAuthProvider,
+  signInWithPopup,
   type User,
 } from 'firebase/auth'
 
@@ -88,5 +90,32 @@ export function useFirebaseAuth() {
     return await user.value.getIdToken()
   }
 
-  return { user, loading, error, login, sendPasswordReset, resetPassword, logout, getToken }
+  /**
+   * SPEC área de membro v1.0.0 F1 (A+C): login Google na mesma conta
+   * (mesmo e-mail = mesmo members/{email}).
+   */
+  async function googleLogin() {
+    error.value = null
+    if (!auth) throw new Error('Firebase not initialized')
+    try {
+      const provider = new GoogleAuthProvider()
+      const cred = await signInWithPopup(auth, provider)
+      user.value = cred.user
+    } catch (e) {
+      error.value = (e as Error).message
+      throw e
+    }
+  }
+
+  return {
+    user,
+    loading,
+    error,
+    login,
+    sendPasswordReset,
+    resetPassword,
+    logout,
+    getToken,
+    googleLogin,
+  }
 }

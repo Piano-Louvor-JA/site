@@ -70,10 +70,16 @@ const bodyState = vi.hoisted(() => ({
   tab: 'testadores' as string,
   row: 2 as number,
   acao: 'aprovar' as string,
+  note: undefined as string | undefined,
 }))
 vi.stubGlobal(
   'readBody',
-  vi.fn(async () => ({ tab: bodyState.tab, row: bodyState.row, acao: bodyState.acao })),
+  vi.fn(async () => ({
+    tab: bodyState.tab,
+    row: bodyState.row,
+    acao: bodyState.acao,
+    note: bodyState.note,
+  })),
 )
 
 vi.stubGlobal(
@@ -90,6 +96,7 @@ process.env.NUXT_PUBLIC_WHATSAPP_URL = 'https://chat.whatsapp.com/test'
 // Firestore mock — handler importa 'firebase-admin/firestore' explicitamente
 const fsState = vi.hoisted(() => ({
   docExists: true,
+  existingDoc: null as Record<string, unknown> | null,
   setCalls: [] as Array<{ id: string; data: Record<string, unknown>; opts: unknown }>,
   getThenSet: [] as string[],
   failSet: false,
@@ -97,7 +104,7 @@ const fsState = vi.hoisted(() => ({
 
 const mockDocRef: { __id: string; get: ReturnType<typeof vi.fn>; set: ReturnType<typeof vi.fn> } = {
   __id: '',
-  get: vi.fn(async () => ({ exists: fsState.docExists })),
+  get: vi.fn(async () => ({ exists: fsState.docExists, data: () => fsState.existingDoc ?? {} })),
   set: vi.fn(async (data: Record<string, unknown>, opts: unknown) => {
     if (fsState.failSet) throw new Error('firestore down')
     fsState.setCalls.push({ id: mockDocRef.__id, data, opts })
@@ -118,6 +125,7 @@ vi.mock('firebase-admin/firestore', () => ({
   getFirestore: () => mockDb,
   FieldValue: {
     arrayUnion: (r: string) => ({ __arrayUnion: r }),
+    delete: () => ({ __delete: true }),
   },
   Timestamp: {
     now: () => ({ __timestamp: 'now' }),
@@ -136,13 +144,29 @@ beforeEach(() => {
   vi.clearAllMocks()
   sheetState.putOk = true
   sheetState.putCalls = []
+  sheetState.row = [
+    'Jeydson',
+    'garciajeydson@gmail.com',
+    'https://avatar.example/j.png',
+    'bio do testador',
+    'app-desktop',
+    '',
+    'jeydson-github',
+    '',
+    '',
+    'FALSE',
+    '',
+    'pendente',
+  ]
   fsState.docExists = true
+  fsState.existingDoc = null
   fsState.setCalls = []
   fsState.getThenSet = []
   fsState.failSet = false
   bodyState.tab = 'testadores'
   bodyState.row = 2
   bodyState.acao = 'aprovar'
+  bodyState.note = undefined
 })
 
 describe('SPEC piano-admin-comunidade-aprovacao — ponte sheet→Firestore', () => {
@@ -233,5 +257,71 @@ describe('SPEC piano-admin-comunidade-aprovacao — ponte sheet→Firestore', ()
     await handler({})
     expect(mockDb.collection).not.toHaveBeenCalled()
     expect(fsState.setCalls.length).toBe(0)
+  })
+})
+
+// ══ SPEC piano-site-area-membro v1.0.0 — A5 (revisao) + AC3 (perfil editado) ══
+describe('SPEC piano-site-area-membro — revisão de perfil (A5/F6)', () => {
+  beforeEach(() => {
+    bodyState.note = undefined
+  })
+
+  it('A5: revisar testador → sheet status=revisao + Firestore com review_note (sem email de moderação)', async () => {
+    bodyState.acao = 'revisar'
+    bodyState.note = 'ajuste seu nome'
+    const res = await handler({})
+    expect(res.ok).toBe(true)
+    expect(res.status).toBe('revisao')
+    // sheet recebeu o novo status
+    expect(sheetState.putCalls[0]!.body).toEqual({ values: [['revisao']] })
+    // Firestore: status revisao + note
+    const call = fsState.setCalls[0]!
+    expect(call.id).toBe('members/garciajeydson@gmail.com')
+    expect(call.data.status).toBe('revisao')
+    expect(call.data.review_note).toBe('ajuste seu nome')
+    // nenhum email de moderação para revisão (membro ajusta no /perfil)
+    expect(mockSendMail).not.toHaveBeenCalled()
+  })
+
+  it('A5b: revisar exige nota — sem note → 400', async () => {
+    bodyState.acao = 'revisar'
+    bodyState.note = undefined
+    await expect(handler({})).rejects.toMatchObject({ statusCode: 400 })
+  })
+
+  it('A5c: revisar inválido para relatos → 400', async () => {
+    bodyState.tab = 'relatos'
+    bodyState.acao = 'revisar'
+    bodyState.note = 'x'
+    await expect(handler({})).rejects.toMatchObject({ statusCode: 400 })
+  })
+
+  it('AC3: doc com profile_edited=true → upsert de moderação NÃO sobrescreve name/bio/avatar_url/github', async () => {
+    fsState.existingDoc = {
+      profile_edited: true,
+      name: 'Nome Editado',
+      bio: 'bio editada',
+      avatar_url: '/custom/7/membros/avatar_1.png',
+      github: 'github-editado',
+      instagram: '@editado',
+    }
+    const res = await handler({})
+    expect(res.ok).toBe(true)
+    const data = fsState.setCalls[0]!.data
+    expect('name' in data).toBe(false)
+    expect('bio' in data).toBe(false)
+    expect('avatar_url' in data).toBe(false)
+    expect('github' in data).toBe(false)
+    expect('instagram' in data).toBe(false)
+    // status/roles/tenant continuam fluindo (admin continua dono)
+    expect(data.status).toBe('aprovado')
+    expect(data.roles).toEqual({ __arrayUnion: 'tester' })
+  })
+
+  it('AC3b: doc sem profile_edited → moderação sobrescreve perfil normalmente (comportamento atual)', async () => {
+    fsState.existingDoc = { name: 'Nome Antigo' }
+    await handler({})
+    const data = fsState.setCalls[0]!.data
+    expect(data.name).toBe('Jeydson')
   })
 })
