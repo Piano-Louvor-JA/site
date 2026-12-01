@@ -162,6 +162,36 @@ describe('normalizeTesterRow', () => {
     expect(normalizeTesterRow(rows[2]).status).toBe('feature')
   })
 
+  it('fallback de avatar é sempre neutro em gênero (sem 1f468/1f469/1f977)', () => {
+    const nomes = [
+      'Willen',
+      'Angelita',
+      'Felipe',
+      'Filipe',
+      'Jeydson',
+      'Mateus',
+      'Natan',
+      'Thayson',
+      'Rafael',
+      'Ezequias',
+      'Ana',
+      'Bruno',
+      'Carla',
+      'João',
+      'Maria',
+      'Pedro',
+      'Lucas',
+      'Marina',
+    ]
+    for (const nome of nomes) {
+      const p = normalizeTesterProfileRow({ nome, ativo: 'sim' }, 0)
+      expect(p.avatar).toMatch(
+        /^https:\/\/cdn\.jsdelivr\.net\/gh\/twitter\/twemoji@14\.0\.2\/assets\/svg\/1f9d1-200d-1f/,
+      )
+      expect(p.avatar).not.toMatch(/1f468|1f469|1f977/)
+    }
+  })
+
   it('parses timestamp to iso when valid', () => {
     const t = normalizeTesterRow({ ...row, Timestamp: '23/09/2026 10:00:00' })
     // pt-BR date preserved as-is when not ISO parseable — grist não quebra
