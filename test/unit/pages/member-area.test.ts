@@ -9,17 +9,33 @@ import { readFileSync } from 'node:fs'
  * AC6: cards por papel.
  */
 
+const mocks = vi.hoisted(() => ({
+  getMe: vi.fn(),
+  patchMe: vi.fn(),
+  uploadAvatar: vi.fn(),
+  requestReset: vi.fn(),
+}))
 const fetchMock = vi.fn()
 vi.stubGlobal('$fetch', fetchMock)
+
+// import explícito nas páginas → mock de módulo obrigatório
+vi.mock('~/composables/useMemberApi', () => ({
+  useMemberApi: () => ({
+    getMe: mocks.getMe,
+    patchMe: mocks.patchMe,
+    uploadAvatar: mocks.uploadAvatar,
+    requestReset: mocks.requestReset,
+  }),
+}))
 
 const loginMock = vi.fn()
 const googleMock = vi.fn()
 const userRef = { value: null as null | { email: string } }
 
-const getMeMock = vi.fn()
-const patchMeMock = vi.fn()
-const uploadAvatarMock = vi.fn()
-const requestResetMock = vi.fn()
+const getMeMock = mocks.getMe
+const patchMeMock = mocks.patchMe
+const uploadAvatarMock = mocks.uploadAvatar
+const requestResetMock = mocks.requestReset
 
 vi.stubGlobal('useFirebaseAuth', () => ({
   user: userRef,
