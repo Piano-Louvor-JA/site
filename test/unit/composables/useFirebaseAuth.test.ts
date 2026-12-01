@@ -225,6 +225,28 @@ describe('useFirebaseAuth', () => {
     expect(user.value).toBeNull()
   })
 
+  it('logout de membro limpa a sessão e usa o destino de login informado', async () => {
+    const navigate = vi.fn(async (_path: string) => undefined)
+    vi.stubGlobal('navigateTo', navigate)
+    vi.mocked(signOut).mockResolvedValue(undefined as never)
+    const { user, logout } = useFirebaseAuth()
+    user.value = { uid: 'member' } as never
+    await logout('/login')
+    expect(signOut).toHaveBeenCalled()
+    expect(user.value).toBeNull()
+    expect(navigate).toHaveBeenCalledWith('/login')
+  })
+
+  it('clique no botão admin mantém o destino padrão de saída', async () => {
+    const navigate = vi.fn(async (_path: string) => undefined)
+    vi.stubGlobal('navigateTo', navigate)
+    vi.mocked(signOut).mockResolvedValue(undefined as never)
+    const { logout } = useFirebaseAuth()
+    await logout(new MouseEvent('click'))
+    expect(signOut).toHaveBeenCalled()
+    expect(navigate).toHaveBeenCalledWith('/admin/login')
+  })
+
   it('logout does NOT call signOut when auth is null', async () => {
     vi.stubGlobal(
       'useFirebaseClient',

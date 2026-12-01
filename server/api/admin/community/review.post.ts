@@ -57,8 +57,8 @@ export default defineEventHandler(async (event) => {
   if (!sheetId)
     throw createError({ statusCode: 500, statusMessage: 'TESTERS_SHEET_ID não configurado' })
 
-  const body = await readBody<{ tab?: string; row?: number; acao?: string }>(event)
-  const { tab, row, acao } = body ?? {}
+  const body = await readBody<{ tab?: string; row?: number; acao?: string; note?: string }>(event)
+  const { tab, row, acao, note } = body ?? {}
 
   if (!tab || !(tab in STATUS_COL)) {
     throw createError({ statusCode: 400, statusMessage: 'tab inválida' })
@@ -66,9 +66,18 @@ export default defineEventHandler(async (event) => {
   if (!row || row < 2) {
     throw createError({ statusCode: 400, statusMessage: 'row inválida (>=2, linha 1 é header)' })
   }
-  const acoesValidas = tab === 'relatos' ? ['resolver', 'rejeitar'] : ['aprovar', 'rejeitar']
+  const acoesValidas =
+    tab === 'relatos' ? ['resolver', 'rejeitar'] : ['aprovar', 'rejeitar', 'revisar']
   if (!acao || !acoesValidas.includes(acao)) {
     throw createError({ statusCode: 400, statusMessage: `ação inválida para ${tab}` })
+  }
+  // SPEC piano-site-area-membro v1.0.0 (A5/F6): revisar exige observação para o membro
+  const revisarNote = acao === 'revisar' ? (note ?? '').trim() : ''
+  if (acao === 'revisar' && (!revisarNote || revisarNote.length > 500)) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: 'revisar exige observação (1-500 caracteres)',
+    })
   }
 
   const token = await getAccessToken()
@@ -96,7 +105,9 @@ export default defineEventHandler(async (event) => {
         : 'rejeitado'
       : acao === 'aprovar'
         ? 'aprovado'
-        : 'rejeitado'
+        : acao === 'revisar'
+          ? 'revisao'
+          : 'rejeitado'
 
   await $fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values/${tab}!${colLetter}${row}?valueInputOption=USER_ENTERED`,
@@ -146,7 +157,6 @@ export default defineEventHandler(async (event) => {
       const data: Record<string, unknown> = {
         tenant_id: 'pianolouvorja',
         email,
-        ...base,
         // arrayUnion preserva roles existentes (AC2/AC3 — idempotente)
         roles: FieldValue.arrayUnion(tab === 'testadores' ? 'tester' : 'dev'),
         status: novoStatus,
@@ -158,6 +168,18 @@ export default defineEventHandler(async (event) => {
         data.gm = false
         data.since = Timestamp.now()
         data.created_at = Timestamp.now()
+      }
+      // SPEC piano-site-area-membro AC3: perfil editado pelo membro
+      // (profile_edited) NÃO é sobrescrito pelo upsert de moderação.
+      const existing = (snap.data?.() ?? {}) as Record<string, unknown>
+      if (!existing.profile_edited) {
+        Object.assign(data, base)
+      }
+      // SPEC A5/F6: revisão de perfil — grava a observação do GM
+      if (novoStatus === 'revisao') {
+        data.review_note = revisarNote
+      } else {
+        data.review_note = FieldValue.delete()
       }
       await ref.set(data, { merge: true })
     } catch (err: unknown) {
@@ -173,8 +195,14 @@ export default defineEventHandler(async (event) => {
   const whatsappUrl = process.env.NUXT_PUBLIC_WHATSAPP_URL || 'https://chat.whatsapp.com/'
 
   let template: Parameters<typeof renderModeracao>[0] | null = null
-  if (tab === 'testadores') template = acao === 'aprovar' ? 'tester_aprovado' : 'tester_rejeitado'
-  if (tab === 'desenvolvedores') template = acao === 'aprovar' ? 'dev_aprovado' : 'dev_rejeitado'
+  if (acao === 'revisar') {
+    // SPEC A5/F6: revisão não envia email — o membro vê o aviso ao logar
+    template = null
+  } else if (tab === 'testadores') {
+    template = acao === 'aprovar' ? 'tester_aprovado' : 'tester_rejeitado'
+  } else if (tab === 'desenvolvedores') {
+    template = acao === 'aprovar' ? 'dev_aprovado' : 'dev_rejeitado'
+  }
   // relatos: sem email no review (o email de confirmação é pro endpoint de registro)
 
   if (template && email) {
