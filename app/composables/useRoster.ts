@@ -1,3 +1,4 @@
+import { memberAvatarUrl } from '~/utils/member-avatar'
 // onMounted vem do auto-import do Nuxt — import explícito quebra o stub global
 // de testes (vi.stubGlobal) e o comportamento SSG do composable.
 import { computed, ref } from 'vue'
@@ -102,7 +103,10 @@ export function useRoster(role: RosterRole | string) {
           roles: [...new Set([...prev.roles, ...m.roles])],
         })
       }
-      members.value = [...seen.values()]
+      members.value = [...seen.values()].map((member) => ({
+        ...member,
+        avatar_url: member.avatar_url ? memberAvatarUrl(member.avatar_url, base) || null : null,
+      }))
       error.value = false
     } catch {
       error.value = true

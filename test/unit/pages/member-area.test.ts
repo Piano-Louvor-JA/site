@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs'
  */
 
 const mocks = vi.hoisted(() => ({
+  getAvatar: vi.fn(async () => ''),
   getMe: vi.fn(),
   patchMe: vi.fn(),
   uploadAvatar: vi.fn(),
@@ -21,6 +22,7 @@ vi.stubGlobal('$fetch', fetchMock)
 // import explícito nas páginas → mock de módulo obrigatório
 vi.mock('~/composables/useMemberApi', () => ({
   useMemberApi: () => ({
+    getAvatar: mocks.getAvatar,
     getMe: mocks.getMe,
     patchMe: mocks.patchMe,
     uploadAvatar: mocks.uploadAvatar,
@@ -97,6 +99,26 @@ describe('S1 /login (AC1b, AC12)', () => {
 })
 
 describe('S2 /perfil (AC10, AC12)', () => {
+  it('exibe o blob privado e libera sua URL ao sair da página', async () => {
+    getMeMock.mockResolvedValueOnce({
+      name: 'Membro',
+      status: 'pendente',
+      avatar_url: '/custom/7/membros/avatar.png',
+    })
+    mocks.getAvatar.mockResolvedValueOnce(new Blob(['image']) as never)
+    const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:private-avatar')
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {})
+    const { default: PerfilPage } = await import('~/pages/perfil.vue')
+    const w = await mountPage(PerfilPage)
+    await flushPromises()
+    expect(mocks.getAvatar).toHaveBeenCalledWith('/custom/7/membros/avatar.png')
+    expect(w.find('[data-testid="profile-avatar"]').attributes('src')).toBe('blob:private-avatar')
+    w.unmount()
+    expect(revoke).toHaveBeenCalledWith('blob:private-avatar')
+    create.mockRestore()
+    revoke.mockRestore()
+  })
+
   it('exibe erros de gravação mesmo depois de carregar o perfil', async () => {
     getMeMock.mockResolvedValueOnce({ name: 'Membro', status: 'pendente' })
     patchMeMock.mockRejectedValueOnce(new Error('Falha ao salvar'))

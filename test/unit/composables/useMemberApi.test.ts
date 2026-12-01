@@ -73,3 +73,36 @@ describe('useMemberApi (SPEC S2/AC2/AC4)', () => {
     userRef.value = { email: 'willen@t.com', getIdToken: vi.fn(async () => 'tok-123') }
   })
 })
+
+describe('avatares privados', () => {
+  beforeEach(() => fetchMock.mockReset())
+
+  it('carrega avatar próprio como blob com Bearer na origem da API', async () => {
+    const blob = new Blob(['image'], { type: 'image/webp' })
+    fetchMock.mockResolvedValueOnce(blob)
+    const { useMemberApi } = await import('~/composables/useMemberApi')
+    expect(await useMemberApi().getAvatar('/custom/7/membros/avatar.webp')).toBe(blob)
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringMatching(
+        /^https:\/\/api(?:-stg)?\.pianolouvorja\.com\.br\/file\/custom\/7\/membros\/avatar\.webp$/,
+      ),
+      expect.objectContaining({
+        responseType: 'blob',
+        headers: {
+          Authorization: 'Bearer tok-123',
+          'X-Tenant': 'pianolouvorja',
+        },
+      }),
+    )
+  })
+
+  it('não envia token a avatar externo e rejeita URL executável', async () => {
+    const { useMemberApi } = await import('~/composables/useMemberApi')
+    const api = useMemberApi()
+    expect(await api.getAvatar('https://images.example/avatar.png')).toBe(
+      'https://images.example/avatar.png',
+    )
+    expect(await api.getAvatar('javascript:alert(1)')).toBe('')
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+})

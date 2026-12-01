@@ -1,3 +1,4 @@
+import { memberAvatarUrl } from '~/utils/member-avatar'
 import { useFirebaseAuth } from './useFirebaseAuth'
 
 /**
@@ -90,6 +91,24 @@ export function useMemberApi() {
     return { avatar_url: res.url }
   }
 
+  async function getAvatar(value: string): Promise<string | Blob> {
+    const base = apiBase()
+    const url = memberAvatarUrl(value, base)
+    if (!url) return ''
+    const target = new URL(url)
+    // Bearer nunca vai para hosts de terceiros, nem para outras rotas da API.
+    if (
+      target.origin === new URL(base).origin &&
+      /^\/file\/custom\/\d+\/membros\/[^/]+\.(?:jpe?g|png|webp)$/i.test(target.pathname)
+    ) {
+      return doFetch<Blob>(url, {
+        headers: { Authorization: `Bearer ${await bearer()}`, 'X-Tenant': 'pianolouvorja' },
+        responseType: 'blob',
+      })
+    }
+    return url
+  }
+
   /** AC1b: "esqueci minha senha" da tela de login (server decide). */
   async function requestReset(email: string): Promise<void> {
     await doFetch(`${apiBase()}/v1/custom/auth/member-reset`, {
@@ -99,5 +118,5 @@ export function useMemberApi() {
     })
   }
 
-  return { getMe, patchMe, uploadAvatar, requestReset }
+  return { getMe, patchMe, uploadAvatar, getAvatar, requestReset }
 }

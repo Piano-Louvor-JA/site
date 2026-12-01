@@ -5,7 +5,7 @@
    * (upload → media própria, AC4) e card Segurança (AC1b). Status visível
    * (pendente/aprovado/revisao + review_note, AC10).
    */
-  import { onMounted, ref } from 'vue'
+  import { onMounted, onUnmounted, ref, watch } from 'vue'
   import { useMemberApi } from '~/composables/useMemberApi'
 
   definePageMeta({ layout: 'default' })
@@ -15,7 +15,7 @@
     meta: [{ name: 'robots', content: 'noindex, nofollow' }],
   })
 
-  const { getMe, patchMe, uploadAvatar, requestReset } = useMemberApi()
+  const { getMe, patchMe, uploadAvatar, getAvatar, requestReset } = useMemberApi()
   const { user } = useFirebaseAuth()
 
   const profile = ref<Record<string, unknown> | null>(null)
@@ -99,7 +99,38 @@
     }
   }
 
-  const avatarUrl = computed(() => String(profile.value?.avatar_url ?? '') || '')
+  const avatarUrl = ref('')
+  let avatarRequest = 0
+  let objectUrl = ''
+  function releaseAvatar() {
+    if (objectUrl) URL.revokeObjectURL(objectUrl)
+    objectUrl = ''
+  }
+  watch(
+    () => profile.value?.avatar_url,
+    async (value) => {
+      const request = ++avatarRequest
+      releaseAvatar()
+      avatarUrl.value = ''
+      if (typeof value !== 'string' || !value) return
+      try {
+        const source = await getAvatar(value)
+        if (request !== avatarRequest) return
+        if (typeof source !== 'string') {
+          objectUrl = URL.createObjectURL(source)
+          avatarUrl.value = objectUrl
+        } else {
+          avatarUrl.value = source
+        }
+      } catch {
+        if (request === avatarRequest) errorMsg.value = 'Não foi possível carregar o avatar.'
+      }
+    },
+  )
+  onUnmounted(() => {
+    avatarRequest++
+    releaseAvatar()
+  })
 </script>
 
 <template>
