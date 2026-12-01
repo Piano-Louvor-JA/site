@@ -11,6 +11,9 @@
  *   não aqui — mas rejeitar um relato falso também marca como rejeitado)
  * Exige Firebase ID token (padrão admin).
  */
+import { getFirestore, FieldValue, Timestamp } from 'firebase-admin/firestore'
+import { getFirebaseAdmin } from '../../../utils/firebase-admin'
+
 let cachedToken: { token: string; exp: number } | null = null
 
 async function getAccessToken(): Promise<string> {
@@ -116,6 +119,53 @@ export default defineEventHandler(async (event) => {
     ).catch(() => {}) // não falha a aprovação se o ativo falhar
   }
 
+  // 3.5) Ponte sheet→Firestore (SPEC piano-admin-comunidade-aprovacao v1.0.0):
+  // upsert em members/{email} para testadores/desenvolvedores (relatos fora de escopo).
+  // Falha Firestore NÃO aborta o write da sheet — loga e devolve warning (AC4).
+  let firestoreWarning: string | undefined
+  if (tab !== 'relatos' && email) {
+    try {
+      const db = getFirestore(getFirebaseAdmin())
+      const ref = db.collection('members').doc(email)
+      // Colunas: testadores A nome, B email, C avatar_url, D bio, G github
+      //          desenvolvedores B nome, C email, D bio, E github
+      const base =
+        tab === 'testadores'
+          ? {
+              name: values[0] ?? '',
+              avatar_url: values[2] ?? '',
+              bio: values[3] ?? '',
+              github: values[6] ?? '',
+            }
+          : {
+              name: values[1] ?? '',
+              avatar_url: '',
+              bio: values[3] ?? '',
+              github: values[4] ?? '',
+            }
+      const data: Record<string, unknown> = {
+        tenant_id: 'pianolouvorja',
+        email,
+        ...base,
+        // arrayUnion preserva roles existentes (AC2/AC3 — idempotente)
+        roles: FieldValue.arrayUnion(tab === 'testadores' ? 'tester' : 'dev'),
+        status: novoStatus,
+        gm: false,
+        updated_at: Timestamp.now(),
+      }
+      // doc novo → cria since/created_at; existente → preserva (AC2, merge)
+      const snap = await ref.get()
+      if (!snap.exists) {
+        data.since = Timestamp.now()
+        data.created_at = Timestamp.now()
+      }
+      await ref.set(data, { merge: true })
+    } catch (err: unknown) {
+      firestoreWarning = err instanceof Error ? err.message : 'erro desconhecido no Firestore'
+      console.error('[community/review] falha no upsert Firestore:', firestoreWarning)
+    }
+  }
+
   // 4) Email de resposta padrão
   let emailEnviado = false
   let emailErro: string | undefined
@@ -142,5 +192,5 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  return { ok: true, tab, row, status: novoStatus, emailEnviado, emailErro }
+  return { ok: true, tab, row, status: novoStatus, emailEnviado, emailErro, firestoreWarning }
 })
