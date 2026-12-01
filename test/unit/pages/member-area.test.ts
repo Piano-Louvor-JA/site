@@ -186,12 +186,14 @@ describe('S4 não-indexação (AC12)', () => {
   })
 
   it('header público não tem âncora "Entrar" para a área de membro', async () => {
-    // o header do site é o componente público: nenhum link para /login
+    // o header do site é o TheHeader.vue: nenhum link para /login
     const files = ['app/components/AppHeader.vue', 'app/components/TheHeader.vue']
     const { existsSync } = await import('node:fs')
-    const found = files.map((f) => (existsSync(f) ? readFileSync(f, 'utf8') : '')).join('')
-    if (found) {
-      expect(found).not.toMatch(/href=["']\/login["']/)
-    }
+    const existing = files.filter((f) => existsSync(f))
+    expect(existing.length, 'pelo menos um componente de header deve existir').toBeGreaterThan(0)
+    const found = existing.map((f) => readFileSync(f, 'utf8')).join('')
+    expect(found).not.toMatch(/href=["']\/login["']/)
+    expect(found).not.toMatch(/to=["']\/login["']/)
+    expect(found).not.toMatch(/\/minha-area|\/perfil/)
   })
 })
