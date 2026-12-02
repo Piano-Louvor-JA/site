@@ -14,6 +14,9 @@ hoistPattern:
   # Commitlint keeps its own newer preset instead of leaking it to release notes.
   - '!conventional-changelog-conventionalcommits'
 overrides:
+  # GHSA-25mm-r35j-6hgm / GHSA-ph3c-p786-j4rp (e demais advisories tar <8):
+  # tar transitivo via @vercel/nft>@mapbox/node-pre-gyp e node-gyp (re2).
+  tar: ^8.0.5
   # GHSA-7487-9gcw-9w8w / GHSA-v674-7268-hvqh: limites de memória WebSocket.
   'websocket-driver@<0.8.1': '0.8.3'
   # GHSA-37g9-w4hg-h9qr: limite de memória nas respostas pong de WebSocket.
@@ -120,3 +123,4 @@ patchedDependencies:
 
 minimumReleaseAgeExclude:
   - websocket-driver@0.8.3
+  - tar@8.0.5
