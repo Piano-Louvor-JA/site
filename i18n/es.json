@@ -916,6 +916,30 @@
     }
   },
   "download": {
+    "alt": {
+      "title": "Otras formas de instalar",
+      "soon": "Próximamente",
+      "groups": {
+        "linux": "Linux",
+        "windows": "Windows",
+        "macos": "macOS"
+      },
+      "items": {
+        "deb-x64": "DEB (x64)",
+        "deb-arm64": "DEB (ARM64)",
+        "rpm-x64": "RPM (x64)",
+        "rpm-arm64": "RPM (ARM64)",
+        "pacman-x64": "Pacman (x64)",
+        "pacman-arm64": "Pacman (ARM64)",
+        "targz-x64": "Tar.gz (x64)",
+        "targz-arm64": "Tar.gz (ARM64)",
+        "snap": "Snap (x64)",
+        "flatpak": "Flatpak",
+        "win-portable": "Portátil (.exe)",
+        "win-appx": "Paquete .appx",
+        "mac-zip": "Archivo .zip"
+      }
+    },
     "metaTitle": "Descargar — PIANO LouvorJA",
     "metaDescription": "Descarga PIANO LouvorJA para escritorio (Linux, Windows, macOS), usa la web app en el navegador, o sigue el roadmap móvil.",
     "heroEyebrow": "Descargas",
