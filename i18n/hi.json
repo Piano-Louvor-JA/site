@@ -906,6 +906,30 @@
     }
   },
   "download": {
+    "alt": {
+      "title": "इंस्टॉल करने के अन्य तरीके",
+      "soon": "जल्द आ रहा है",
+      "groups": {
+        "linux": "Linux",
+        "windows": "Windows",
+        "macos": "macOS"
+      },
+      "items": {
+        "deb-x64": "DEB (x64)",
+        "deb-arm64": "DEB (ARM64)",
+        "rpm-x64": "RPM (x64)",
+        "rpm-arm64": "RPM (ARM64)",
+        "pacman-x64": "Pacman (x64)",
+        "pacman-arm64": "Pacman (ARM64)",
+        "targz-x64": "Tar.gz (x64)",
+        "targz-arm64": "Tar.gz (ARM64)",
+        "snap": "Snap (x64)",
+        "flatpak": "Flatpak",
+        "win-portable": "पोर्टेबल (.exe)",
+        "win-appx": ".appx पैकेज",
+        "mac-zip": ".zip आर्काइव"
+      }
+    },
     "metaTitle": "डाउनलोड — PIANO LouvorJA",
     "metaDescription": "PIANO LouvorJA डेस्कटॉप (Linux, Windows, macOS) के लिए डाउनलोड करें, ब्राउज़र में वेब ऐप उपयोग करें, या मोबाइल रोडमैप देखें।",
     "heroEyebrow": "डाउनलोड",
