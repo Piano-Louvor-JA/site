@@ -52,6 +52,22 @@ describe('GET /api/admin/infra', () => {
     expect(requireAuthMock).toHaveBeenCalledTimes(1)
   })
 
+  it('busca a URL pública do endpoint (não o IP Tailscale inalcançável da Hostinger)', async () => {
+    fetchMock.mockResolvedValue({ status: 200, _data: { generated_at: 1 } })
+    await callHandler()
+    const url = String(fetchMock.mock.calls[0][0])
+    expect(url).toBe('http://137.131.142.73/piano-infra/infra')
+  })
+
+  it('permite sobrescrever a URL via INFRA_URL', async () => {
+    process.env.INFRA_URL = 'http://internal:3020/infra'
+    fetchMock.mockResolvedValue({ status: 200, _data: { generated_at: 1 } })
+    await callHandler()
+    const url = String(fetchMock.mock.calls[0][0])
+    expect(url).toBe('http://internal:3020/infra')
+    delete process.env.INFRA_URL
+  })
+
   it('retorna payload da Oracle em sucesso', async () => {
     const payload = {
       generated_at: 1790965195,
@@ -65,7 +81,7 @@ describe('GET /api/admin/infra', () => {
     const result = await callHandler()
     expect(result).toEqual(payload)
     expect(fetchMock).toHaveBeenCalledWith(
-      expect.stringContaining('100.124.203.116:3020/infra'),
+      expect.stringContaining('piano-infra/infra'),
       expect.objectContaining({
         headers: expect.objectContaining({ 'X-Infra-Token': 'tok-teste' }),
       }),
