@@ -19,6 +19,10 @@
     middleware: 'auth',
   })
 
+  const { $firebaseAuth } = useNuxtApp() as unknown as {
+    $firebaseAuth: { currentUser: { getIdToken: () => Promise<string> } | null }
+  }
+
   useHead({ title: 'Editar Guias · Piano Louvor JA' })
 
   // 14 guias reais do content/docs (árvore install/*) — SPEC v1.3
@@ -85,8 +89,11 @@
     sectionIndex.value = 'all'
     result.value = null
     try {
+      const token = await ($firebaseAuth.currentUser?.getIdToken() ?? Promise.resolve(''))
+      const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {}
       const response = await $fetch<{ markdown: string }>('/api/docs/guide', {
         params: { slug: slug.value },
+        headers,
       })
       fullMarkdown.value = response.markdown
       const { frontmatter } = splitFrontmatter(response.markdown)
@@ -187,8 +194,13 @@
         }),
       )
 
+      const proposeToken = await ($firebaseAuth.currentUser?.getIdToken() ?? Promise.resolve(''))
       const response = await $fetch<{ prUrl: string }>('/api/docs/propose', {
         method: 'POST',
+        headers: (proposeToken ? { Authorization: `Bearer ${proposeToken}` } : {}) as Record<
+          string,
+          string
+        >,
         body: {
           slug: slug.value,
           title: title.value,
