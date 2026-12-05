@@ -60,7 +60,8 @@
       "feature1": "Proyección multi-pantalla",
       "feature2": "Modo sin conexión total",
       "feature3": "Atajos de teclado",
-      "cta": "Saber Más"
+      "cta": "Saber Más",
+      "shotAlt": "Pantalla de la app PIANO en escritorio con proyección del culto"
     },
     "web": {
       "badge": "Acceder Ahora",
@@ -70,7 +71,8 @@
       "feature1": "Sin instalación",
       "feature2": "Funciona en cualquier SO",
       "feature3": "Actualizaciones automáticas",
-      "cta": "Abrir en Navegador"
+      "cta": "Abrir en Navegador",
+      "shotAlt": "Interfaz web de PIANO abierta en el navegador"
     },
     "mobile": {
       "badge": "Nuevo",
@@ -80,7 +82,41 @@
       "feature1": "Android nativo disponible",
       "feature2": "Control del escenario digital",
       "feature3": "iOS en desarrollo",
-      "cta": "Descargar App"
+      "cta": "Descargar App",
+      "shotAlt": "App Android de PIANO con control del escenario"
+    },
+    "ios": {
+      "shotAlt": "Icono de la app PIANO para iOS",
+      "badge": "TestFlight",
+      "title": "iOS",
+      "subtitle": "iPhone y iPad",
+      "description": "Versión iOS en TestFlight: lleve el control del escenario en el bolsillo con la experiencia nativa del iPhone.",
+      "feature1": "iPhone y iPad",
+      "feature2": "Sincronización en la nube",
+      "feature3": "Modo sin conexión",
+      "cta": "Unirse al Beta"
+    },
+    "tv": {
+      "shotAlt": "Escenario en Smart TV mostrando un himno proyectado",
+      "badge": "Escenario",
+      "title": "Smart TV",
+      "subtitle": "Receptor de escenario",
+      "description": "Convierta cualquier Smart TV en un receptor de escenario: la TV muestra himnos y liturgia mientras usted controla todo desde el móvil.",
+      "feature1": "Receptor dedicado",
+      "feature2": "Control desde el móvil",
+      "feature3": "Duplicación por cast",
+      "cta": "Ver Escenario"
+    },
+    "voidbr": {
+      "shotAlt": "Pantalla de Voidbr con el build Linux de PIANO",
+      "badge": "Comunidad",
+      "title": "Voidbr",
+      "subtitle": "Linux por la comunidad",
+      "description": "Voidbr empaqueta y distribuye PIANO para distribuciones Linux — build de la comunidad con la misma experiencia completa.",
+      "feature1": "Empaquetado Linux",
+      "feature2": "Instalación por USB",
+      "feature3": "100% sin conexión",
+      "cta": "Conocer Voidbr"
     }
   },
   "notifyModal": {
@@ -1203,8 +1239,12 @@
       "default": {
         "role": "Miembro del equipo"
       },
-      "Lipesantos658": { "role": "Dev Junior" },
-      "venatornocte": { "role": "Dev Junior" }
+      "Lipesantos658": {
+        "role": "Dev Junior"
+      },
+      "venatornocte": {
+        "role": "Dev Junior"
+      }
     },
     "work": {
       "title": "Cómo trabajamos",

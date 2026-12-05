@@ -1,56 +1,70 @@
 <script setup lang="ts">
+  import { ref } from 'vue'
   import { siteConfig } from '~/data/site'
+  import { usePlatformsCarousel } from '~/composables/usePlatformsCarousel'
 
-  const platforms = [
+  interface PlatformCard {
+    id: string
+    icon: string
+    shot: string | null
+    external?: boolean
+    href: string
+    featureIcons: [string, string, string]
+  }
+
+  // 6 ativos do ecossistema PIANO LouvorJA — prints reais em public/img/hero-carrossel
+  const platforms: PlatformCard[] = [
     {
       id: 'desktop',
       icon: 'ti-device-desktop',
-      badge: 'platforms.desktop.badge',
-      name: 'platforms.desktop.title',
-      tagline: 'platforms.desktop.subtitle',
-      description: 'platforms.desktop.description',
-      features: [
-        { icon: 'ti-device-tv', key: 'feature1' },
-        { icon: 'ti-wifi-off', key: 'feature2' },
-        { icon: 'ti-keyboard', key: 'feature3' },
-      ],
-      accent: 'orange',
-      ctaHref: '#download',
-      ctaLabel: 'platforms.desktop.cta',
+      shot: '/img/hero-carrossel/desktop.webp',
+      href: '#download',
+      featureIcons: ['ti-device-tv', 'ti-wifi-off', 'ti-keyboard'],
     },
     {
       id: 'web',
       icon: 'ti-world',
-      badge: 'platforms.web.badge',
-      name: 'platforms.web.title',
-      tagline: 'platforms.web.subtitle',
-      description: 'platforms.web.description',
-      features: [
-        { icon: 'ti-bolt', key: 'feature1' },
-        { icon: 'ti-devices', key: 'feature2' },
-        { icon: 'ti-refresh', key: 'feature3' },
-      ],
-      accent: 'yellow',
-      ctaHref: siteConfig.appUrl,
-      ctaLabel: 'platforms.web.cta',
+      shot: '/img/hero-carrossel/web.webp',
+      external: true,
+      href: siteConfig.appUrl,
+      featureIcons: ['ti-bolt', 'ti-devices', 'ti-refresh'],
     },
     {
       id: 'mobile',
       icon: 'ti-device-mobile',
-      badge: 'platforms.mobile.badge',
-      name: 'platforms.mobile.title',
-      tagline: 'platforms.mobile.subtitle',
-      description: 'platforms.mobile.description',
-      features: [
-        { icon: 'ti-brand-android', key: 'feature1' },
-        { icon: 'ti-device-tv', key: 'feature2' },
-        { icon: 'ti-brand-apple', key: 'feature3' },
-      ],
-      accent: 'blue',
-      ctaHref: '/download',
-      ctaLabel: 'platforms.mobile.cta',
+      shot: '/img/hero-carrossel/mobile.webp',
+      href: '/download',
+      featureIcons: ['ti-brand-android', 'ti-device-tv', 'ti-brand-apple'],
     },
-  ] as const
+    {
+      id: 'ios',
+      icon: 'ti-brand-apple',
+      // App iOS em TestFlight — sem print real ainda: ícone oficial em frame
+      shot: null,
+      href: '/download',
+      featureIcons: ['ti-brand-apple', 'ti-cloud-upload', 'ti-wifi-off'],
+    },
+    {
+      id: 'tv',
+      icon: 'ti-device-tv',
+      shot: '/img/hero-carrossel/palco-tv.webp',
+      href: '/download',
+      featureIcons: ['ti-device-tv', 'ti-remote', 'ti-cast'],
+    },
+    {
+      id: 'voidbr',
+      icon: 'ti-brand-linux',
+      shot: '/img/hero-carrossel/voidbr.webp',
+      external: true,
+      href: 'https://voidbr.org',
+      featureIcons: ['ti-brand-linux', 'ti-device-usb', 'ti-wifi-off'],
+    },
+  ]
+
+  const track = ref<HTMLElement | null>(null)
+  const { active, goTo } = usePlatformsCarousel(track, platforms.length)
+
+  const isActive = (i: number) => active.value === i
 </script>
 
 <template>
@@ -66,24 +80,35 @@
         </p>
       </div>
 
-      <div class="platforms__grid">
+      <div ref="track" data-testid="platforms-track" class="platforms__track">
         <div
-          v-for="platform in platforms"
+          v-for="(platform, i) in platforms"
           :key="platform.id"
           data-testid="platform-card"
           class="platforms__card"
-          :class="`platforms__card--${platform.accent}`"
+          :class="[`platforms__card--${platform.id}`, { 'platforms__card--active': isActive(i) }]"
         >
-          <div class="platforms__card-header">
-            <div class="platforms__card-icon">
-              <i :class="`ti ${platform.icon}`" />
+          <div class="platforms__card-shot">
+            <img
+              v-if="platform.shot"
+              class="platforms__card-img"
+              :src="platform.shot"
+              :alt="$t(`platforms.${platform.id}.shotAlt`)"
+              loading="lazy"
+              decoding="async"
+            />
+            <!-- iOS: sem print real (TestFlight) — ícone oficial em frame de dispositivo -->
+            <div v-else class="platforms__card-shot-fallback">
+              <img src="/brand/piano-icon.png" alt="" width="96" height="96" />
             </div>
-            <span
-              class="platforms__card-badge"
-              :class="`platforms__card-badge--${platform.accent}`"
-            >
-              {{ $t(`platforms.${platform.id}.badge`) }}
-            </span>
+            <div class="platforms__card-header">
+              <div class="platforms__card-icon">
+                <i :class="`ti ${platform.icon}`" />
+              </div>
+              <span class="platforms__card-badge">
+                {{ $t(`platforms.${platform.id}.badge`) }}
+              </span>
+            </div>
           </div>
 
           <h3 class="platforms__card-name">
@@ -97,23 +122,36 @@
           </p>
 
           <ul class="platforms__card-list">
-            <li v-for="feature in platform.features" :key="feature.key">
-              <i :class="`ti ${feature.icon}`" />
-              <span>{{ $t(`platforms.${platform.id}.${feature.key}`) }}</span>
+            <li v-for="(icon, n) in platform.featureIcons" :key="n">
+              <i :class="`ti ${icon}`" />
+              <span>{{ $t(`platforms.${platform.id}.feature${n + 1}`) }}</span>
             </li>
           </ul>
 
           <a
-            :href="platform.ctaHref"
+            :href="platform.href"
             class="platforms__card-cta"
-            :class="`platforms__card-cta--${platform.accent}`"
-            :target="platform.id === 'web' ? '_blank' : undefined"
-            :rel="platform.id === 'web' ? 'noopener noreferrer' : undefined"
+            :class="`platforms__card-cta--${platform.id}`"
+            :target="platform.external ? '_blank' : undefined"
+            :rel="platform.external ? 'noopener noreferrer' : undefined"
           >
-            <span>{{ $t(platform.ctaLabel) }}</span>
+            <span>{{ $t(`platforms.${platform.id}.cta`) }}</span>
             <i class="ti ti-arrow-right" />
           </a>
         </div>
+      </div>
+
+      <div class="platforms__dots" role="tablist" :aria-label="$t('platforms.title')">
+        <button
+          v-for="(platform, i) in platforms"
+          :key="platform.id"
+          type="button"
+          class="platforms__dot"
+          :class="{ 'platforms__dot--active': isActive(i) }"
+          :aria-label="$t(`platforms.${platform.id}.title`)"
+          :aria-current="isActive(i) ? 'true' : undefined"
+          @click="goTo(i)"
+        />
       </div>
     </div>
   </section>
@@ -163,75 +201,95 @@
       line-height: 1.7;
     }
 
-    &__grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    // Carrossel: track horizontal com snap por card (base todo dispositivo)
+    &__track {
+      display: flex;
       gap: 1.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 0.5rem 0.25rem 1rem;
+      scrollbar-width: thin;
+
+      @media (min-width: 961px) {
+        // No desktop pinado o GSAP cuida do movimento (transform x)
+        overflow: visible;
+      }
     }
 
     &__card {
+      flex: 0 0 min(380px, 85vw);
       display: flex;
       flex-direction: column;
-      padding: 2.25rem;
+      padding: 1.5rem;
       border-radius: var(--piano-radius-lg);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--piano-border);
+      background: var(--piano-bg-solid);
+      scroll-snap-align: center;
       transition:
-        transform 0.3s,
-        border-color 0.3s;
+        border-color 0.3s,
+        box-shadow 0.3s;
 
-      &:hover {
-        transform: translateY(-4px);
-      }
-
-      &--orange,
-      &--yellow,
-      &--blue {
-        background: var(--piano-bg-solid);
-      }
-
-      &--orange:hover {
+      // Card ativo: acento do produto — a única cor forte da seção
+      &--active {
         border-color: var(--piano-accent);
+        box-shadow:
+          0 0 0 1px var(--piano-accent),
+          0 16px 40px rgba(224, 137, 90, 0.14);
       }
 
-      &--yellow:hover {
-        border-color: var(--piano-yellow);
+      &-shot {
+        position: relative;
+        border-radius: var(--piano-radius-md);
+        overflow: hidden;
+        border: 1px solid var(--piano-border);
+        margin-bottom: 1.25rem;
+        aspect-ratio: 16 / 10;
+        background: var(--piano-surface);
       }
 
-      &--blue:hover {
-        border-color: var(--piano-blue);
+      &-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      &-shot-fallback {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+          border-radius: 20%;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
       }
 
       &-header {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        right: 0.75rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 1.5rem;
       }
 
       &-icon {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 52px;
-        height: 52px;
+        width: 44px;
+        height: 44px;
         border-radius: var(--piano-radius-md);
+        background: var(--piano-accent);
 
         i {
-          font-size: 1.6rem;
-          color: #fff;
+          font-size: 1.4rem;
+          color: var(--piano-on-accent);
         }
-      }
-
-      &--orange &-icon {
-        background: var(--piano-accent);
-      }
-
-      &--yellow &-icon {
-        background: var(--piano-yellow-dark);
-      }
-
-      &--blue &-icon {
-        background: var(--piano-blue-deep);
       }
 
       &-badge {
@@ -241,22 +299,9 @@
         border-radius: var(--piano-radius-full);
         text-transform: uppercase;
         letter-spacing: 0.04em;
-
-        &--orange {
-          background: var(--piano-accent-soft);
-          color: var(--piano-accent-text);
-          border: 1px solid var(--piano-accent);
-        }
-
-        &--yellow {
-          color: var(--piano-yellow-text);
-          border: 1px solid var(--piano-yellow);
-        }
-
-        &--blue {
-          color: var(--piano-blue);
-          border: 1px solid var(--piano-blue);
-        }
+        background: var(--piano-accent-soft);
+        color: var(--piano-accent-text);
+        border: 1px solid var(--piano-accent);
       }
 
       &-name {
@@ -271,14 +316,6 @@
         font-weight: 600;
         color: var(--piano-accent-text);
         margin-bottom: 0.75rem;
-      }
-
-      &--yellow &-tagline {
-        color: var(--piano-yellow-text);
-      }
-
-      &--blue &-tagline {
-        color: var(--piano-blue);
       }
 
       &-desc {
@@ -310,14 +347,6 @@
         }
       }
 
-      &--yellow &-list li i {
-        color: var(--piano-yellow-text);
-      }
-
-      &--blue &-list li i {
-        color: var(--piano-blue);
-      }
-
       &-cta {
         display: flex;
         align-items: center;
@@ -331,44 +360,54 @@
         margin-top: auto;
         transition:
           transform 0.2s,
-          box-shadow 0.2s;
+          background 0.2s;
+        background: var(--piano-accent);
+        color: var(--piano-on-accent);
 
-        &--orange {
-          background: var(--piano-accent);
-          color: var(--piano-on-accent);
-
-          &:hover {
-            background: var(--piano-accent-hover);
-            transform: translateY(-2px);
-          }
+        &:hover {
+          background: var(--piano-accent-hover);
+          transform: translateY(-2px);
         }
 
-        &--yellow {
-          color: var(--piano-yellow-text);
-          border: 1px solid var(--piano-yellow);
-
-          &:hover {
-            transform: translateY(-2px);
-          }
-        }
-
-        &--blue {
-          background: var(--piano-accent-soft);
+        // CTA secundário: plataformas externas/comunidade
+        &--web,
+        &--voidbr {
+          background: transparent;
           color: var(--piano-accent-text);
           border: 1px solid var(--piano-accent);
 
           &:hover {
-            transform: translateY(-2px);
+            background: var(--piano-accent-soft);
           }
         }
       }
     }
 
+    &__dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    &__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      padding: 0;
+      border: 1px solid var(--piano-accent);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s;
+
+      &--active {
+        background: var(--piano-accent);
+      }
+    }
+
     @media (max-width: 960px) {
-      &__grid {
-        grid-template-columns: 1fr;
-        max-width: 500px;
-        margin: 0 auto;
+      &__header {
+        margin-bottom: 2.5rem;
       }
     }
 
@@ -380,8 +419,16 @@
       }
 
       &__card {
-        padding: 1.75rem;
+        padding: 1.25rem;
       }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .platforms__card,
+    .platforms__card-cta,
+    .platforms__dot {
+      transition: none;
     }
   }
 </style>

@@ -60,7 +60,8 @@
       "feature1": "マルチスクリーン投影",
       "feature2": "完全オフラインモード",
       "feature3": "キーボードショートカット",
-      "cta": "詳しく見る"
+      "cta": "詳しく見る",
+      "shotAlt": "PIANO desktop app screen showing worship projection"
     },
     "web": {
       "badge": "今すぐアクセス",
@@ -70,7 +71,8 @@
       "feature1": "インストール不要",
       "feature2": "あらゆるOSで動作",
       "feature3": "自動アップデート",
-      "cta": "ブラウザで開く"
+      "cta": "ブラウザで開く",
+      "shotAlt": "PIANO web interface open in the browser"
     },
     "mobile": {
       "badge": "新着",
@@ -80,7 +82,41 @@
       "feature1": "Androidネイティブ対応",
       "feature2": "デジタルステージ操作",
       "feature3": "iOSは開発中",
-      "cta": "アプリをダウンロード"
+      "cta": "アプリをダウンロード",
+      "shotAlt": "PIANO Android app with stage control"
+    },
+    "ios": {
+      "shotAlt": "PIANO app icon for iOS",
+      "badge": "TestFlight",
+      "title": "iOS",
+      "subtitle": "iPhone and iPad",
+      "description": "iOS version on TestFlight: carry stage control in your pocket with a native iPhone experience.",
+      "feature1": "iPhone and iPad",
+      "feature2": "Cloud sync",
+      "feature3": "Offline mode",
+      "cta": "Join the Beta"
+    },
+    "tv": {
+      "shotAlt": "Stage on a Smart TV displaying a projected hymn",
+      "badge": "Stage",
+      "title": "Smart TV",
+      "subtitle": "Stage receiver",
+      "description": "Turn any Smart TV into a stage receiver: the TV shows hymns and liturgy while you control everything from your phone.",
+      "feature1": "Dedicated receiver",
+      "feature2": "Phone control",
+      "feature3": "Cast mirroring",
+      "cta": "See Stage"
+    },
+    "voidbr": {
+      "shotAlt": "Voidbr screen running the PIANO Linux build",
+      "badge": "Community",
+      "title": "Voidbr",
+      "subtitle": "Linux by the community",
+      "description": "Voidbr packages and ships PIANO for Linux distributions — a community build with the same full experience.",
+      "feature1": "Linux packaging",
+      "feature2": "USB stick install",
+      "feature3": "Fully offline",
+      "cta": "Meet Voidbr"
     }
   },
   "notifyModal": {
@@ -1193,8 +1229,12 @@
       "default": {
         "role": "チームメンバー"
       },
-      "Lipesantos658": { "role": "ジュニア開発者" },
-      "venatornocte": { "role": "ジュニア開発者" }
+      "Lipesantos658": {
+        "role": "ジュニア開発者"
+      },
+      "venatornocte": {
+        "role": "ジュニア開発者"
+      }
     },
     "work": {
       "title": "私たちの働き方",

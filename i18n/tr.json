@@ -60,7 +60,8 @@
       "feature1": "Çoklu ekran projeksiyonu",
       "feature2": "Tamamen çevrimdışı mod",
       "feature3": "Klavye kısayolları",
-      "cta": "Daha fazla bilgi"
+      "cta": "Daha fazla bilgi",
+      "shotAlt": "PIANO desktop app screen showing worship projection"
     },
     "web": {
       "badge": "Anında erişim",
@@ -70,7 +71,8 @@
       "feature1": "Kurulum gerekmez",
       "feature2": "Her sistemde çalışır",
       "feature3": "Otomatik güncelleme",
-      "cta": "Tarayıcıda aç"
+      "cta": "Tarayıcıda aç",
+      "shotAlt": "PIANO web interface open in the browser"
     },
     "mobile": {
       "badge": "Yeni",
@@ -80,7 +82,41 @@
       "feature1": "Yerel Android yayında",
       "feature2": "Dijital sahne kontrolü",
       "feature3": "iOS geliştirme aşamasında",
-      "cta": "Uygulamayı indir"
+      "cta": "Uygulamayı indir",
+      "shotAlt": "PIANO Android app with stage control"
+    },
+    "ios": {
+      "shotAlt": "PIANO app icon for iOS",
+      "badge": "TestFlight",
+      "title": "iOS",
+      "subtitle": "iPhone and iPad",
+      "description": "iOS version on TestFlight: carry stage control in your pocket with a native iPhone experience.",
+      "feature1": "iPhone and iPad",
+      "feature2": "Cloud sync",
+      "feature3": "Offline mode",
+      "cta": "Join the Beta"
+    },
+    "tv": {
+      "shotAlt": "Stage on a Smart TV displaying a projected hymn",
+      "badge": "Stage",
+      "title": "Smart TV",
+      "subtitle": "Stage receiver",
+      "description": "Turn any Smart TV into a stage receiver: the TV shows hymns and liturgy while you control everything from your phone.",
+      "feature1": "Dedicated receiver",
+      "feature2": "Phone control",
+      "feature3": "Cast mirroring",
+      "cta": "See Stage"
+    },
+    "voidbr": {
+      "shotAlt": "Voidbr screen running the PIANO Linux build",
+      "badge": "Community",
+      "title": "Voidbr",
+      "subtitle": "Linux by the community",
+      "description": "Voidbr packages and ships PIANO for Linux distributions — a community build with the same full experience.",
+      "feature1": "Linux packaging",
+      "feature2": "USB stick install",
+      "feature3": "Fully offline",
+      "cta": "Meet Voidbr"
     }
   },
   "notifyModal": {
@@ -1200,8 +1236,12 @@
         "role": "Dijital Tasarım, UI ve UX",
         "bio": "Görsel varlık üretiminde deneyimli ve UI/UX becerilerini sürekli geliştiren dijital tasarımcı."
       },
-      "Lipesantos658": { "role": "Junior Dev" },
-      "venatornocte": { "role": "Junior Dev" },
+      "Lipesantos658": {
+        "role": "Junior Dev"
+      },
+      "venatornocte": {
+        "role": "Junior Dev"
+      },
       "default": {
         "role": "Ekip üyesi"
       }

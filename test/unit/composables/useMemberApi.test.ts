@@ -72,6 +72,47 @@ describe('useMemberApi (SPEC S2/AC2/AC4)', () => {
     expect(fetchMock).not.toHaveBeenCalled()
     userRef.value = { email: 'willen@t.com', getIdToken: vi.fn(async () => 'tok-123') }
   })
+
+  it('requestReset (AC1b) faz POST /v1/custom/auth/member-reset com email', async () => {
+    fetchMock.mockResolvedValueOnce(undefined)
+    const { useMemberApi } = await import('~/composables/useMemberApi')
+    await useMemberApi().requestReset('esqueci@t.com')
+    const [url, opts] = fetchMock.mock.calls[0]
+    expect(url).toContain('/v1/custom/auth/member-reset')
+    expect(opts.method).toBe('POST')
+    expect(JSON.parse(opts.body)).toEqual({ email: 'esqueci@t.com' })
+    expect(opts.headers['X-Tenant']).toBe('pianolouvorja')
+  })
+
+  it('apiBase sem pianoApiBase configurado usa base PROD default', async () => {
+    const saved = (globalThis as Record<string, unknown>).useRuntimeConfig
+    ;(globalThis as Record<string, unknown>).useRuntimeConfig = () => ({ public: {} })
+    try {
+      fetchMock.mockResolvedValueOnce(undefined)
+      const { useMemberApi } = await import('~/composables/useMemberApi')
+      await useMemberApi().requestReset('y@t.com')
+      const [url] = fetchMock.mock.calls[0]
+      expect(url).toContain('https://api.pianolouvorja.com.br')
+    } finally {
+      ;(globalThis as Record<string, unknown>).useRuntimeConfig = saved
+    }
+  })
+
+  it('fora do contexto Nuxt (apiBase falha) usa base PROD default', async () => {
+    const saved = (globalThis as Record<string, unknown>).useRuntimeConfig
+    ;(globalThis as Record<string, unknown>).useRuntimeConfig = () => {
+      throw new Error('outside nuxt context')
+    }
+    try {
+      fetchMock.mockResolvedValueOnce(undefined)
+      const { useMemberApi } = await import('~/composables/useMemberApi')
+      await useMemberApi().requestReset('x@t.com')
+      const [url] = fetchMock.mock.calls[0]
+      expect(url).toContain('https://api.pianolouvorja.com.br')
+    } finally {
+      ;(globalThis as Record<string, unknown>).useRuntimeConfig = saved
+    }
+  })
 })
 
 describe('avatares privados', () => {
