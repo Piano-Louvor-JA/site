@@ -1,1 +1,4 @@
 pnpm lint-staged
+
+# gitleaks: bloqueia commit de secrets (Onda 0.2)
+/home/rafaelejosi/.local/bin/gitleaks git --pre-commit --staged
