@@ -16,10 +16,31 @@
 
   const isLine = computed(() => props.type === 'line' || props.type === 'area')
 
+  // Cores do chart derivadas dos tokens do tema (Ethereal/Luminous) —
+  // sem hex hardcoded: acompanham o dark/light toggle do site.
+  const { theme } = useTheme()
+  const palette = computed(() =>
+    theme.value === 'light'
+      ? {
+          fore: '#43474e',
+          label: '#5f6670',
+          grid: '#dfe3eb',
+          axis: '#dfe3eb',
+          tooltip: 'light' as const,
+        }
+      : {
+          fore: '#bfc7d4',
+          label: '#bfc7d4',
+          grid: '#353534',
+          axis: '#353534',
+          tooltip: 'dark' as const,
+        },
+  )
+
   const chartOptions = computed<ApexOptions>(() => ({
     chart: {
       background: 'transparent',
-      foreColor: '#bfc7d4',
+      foreColor: palette.value.fore,
       toolbar: { show: false },
       fontFamily: 'system-ui, -apple-system, sans-serif',
       animations: { enabled: true, speed: 350 },
@@ -27,27 +48,27 @@
     theme: { mode: 'dark' },
     colors: props.colors,
     grid: {
-      borderColor: '#353534',
+      borderColor: palette.value.grid,
       strokeDashArray: 3,
       padding: { left: 10, right: 10 },
     },
     xaxis: {
       categories: props.categories,
       labels: {
-        style: { colors: '#64748b', fontSize: '11px' },
+        style: { colors: palette.value.label, fontSize: '11px' },
         rotate: 0,
         hideOverlappingLabels: true,
       },
-      axisBorder: { show: true, color: '#334155' },
-      axisTicks: { show: true, color: '#334155' },
+      axisBorder: { show: true, color: palette.value.axis },
+      axisTicks: { show: true, color: palette.value.axis },
     },
     yaxis: {
-      labels: { style: { colors: '#64748b', fontSize: '11px' } },
+      labels: { style: { colors: palette.value.label, fontSize: '11px' } },
       tickAmount: 5,
-      axisBorder: { show: true, color: '#334155' },
-      axisTicks: { show: true, color: '#334155' },
+      axisBorder: { show: true, color: palette.value.axis },
+      axisTicks: { show: true, color: palette.value.axis },
     },
-    tooltip: { theme: 'dark' },
+    tooltip: { theme: palette.value.tooltip },
     dataLabels: { enabled: false },
     stroke: {
       curve: 'smooth',
@@ -66,7 +87,7 @@
     legend: {
       position: 'top',
       horizontalAlign: 'right',
-      labels: { colors: '#bfc7d4' },
+      labels: { colors: palette.value.fore },
     },
     plotOptions: props.type === 'bar' ? { bar: { borderRadius: 6, columnWidth: '50%' } } : {},
     responsive: [
@@ -109,7 +130,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    color: #334155;
+    color: var(--site-text-secondary);
     font-size: 0.875rem;
   }
 

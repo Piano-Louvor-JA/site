@@ -188,7 +188,7 @@
       display: flex;
       gap: 1rem;
       margin-top: 1rem;
-      color: var(--piano-gray-500, #64748b);
+      color: var(--piano-gray-500);
       font-size: 0.85rem;
 
       @media (max-width: 768px) {
@@ -226,7 +226,7 @@
 
       &--disabled {
         background: rgba(255, 255, 255, 0.08);
-        color: var(--piano-gray-500, #64748b);
+        color: var(--piano-gray-500);
         cursor: not-allowed;
       }
     }
