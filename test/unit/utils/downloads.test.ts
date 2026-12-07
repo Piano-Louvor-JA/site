@@ -4,6 +4,7 @@ import {
   makeEmptyCategory,
   formatBytes,
   REPO_CONFIGS,
+  ALT_INSTALL_MATCHERS,
   type RawReleaseAsset,
 } from '~/utils/downloads'
 
@@ -361,5 +362,83 @@ describe('matchAssets arquitetura (arm64 vs x64)', () => {
     ]
     const result = matchAssets(legacy, matchers)
     expect(result['macos-x64']?.url).toBe('https://x.com/legacy.dmg')
+  })
+})
+
+describe('ALT_INSTALL_MATCHERS (SPEC-download-alternativos v1.0.0)', () => {
+  const DL = 'https://github.com/Piano-Louvor-JA/app/releases/download/v1.38.1/'
+  const V1381_ASSETS: RawReleaseAsset[] = [
+    'LouvorJA-PIANO-1.38.1-x86_64.AppImage',
+    'LouvorJA-PIANO-1.38.1-arm64.AppImage',
+    'LouvorJA-PIANO-1.38.1-amd64.deb',
+    'LouvorJA-PIANO-1.38.1-arm64.deb',
+    'LouvorJA-PIANO-1.38.1-x86_64.rpm',
+    'LouvorJA-PIANO-1.38.1-aarch64.rpm',
+    'LouvorJA-PIANO-1.38.1-x64.pacman',
+    'LouvorJA-PIANO-1.38.1-aarch64.pacman',
+    'LouvorJA-PIANO-1.38.1-x64.tar.gz',
+    'LouvorJA-PIANO-1.38.1-arm64.tar.gz',
+    'louvorja-piano_1.38.1_amd64.snap',
+    'louvorja-piano.flatpak',
+    'LouvorJA-PIANO-1.38.1-portable-x64.exe',
+    'LouvorJA-PIANO-1.38.1-x64.exe',
+    'LouvorJA-PIANO-1.38.1-x64.appx',
+    'LouvorJA-PIANO-1.38.1-universal.dmg',
+    'LouvorJA-PIANO-1.38.1-universal.zip',
+  ].map((name, i) => ({ name, browser_download_url: `${DL}${name}`, size: 1000 + i }))
+
+  const ALT_KEYS = [
+    'deb-x64',
+    'deb-arm64',
+    'rpm-x64',
+    'rpm-arm64',
+    'pacman-x64',
+    'pacman-arm64',
+    'targz-x64',
+    'targz-arm64',
+    'snap',
+    'flatpak',
+    'win-portable',
+    'win-appx',
+    'mac-zip',
+  ]
+
+  it('AC-1: resolve as 13 keys alternativas com url/size corretos (fixture real v1.38.1)', () => {
+    const result = matchAssets(V1381_ASSETS, ALT_INSTALL_MATCHERS)
+    expect(Object.keys(result).sort()).toEqual([...ALT_KEYS].sort())
+    for (const key of ALT_KEYS) {
+      expect(result[key]!.url).toContain('/releases/download/v1.38.1/')
+      expect(result[key]!.size).toBeGreaterThan(0)
+    }
+    expect(result['deb-x64']!.name).toBe('LouvorJA-PIANO-1.38.1-amd64.deb')
+    expect(result['win-appx']!.name).toBe('LouvorJA-PIANO-1.38.1-x64.appx')
+    expect(result['mac-zip']!.name).toBe('LouvorJA-PIANO-1.38.1-universal.zip')
+  })
+
+  it('AC-1: portable-x64.exe casa SOMENTE win-portable (nenhum matcher recomendado o captura)', () => {
+    const result = matchAssets(V1381_ASSETS, ALT_INSTALL_MATCHERS)
+    for (const key of ALT_KEYS) {
+      if (key === 'win-portable') continue
+      expect(result[key]!.name).not.toContain('portable')
+    }
+    expect(result['win-portable']!.name).toBe('LouvorJA-PIANO-1.38.1-portable-x64.exe')
+  })
+
+  it('AC-1: release sem alternativos (snapshot v1.29.0) → 0 keys alternativas', () => {
+    const snapshot: RawReleaseAsset[] = [
+      { name: 'LouvorJA-PIANO-1.29.0-x86_64.AppImage', browser_download_url: 'u1', size: 1 },
+      { name: 'LouvorJA-PIANO-1.29.0-x64.exe', browser_download_url: 'u2', size: 2 },
+      { name: 'LouvorJA-PIANO-1.29.0-universal.dmg', browser_download_url: 'u3', size: 3 },
+    ]
+    const result = matchAssets(snapshot, ALT_INSTALL_MATCHERS)
+    expect(Object.keys(result)).toHaveLength(0)
+  })
+
+  it('AC-1: exe legado sem "portable" não casa win-portable', () => {
+    const result = matchAssets(
+      [{ name: 'LouvorJA-PIANO-1.17.5.exe', browser_download_url: 'u', size: 1 }],
+      ALT_INSTALL_MATCHERS,
+    )
+    expect(result).not.toHaveProperty('win-portable')
   })
 })
