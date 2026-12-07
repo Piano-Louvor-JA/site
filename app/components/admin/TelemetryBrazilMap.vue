@@ -76,7 +76,14 @@
     top: number
   }
 
-  /** Rótulo por estado: nome + online agora + únicos (90d). */
+  interface UfLegendItem {
+    uf: string
+    name: string
+    devices: number
+    online: number
+  }
+
+  /** Nome do estado no mapa (sem contagem — únicos ficam na legenda). */
   const ufLabels = computed((): UfLabel[] => {
     const out: UfLabel[] = []
     for (const [uf, devices] of Object.entries(ufTotals.value)) {
@@ -93,6 +100,11 @@
       })
     }
     return out
+  })
+
+  /** Legenda abaixo do canvas: só UF + únicos (90d), ordenada por volume. */
+  const ufLegend = computed((): UfLegendItem[] => {
+    return [...ufLabels.value].sort((a, b) => b.devices - a.devices || a.uf.localeCompare(b.uf))
   })
 
   const showCityLabels = computed(() => zoom.value >= LABEL_ZOOM)
@@ -311,8 +323,8 @@
       <span class="tmap__zoom-readout">{{ zoom.toFixed(1) }}×</span>
     </div>
     <p class="tmap__hint">
-      Estado = online agora + únicos (90d) · cidades a partir de {{ LABEL_ZOOM }}× · role / arraste
-      para zoom
+      Calor por UF · únicos na legenda abaixo · cidades a partir de {{ LABEL_ZOOM }}× · role /
+      arraste para zoom
     </p>
     <div
       ref="viewport"
@@ -340,13 +352,6 @@
         "
       >
         <strong class="tmap__uf-name">{{ u.name.toUpperCase() }}</strong>
-        <span v-if="u.online > 0" class="tmap__uf-online">
-          <i class="tmap__dot tmap__dot--on" aria-hidden="true" />
-          {{ u.online }} online
-        </span>
-        <span class="tmap__uf-count"
-          >{{ u.devices }} único{{ u.devices === 1 ? '' : 's' }} · 90d</span
-        >
       </div>
       <div
         v-for="(p, i) in placed"
@@ -364,6 +369,24 @@
         <span v-if="showCityLabels && p.city" class="tmap__label">{{ p.city }}</span>
       </div>
     </div>
+    <ul v-if="ufLegend.length" class="tmap__uf-legend" aria-label="Únicos por UF (90 dias)">
+      <li
+        v-for="u in ufLegend"
+        :key="`leg-${u.uf}`"
+        class="tmap__uf-legend-item"
+        :title="
+          u.online > 0
+            ? `${u.name}: ${u.online} online · ${u.devices} único(s) nos últimos 90 dias`
+            : `${u.name}: ${u.devices} único(s) nos últimos 90 dias`
+        "
+      >
+        <strong class="tmap__uf-legend-code">{{ u.uf }}</strong>
+        <span class="tmap__uf-legend-count"
+          >{{ u.devices }} único{{ u.devices === 1 ? '' : 's' }}</span
+        >
+        <span v-if="u.online > 0" class="tmap__uf-legend-online">{{ u.online }} online</span>
+      </li>
+    </ul>
     <p v-if="!placed.length" class="tmap__empty">
       Ainda não há acessos com cidade/UF no Brasil neste período.
     </p>
@@ -489,7 +512,6 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.1rem;
     pointer-events: none;
     text-align: center;
     max-width: 9rem;
@@ -505,28 +527,39 @@
       0 1px 0 #fff;
     line-height: 1.15;
   }
-  .tmap__uf-online,
-  .tmap__uf-count {
+  .tmap__uf-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    width: min(100%, 960px);
+    margin-inline: auto;
+  }
+  .tmap__uf-legend-item {
     display: inline-flex;
     align-items: center;
-    gap: 0.28rem;
-    font-size: 0.65rem;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    color: #e5e2e1;
+    background: #1a1f27;
+    border: 1px solid #2a3340;
+    border-radius: 8px;
+    padding: 0.28rem 0.55rem;
+  }
+  .tmap__uf-legend-code {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #86efac;
+  }
+  .tmap__uf-legend-count {
+    color: #8a93a1;
+    font-weight: 600;
+  }
+  .tmap__uf-legend-online {
+    color: #4ade80;
     font-weight: 650;
-    color: #1e293b;
-    background: rgb(255 255 255 / 92%);
-    border: 1px solid rgb(15 23 42 / 12%);
-    border-radius: 999px;
-    padding: 0.08rem 0.4rem;
-    white-space: nowrap;
-    box-shadow: 0 1px 2px rgb(15 23 42 / 10%);
-  }
-  .tmap__uf-online {
-    color: #166534;
-    border-color: rgb(34 197 94 / 35%);
-  }
-  .tmap__uf-online .tmap__dot {
-    width: 0.45rem;
-    height: 0.45rem;
   }
   .tmap__marker {
     position: absolute;
