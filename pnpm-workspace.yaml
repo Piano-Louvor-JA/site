@@ -14,6 +14,9 @@ hoistPattern:
   # Commitlint keeps its own newer preset instead of leaking it to release notes.
   - '!conventional-changelog-conventionalcommits'
 overrides:
+  # GHSA-25mm-r35j-6hgm / GHSA-ph3c-p786-j4rp (e demais advisories tar <8):
+  # tar transitivo via @vercel/nft>@mapbox/node-pre-gyp e node-gyp (re2).
+  tar: ^8.0.5
   # GHSA-7487-9gcw-9w8w / GHSA-v674-7268-hvqh: limites de memória WebSocket.
   'websocket-driver@<0.8.1': '0.8.3'
   # GHSA-37g9-w4hg-h9qr: limite de memória nas respostas pong de WebSocket.
@@ -22,15 +25,12 @@ overrides:
   '@intlify/core@11': '11.4.19'
   '@intlify/core-base@11': '11.4.19'
   'zod@4': '4.6.6'
-  'cross-spawn@>=7.0.0 <7.1.1': '7.1.1'
   '@intlify/shared@11': '11.4.19'
   # Preset 10 usa funções de renderização, disponíveis no writer 9.
   '@semantic-release/release-notes-generator>conventional-changelog-writer': '^9.3.0'
   rollup: 4.62.4
   # Mínimo corrigido dos advisories high/critical do `pnpm audit`.
   '@grpc/grpc-js': '1.14.5'
-  # GHSA-25mm-r35j-6hgm / GHSA-9239-v992-p74f: node-tar (transitivo do nitropack/node-gyp).
-  'tar@<8.0.2': '8.0.2'
   '@xmldom/xmldom': '0.9.12'
   # Cada major do brace-expansion tem API diferente. 5.x quebra o minimatch 3/5/6/9.
   'brace-expansion@^1.1.7': '1.1.21'
@@ -67,7 +67,7 @@ overrides:
   # Hostinger: prebuild do better-sqlite3 exige GLIBC_2.29; o build host é mais antigo.
   # @nuxt/content usa node:sqlite via content.experimental.sqliteConnector = 'native'.
   better-sqlite3: '-'
-  # GHSA-ghv9-86vm-4v8m / GHSA-1251581: cross-spawn command injection no Windows.
+  # GHSA-ghv9-86vm-4v8m: cross-spawn <7.1.0 (command injection no Windows).
   # Pin 7.1.x — 8.x quebra import default do Nuxt kit/devtools.
   cross-spawn: '7.1.1'
   # GHSA de out/2026 — fixes publicados, overrides com range >=:
@@ -123,3 +123,4 @@ patchedDependencies:
 
 minimumReleaseAgeExclude:
   - websocket-driver@0.8.3
+  - tar@8.0.5

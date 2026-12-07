@@ -57,36 +57,50 @@ describe('TelemetryBrazilMap', () => {
     expect(w.find('button[aria-label="Resetar zoom"]').exists()).toBe(true)
   })
 
-  it('mostra nome do estado, online no momento e únicos (90d) no centroide', async () => {
+  it('mostra nome do estado no mapa e únicos só na legenda abaixo', async () => {
     const w = mount(TelemetryBrazilMap, {
       props: {
         points: [
           point({ city: 'São Luís', region: 'MA', devices: 2, online: 1, is_online: true }),
           point({ city: 'Imperatriz', region: 'MA', devices: 3, online: 0, is_online: false }),
+          point({ city: 'Santos', region: 'SP', devices: 8, online: 2, is_online: true }),
         ],
       },
     })
     await flushPromises()
-    const uf = w.find('.tmap__uf')
-    expect(uf.exists()).toBe(true)
-    expect(uf.find('.tmap__uf-name').text()).toBe('MARANHÃO')
-    expect(uf.find('.tmap__uf-online').text().replace(/\s+/g, ' ').trim()).toBe('1 online')
-    expect(uf.find('.tmap__uf-count').text()).toBe('5 únicos · 90d')
-    expect(uf.attributes('title')).toContain('1 online')
-    expect(uf.attributes('title')).toContain('5 único(s) nos últimos 90 dias')
+    const names = w.findAll('.tmap__uf-name').map((n) => n.text())
+    expect(names).toContain('MARANHÃO')
+    expect(names).toContain('SÃO PAULO')
+    expect(w.find('.tmap__canvas .tmap__uf-count').exists()).toBe(false)
+    expect(w.find('.tmap__uf-online').exists()).toBe(false)
+
+    const legend = w.find('.tmap__uf-legend')
+    expect(legend.exists()).toBe(true)
+    expect(legend.attributes('aria-label')).toBe('Únicos por UF (90 dias)')
+    const items = w.findAll('.tmap__uf-legend-item')
+    expect(items).toHaveLength(2)
+    expect(items[0]!.find('.tmap__uf-legend-code').text()).toBe('SP')
+    expect(items[0]!.find('.tmap__uf-legend-count').text()).toBe('8 únicos')
+    expect(items[0]!.find('.tmap__uf-legend-online').text()).toBe('2 online')
+    expect(items[1]!.find('.tmap__uf-legend-code').text()).toBe('MA')
+    expect(items[1]!.find('.tmap__uf-legend-count').text()).toBe('5 únicos')
+    expect(items[1]!.find('.tmap__uf-legend-online').text()).toBe('1 online')
+    expect(items[1]!.attributes('title')).toContain('Maranhão')
+    expect(items[1]!.attributes('title')).toContain('5 único(s) nos últimos 90 dias')
   })
 
-  it('não mostra badge de online quando a UF está zerada', async () => {
+  it('não mostra online na legenda quando a UF está zerada', async () => {
     const w = mount(TelemetryBrazilMap, {
       props: {
         points: [point({ city: 'Belém', region: 'PA', devices: 3, online: 0, is_online: false })],
       },
     })
     await flushPromises()
-    const uf = w.find('.tmap__uf')
-    expect(uf.find('.tmap__uf-online').exists()).toBe(false)
-    expect(uf.find('.tmap__uf-count').text()).toBe('3 únicos · 90d')
-    expect(uf.attributes('title')).not.toContain('online')
+    const item = w.find('.tmap__uf-legend-item')
+    expect(item.find('.tmap__uf-legend-code').text()).toBe('PA')
+    expect(item.find('.tmap__uf-legend-count').text()).toBe('3 únicos')
+    expect(item.find('.tmap__uf-legend-online').exists()).toBe(false)
+    expect(item.attributes('title')).not.toContain('online')
   })
 
   it('pontos online e offline: renderiza pins, classes, títulos e contagens', async () => {

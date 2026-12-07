@@ -5,18 +5,17 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  tar: ^8.0.5
   websocket-driver@<0.8.1: 0.8.3
   ws@>=8.0.0 <8.23.0: 8.23.0
   vue-i18n@11: 11.4.19
   '@intlify/core@11': 11.4.19
   '@intlify/core-base@11': 11.4.19
   zod@4: 4.6.6
-  cross-spawn@>=7.0.0 <7.1.1: 7.1.1
   '@intlify/shared@11': 11.4.19
   '@semantic-release/release-notes-generator>conventional-changelog-writer': ^9.3.0
   rollup: 4.62.4
   '@grpc/grpc-js': 1.14.5
-  tar@<8.0.2: 8.0.2
   '@xmldom/xmldom': 0.9.12
   brace-expansion@^1.1.7: 1.1.21
   brace-expansion@^2.0.1: 2.1.7
@@ -10010,8 +10009,8 @@ packages:
   tar-stream@3.3.0:
     resolution: {integrity: sha512-rQZZfW2Q4YDCFJyP8KFDG+gfMzcOHaMYq0gb9jzH2gsK0P5qXVpu+UoKE1qaZcs3/R6QVkJr2228nlZoM1V5PA==}
 
-  tar@8.0.2:
-    resolution: {integrity: sha512-1keL/dBVXwzliTinVjILeV/qZ2K3NNVFpg4JM1h3REOUJFamSLZmzVbCJXS6mF91//NwSaCbQ0gqmNwzE+ExCA==}
+  tar@8.0.5:
+    resolution: {integrity: sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==}
     engines: {node: '>=22'}
 
   tcp-port-used@1.0.3:
@@ -13321,7 +13320,7 @@ snapshots:
       node-fetch: 2.7.0(encoding@0.1.13)
       nopt: 8.1.0
       semver: 7.8.6
-      tar: 8.0.2
+      tar: 8.0.5
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -18250,7 +18249,7 @@ snapshots:
       stream-chain: 4.4.2
       stream-json: 3.9.0
       superstatic: 10.0.0(encoding@0.1.13)(supports-color@10.2.2)
-      tar: 8.0.2
+      tar: 8.0.5
       tcp-port-used: 1.0.3(supports-color@10.2.2)
       tmp: 0.2.7
       triple-beam: 1.4.1
@@ -20573,7 +20572,7 @@ snapshots:
       nopt: 10.0.1
       proc-log: 7.0.0
       semver: 7.8.6
-      tar: 8.0.2
+      tar: 8.0.5
       tinyglobby: 0.2.17
       undici: 8.12.2
       which: 7.0.0
@@ -22776,7 +22775,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  tar@8.0.2: {}
+  tar@8.0.5: {}
 
   tcp-port-used@1.0.3(supports-color@10.2.2):
     dependencies:
