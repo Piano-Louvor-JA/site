@@ -5,7 +5,7 @@ const state = vi.hoisted(() => ({
   mount: undefined as undefined | (() => Promise<void>),
   unmount: undefined as undefined | (() => void),
 }))
-const animation = vi.hoisted(() => ({ to: vi.fn(), revert: vi.fn() }))
+const animation = vi.hoisted(() => ({ to: vi.fn(), revert: vi.fn(), registerPlugin: vi.fn() }))
 vi.mock('vue', async (original) => ({
   ...(await original<typeof import('vue')>()),
   onMounted: (fn: () => Promise<void>) => {
@@ -21,7 +21,7 @@ vi.mock('gsap', () => ({
       ? undefined
       : {
           to: animation.to,
-          registerPlugin: vi.fn(),
+          registerPlugin: animation.registerPlugin,
           context: (fn: () => void) => {
             fn()
             return { revert: animation.revert }
@@ -109,6 +109,7 @@ describe('usePlatformsCarousel', () => {
     )
     usePlatformsCarousel(ref(el), 6)
     await state.mount!()
+    expect(animation.registerPlugin).toHaveBeenCalledWith(expect.any(Object))
     expect(animation.to).toHaveBeenCalledWith(el, {
       x: expect.any(Function),
       ease: 'none',
@@ -142,6 +143,30 @@ describe('usePlatformsCarousel', () => {
     await state.mount!()
     goTo(3)
     expect(scrollSpy).toHaveBeenCalledWith({ left: 300, behavior: 'smooth' })
+  })
+
+  it('reduced motion navega sem animação suave', async () => {
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList)
+    const el = track()
+    Object.defineProperty(el, 'scrollWidth', { value: 600, configurable: true })
+    Object.defineProperty(el, 'clientWidth', { value: 100, configurable: true })
+    const scroll = vi.spyOn(el, 'scrollTo')
+    const { goTo } = usePlatformsCarousel(ref(el), 6)
+    await state.mount!()
+    goTo(3)
+    expect(scroll).toHaveBeenCalledWith({ left: 300, behavior: 'instant' })
+    expect(animation.to).not.toHaveBeenCalled()
+  })
+
+  it('unmount durante importação impede criar animação', async () => {
+    vi.spyOn(window, 'matchMedia').mockImplementation(
+      (query) => ({ matches: query.includes('961') }) as MediaQueryList,
+    )
+    usePlatformsCarousel(ref(track()), 6)
+    const pending = state.mount!()
+    state.unmount!()
+    await pending
+    expect(animation.to).not.toHaveBeenCalled()
   })
 
   it('unmount limpa listener e reverte contexto GSAP', async () => {

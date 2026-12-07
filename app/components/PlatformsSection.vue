@@ -210,7 +210,7 @@
       padding: 0.5rem 0.25rem 1rem;
       scrollbar-width: thin;
 
-      @media (min-width: 961px) {
+      @media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
         // No desktop pinado o GSAP cuida do movimento (transform x)
         overflow: visible;
       }

@@ -34,6 +34,7 @@ interface ScrollTriggerConfig {
 
 export function usePlatformsCarousel(track: Ref<HTMLElement | null>, count: number) {
   const active = ref(0)
+  let disposed = false
   let gsapInstance: GsapLike | null = null
   let ctx: { revert: () => void } | null = null
   let stInfo: { start: number; end: number } | null = null
@@ -49,14 +50,17 @@ export function usePlatformsCarousel(track: Ref<HTMLElement | null>, count: numb
     const el = track.value
     if (!el || count < 2) return
     const target = Math.min(count - 1, Math.max(0, i))
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? ('instant' as const)
+      : ('smooth' as const)
     const progress = target / (count - 1)
     if (stInfo) {
       // Desktop pinado: mover o scroll vertical da página move o track
       const y = stInfo.start + progress * (stInfo.end - stInfo.start)
-      window.scrollTo({ top: y, behavior: 'smooth' })
+      window.scrollTo({ top: y, behavior })
     } else {
       const max = el.scrollWidth - el.clientWidth
-      el.scrollTo({ left: progress * max, behavior: 'smooth' })
+      el.scrollTo({ left: progress * max, behavior })
     }
   }
 
@@ -79,6 +83,7 @@ export function usePlatformsCarousel(track: Ref<HTMLElement | null>, count: numb
 
     const { gsap } = await import('gsap')
     const { ScrollTrigger } = await import('gsap/ScrollTrigger')
+    if (disposed) return
     gsapInstance = gsap as unknown as GsapLike
     if (!gsapInstance) return
     gsapInstance.registerPlugin(ScrollTrigger)
@@ -111,6 +116,7 @@ export function usePlatformsCarousel(track: Ref<HTMLElement | null>, count: numb
   })
 
   onUnmounted(() => {
+    disposed = true
     disposeScroll?.()
     disposeScroll = null
     ctx?.revert()
