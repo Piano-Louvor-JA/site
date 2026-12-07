@@ -1,7 +1,12 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { flushPromises } from '@vue/test-utils'
+import { ref } from 'vue'
 import AdminChart from '~/components/AdminChart.vue'
+
+// Stub useTheme (composable de tema — testado em useTheme.test.ts)
+let themeMode: 'dark' | 'light' = 'dark'
+vi.stubGlobal('useTheme', () => ({ theme: ref(themeMode) }))
 
 const ApexChartStub = {
   name: 'apexchart',
@@ -173,5 +178,26 @@ describe('AdminChart', () => {
     })
     await flushPromises()
     expect(wrapper.find('.mock-apexchart').exists()).toBe(true)
+  })
+
+  it('usa paleta dark (tokens Ethereal) no tema dark', async () => {
+    themeMode = 'dark'
+    const wrapper = mountChart()
+    const chart = wrapper.findComponent(ApexChartStub)
+    const opts = chart.props('options') as Record<string, Record<string, unknown>>
+    expect((opts.chart as Record<string, unknown>).foreColor).toBe('#bfc7d4')
+    expect((opts.tooltip as Record<string, unknown>).theme).toBe('dark')
+    themeMode = 'dark'
+  })
+
+  it('usa paleta light (tokens Luminous) no tema light', async () => {
+    themeMode = 'light'
+    const wrapper = mountChart()
+    const chart = wrapper.findComponent(ApexChartStub)
+    const opts = chart.props('options') as Record<string, Record<string, unknown>>
+    expect((opts.chart as Record<string, unknown>).foreColor).toBe('#43474e')
+    expect((opts.tooltip as Record<string, unknown>).theme).toBe('light')
+    expect((opts.grid as Record<string, unknown>).borderColor).toBe('#dfe3eb')
+    themeMode = 'dark'
   })
 })

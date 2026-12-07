@@ -1,7 +1,13 @@
 <script setup lang="ts">
   import { siteConfig } from '~/data/site'
   import { useInstallsCount } from '~/composables/useInstallsCount'
-  import type { AllDownloadsResponse, CategoryResult } from '~/utils/downloads'
+  import {
+    ALT_INSTALL_MATCHERS,
+    matchAssets,
+    type AllDownloadsResponse,
+    type CategoryResult,
+    type RawReleaseAsset,
+  } from '~/utils/downloads'
   import { detectArch, detectDevice } from '~/utils/device-detection'
 
   const { t } = useI18n()
@@ -27,6 +33,10 @@
   const latestTag = ref<string | null>(null)
   const downloadUrls = ref<Record<string, string>>({})
   const fetchError = ref(false)
+
+  // Assets brutos da latest release — alimentam os matchers alternativos
+  // (SPEC-download-alternativos-v1.1.0, RF-02).
+  const releaseAssets = ref<RawReleaseAsset[]>([])
 
   // Dynamic downloads from all-downloads endpoint
   const allDownloads = ref<AllDownloadsResponse | null>(null)
@@ -86,6 +96,7 @@
       if (!res.ok) throw new Error('Failed to fetch release')
       const data: GithubRelease = await res.json()
       latestTag.value = data.tag_name
+      releaseAssets.value = data.assets
 
       for (const asset of data.assets) {
         const name = asset.name.toLowerCase()
@@ -96,6 +107,9 @@
             downloadUrls.value['linux-x64'] = asset.browser_download_url
           }
         } else if (name.endsWith('.exe')) {
+          // RF-03 (SPEC v1.1.0): excluir o portátil — o card recomendado do
+          // Windows linka SOMENTE o instalador (Setup NSIS).
+          if (name.includes('portable')) continue
           downloadUrls.value.windows = asset.browser_download_url
         } else if (name.endsWith('.dmg')) {
           if (name.includes('arm64')) {
@@ -169,6 +183,31 @@
       available: !!downloadUrls.value['macos-x64'] || !!downloadUrls.value['macos-arm64'],
     },
   ])
+
+  // Outras formas de instalar (SPEC v1.1.0 RF-01/RF-02):
+  // matchers puros sobre os assets da latest release, agrupados por
+  // plataforma. Lojas FORA desta iteração (emenda v1.1.0).
+  const altDownloads = computed(() => matchAssets(releaseAssets.value, ALT_INSTALL_MATCHERS))
+
+  const ALT_GROUPS: { key: 'linux' | 'windows' | 'macos'; items: string[] }[] = [
+    {
+      key: 'linux',
+      items: [
+        'deb-x64',
+        'deb-arm64',
+        'rpm-x64',
+        'rpm-arm64',
+        'pacman-x64',
+        'pacman-arm64',
+        'targz-x64',
+        'targz-arm64',
+        'snap',
+        'flatpak',
+      ],
+    },
+    { key: 'windows', items: ['win-portable', 'win-appx'] },
+    { key: 'macos', items: ['mac-zip'] },
+  ]
 </script>
 
 <template>
@@ -300,6 +339,49 @@
             <p class="download-card__hint">
               {{ $t(`${card.i18nPrefix}.hint`) }}
             </p>
+          </div>
+        </div>
+
+        <!-- Outras formas de instalar (SPEC v1.1.0) — DEPOIS do grid e da
+             cadeia v-if dos botões (pitfall PR #44). Lojas fora (emenda). -->
+        <div class="download-alt" data-testid="download-alt">
+          <h3 class="download-alt__title">
+            <i class="ti ti-package" aria-hidden="true" />
+            {{ $t('download.alt.title') }}
+          </h3>
+          <div
+            v-for="group in ALT_GROUPS"
+            :key="group.key"
+            class="download-alt__group"
+            :data-testid="`download-alt-group-${group.key}`"
+          >
+            <span class="download-alt__group-name">
+              {{ $t(`download.alt.groups.${group.key}`) }}
+            </span>
+            <ul class="download-alt__items">
+              <li v-for="item in group.items" :key="item" class="download-alt__item">
+                <a
+                  v-if="altDownloads[item]?.url"
+                  :href="altDownloads[item]?.url"
+                  class="download-alt__link"
+                  :data-testid="`download-alt-link-${item}`"
+                  :aria-label="$t(`download.alt.items.${item}`)"
+                >
+                  <i class="ti ti-package" aria-hidden="true" />
+                  {{ $t(`download.alt.items.${item}`) }}
+                  <i class="ti ti-download" aria-hidden="true" />
+                </a>
+                <span
+                  v-else
+                  class="download-alt__link download-alt__link--soon"
+                  :data-testid="`download-alt-soon-${item}`"
+                >
+                  <i class="ti ti-clock" aria-hidden="true" />
+                  {{ $t(`download.alt.items.${item}`) }}
+                  · {{ $t('download.alt.soon') }}
+                </span>
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -601,6 +683,96 @@
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.5rem;
     margin-bottom: 2rem;
+  }
+
+  .download-alt {
+    margin-bottom: 2rem;
+    padding: 1.25rem;
+    border: 1px solid var(--piano-border);
+    border-radius: var(--download-radius);
+
+    &__title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--piano-text-primary);
+
+      .ti {
+        color: var(--piano-accent);
+      }
+    }
+
+    &__group {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    &__group-name {
+      min-width: 5.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--piano-text-muted);
+    }
+
+    &__items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    &__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid var(--piano-border);
+      border-radius: var(--download-radius-sm);
+      font-size: 0.85rem;
+      color: var(--piano-text-primary);
+      text-decoration: none;
+      transition:
+        border-color 0.2s ease,
+        color 0.2s ease;
+
+      .ti-download {
+        font-size: 0.75rem;
+        color: var(--piano-accent);
+      }
+
+      &:hover {
+        border-color: var(--piano-accent);
+        color: var(--piano-accent);
+      }
+
+      &--soon {
+        opacity: 0.55;
+        cursor: default;
+
+        .ti-clock {
+          font-size: 0.75rem;
+        }
+
+        &:hover {
+          border-color: var(--piano-border);
+          color: var(--piano-text-primary);
+        }
+      }
+    }
   }
 
   .download-card {

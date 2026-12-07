@@ -19,6 +19,7 @@ export default [
       'node_modules/**',
       'storybook-static/**',
       'scripts/**',
+      '.worktrees/**',
     ],
   },
   {
