@@ -84,6 +84,27 @@ export const REPO_CONFIGS: RepoConfig[] = [
   },
 ]
 
+export const ALT_INSTALL_MATCHERS: AssetMatcher[] = [
+  /**
+   * Matchers dos assets ALTERNATIVOS de instalacao da latest release do app
+   * (consumidos client-side pela pagina /download — nao fazem parte de
+   * REPO_CONFIGS/all-downloads). Especificacao: SPEC-download-alternativos-v1.0.0.
+   */
+  { platform: 'deb-x64', test: (n) => /amd64\.deb$/i.test(n) },
+  { platform: 'deb-arm64', test: (n) => /arm64\.deb$/i.test(n) },
+  { platform: 'rpm-x64', test: (n) => /x86_64\.rpm$/i.test(n) },
+  { platform: 'rpm-arm64', test: (n) => /aarch64\.rpm$/i.test(n) },
+  { platform: 'pacman-x64', test: (n) => /x64\.pacman$/i.test(n) },
+  { platform: 'pacman-arm64', test: (n) => /aarch64\.pacman$/i.test(n) },
+  { platform: 'targz-x64', test: (n) => /x64\.tar\.gz$/i.test(n) },
+  { platform: 'targz-arm64', test: (n) => /arm64\.tar\.gz$/i.test(n) },
+  { platform: 'snap', test: (n) => /\.snap$/i.test(n) },
+  { platform: 'flatpak', test: (n) => /\.flatpak$/i.test(n) },
+  { platform: 'win-portable', test: (n) => /portable.*\.exe$/i.test(n) },
+  { platform: 'win-appx', test: (n) => /\.appx$/i.test(n) },
+  { platform: 'mac-zip', test: (n) => /\.zip$/i.test(n) },
+]
+
 export interface RawReleaseAsset {
   name: string
   browser_download_url: string

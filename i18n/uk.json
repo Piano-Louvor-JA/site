@@ -1023,6 +1023,30 @@
     "downloadCta": "Завантажити зараз"
   },
   "download": {
+    "alt": {
+      "title": "Інші способи встановлення",
+      "soon": "Незабаром",
+      "groups": {
+        "linux": "Linux",
+        "windows": "Windows",
+        "macos": "macOS"
+      },
+      "items": {
+        "deb-x64": "DEB (x64)",
+        "deb-arm64": "DEB (ARM64)",
+        "rpm-x64": "RPM (x64)",
+        "rpm-arm64": "RPM (ARM64)",
+        "pacman-x64": "Pacman (x64)",
+        "pacman-arm64": "Pacman (ARM64)",
+        "targz-x64": "Tar.gz (x64)",
+        "targz-arm64": "Tar.gz (ARM64)",
+        "snap": "Snap (x64)",
+        "flatpak": "Flatpak",
+        "win-portable": "Портативна версія (.exe)",
+        "win-appx": "Пакет .appx",
+        "mac-zip": "Архів .zip"
+      }
+    },
     "metaTitle": "Завантажити — PIANO LouvorJA",
     "metaDescription": "Завантажте PIANO LouvorJA для десктопу (Linux, Windows, macOS), користуйтеся веб-застосунком у браузері або стежте за roadmap мобільної версії.",
     "heroEyebrow": "Завантаження",

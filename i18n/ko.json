@@ -940,6 +940,30 @@
     }
   },
   "download": {
+    "alt": {
+      "title": "기타 설치 방법",
+      "soon": "곧 제공",
+      "groups": {
+        "linux": "Linux",
+        "windows": "Windows",
+        "macos": "macOS"
+      },
+      "items": {
+        "deb-x64": "DEB (x64)",
+        "deb-arm64": "DEB (ARM64)",
+        "rpm-x64": "RPM (x64)",
+        "rpm-arm64": "RPM (ARM64)",
+        "pacman-x64": "Pacman (x64)",
+        "pacman-arm64": "Pacman (ARM64)",
+        "targz-x64": "Tar.gz (x64)",
+        "targz-arm64": "Tar.gz (ARM64)",
+        "snap": "Snap (x64)",
+        "flatpak": "Flatpak",
+        "win-portable": "휴대용 (.exe)",
+        "win-appx": ".appx 패키지",
+        "mac-zip": ".zip 아카이브"
+      }
+    },
     "metaTitle": "다운로드 — PIANO LouvorJA",
     "metaDescription": "데스크톱(Linux, Windows, macOS)용 PIANO LouvorJA를 다운로드하거나, 브라우저에서 웹 앱을 사용하거나, 모바일 로드맵을 확인하세요.",
     "heroEyebrow": "다운로드",

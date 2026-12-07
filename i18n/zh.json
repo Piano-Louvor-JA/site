@@ -928,6 +928,30 @@
     }
   },
   "download": {
+    "alt": {
+      "title": "其他安装方式",
+      "soon": "即将推出",
+      "groups": {
+        "linux": "Linux",
+        "windows": "Windows",
+        "macos": "macOS"
+      },
+      "items": {
+        "deb-x64": "DEB (x64)",
+        "deb-arm64": "DEB (ARM64)",
+        "rpm-x64": "RPM (x64)",
+        "rpm-arm64": "RPM (ARM64)",
+        "pacman-x64": "Pacman (x64)",
+        "pacman-arm64": "Pacman (ARM64)",
+        "targz-x64": "Tar.gz (x64)",
+        "targz-arm64": "Tar.gz (ARM64)",
+        "snap": "Snap (x64)",
+        "flatpak": "Flatpak",
+        "win-portable": "便携版 (.exe)",
+        "win-appx": ".appx 软件包",
+        "mac-zip": ".zip 压缩包"
+      }
+    },
     "metaTitle": "下载 — PIANO LouvorJA",
     "metaDescription": "下载适用于桌面（Linux、Windows、macOS）的 PIANO LouvorJA，在浏览器中使用网页应用，或了解移动路线图。",
     "heroEyebrow": "下载",

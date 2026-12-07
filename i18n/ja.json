@@ -942,6 +942,30 @@
     }
   },
   "download": {
+    "alt": {
+      "title": "その他のインストール方法",
+      "soon": "近日公開",
+      "groups": {
+        "linux": "Linux",
+        "windows": "Windows",
+        "macos": "macOS"
+      },
+      "items": {
+        "deb-x64": "DEB (x64)",
+        "deb-arm64": "DEB (ARM64)",
+        "rpm-x64": "RPM (x64)",
+        "rpm-arm64": "RPM (ARM64)",
+        "pacman-x64": "Pacman (x64)",
+        "pacman-arm64": "Pacman (ARM64)",
+        "targz-x64": "Tar.gz (x64)",
+        "targz-arm64": "Tar.gz (ARM64)",
+        "snap": "Snap (x64)",
+        "flatpak": "Flatpak",
+        "win-portable": "ポータブル版 (.exe)",
+        "win-appx": ".appx パッケージ",
+        "mac-zip": ".zip アーカイブ"
+      }
+    },
     "metaTitle": "ダウンロード — PIANO LouvorJA",
     "metaDescription": "PIANO LouvorJAをデスクトップ（Linux、Windows、macOS）向けにダウンロード、ブラウザでウェブアプリを利用、またはモバイルのロードマップをご覧ください。",
     "heroEyebrow": "ダウンロード",
