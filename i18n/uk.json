@@ -76,7 +76,8 @@
       "feature1": "Багатоекранна проєкція",
       "feature2": "Повний офлайн-режим",
       "feature3": "Гарячі клавіші",
-      "cta": "Дізнатися більше"
+      "cta": "Дізнатися більше",
+      "shotAlt": "PIANO desktop app screen showing worship projection"
     },
     "web": {
       "badge": "Відкрити зараз",
@@ -86,7 +87,8 @@
       "feature1": "Без встановлення",
       "feature2": "Працює на будь-якій ОС",
       "feature3": "Автоматичні оновлення",
-      "cta": "Відкрити у браузері"
+      "cta": "Відкрити у браузері",
+      "shotAlt": "PIANO web interface open in the browser"
     },
     "mobile": {
       "badge": "Новинка",
@@ -96,7 +98,41 @@
       "feature1": "Нативний додаток для Android",
       "feature2": "Керування цифровою сценою",
       "feature3": "iOS у розробці",
-      "cta": "Завантажити додаток"
+      "cta": "Завантажити додаток",
+      "shotAlt": "PIANO Android app with stage control"
+    },
+    "ios": {
+      "shotAlt": "PIANO app icon for iOS",
+      "badge": "TestFlight",
+      "title": "iOS",
+      "subtitle": "iPhone and iPad",
+      "description": "iOS version on TestFlight: carry stage control in your pocket with a native iPhone experience.",
+      "feature1": "iPhone and iPad",
+      "feature2": "Cloud sync",
+      "feature3": "Offline mode",
+      "cta": "Join the Beta"
+    },
+    "tv": {
+      "shotAlt": "Stage on a Smart TV displaying a projected hymn",
+      "badge": "Stage",
+      "title": "Smart TV",
+      "subtitle": "Stage receiver",
+      "description": "Turn any Smart TV into a stage receiver: the TV shows hymns and liturgy while you control everything from your phone.",
+      "feature1": "Dedicated receiver",
+      "feature2": "Phone control",
+      "feature3": "Cast mirroring",
+      "cta": "See Stage"
+    },
+    "voidbr": {
+      "shotAlt": "Voidbr screen running the PIANO Linux build",
+      "badge": "Community",
+      "title": "Voidbr",
+      "subtitle": "Linux by the community",
+      "description": "Voidbr packages and ships PIANO for Linux distributions — a community build with the same full experience.",
+      "feature1": "Linux packaging",
+      "feature2": "USB stick install",
+      "feature3": "Fully offline",
+      "cta": "Meet Voidbr"
     }
   },
   "about": {
@@ -1292,8 +1328,12 @@
       "default": {
         "role": "Учасник команди"
       },
-      "Lipesantos658": { "role": "Молодший розробник" },
-      "venatornocte": { "role": "Молодший розробник" }
+      "Lipesantos658": {
+        "role": "Молодший розробник"
+      },
+      "venatornocte": {
+        "role": "Молодший розробник"
+      }
     },
     "work": {
       "title": "Як ми працюємо",

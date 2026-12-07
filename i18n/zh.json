@@ -60,7 +60,8 @@
       "feature1": "多屏幕投影",
       "feature2": "完全离线模式",
       "feature3": "键盘快捷键",
-      "cta": "了解更多"
+      "cta": "了解更多",
+      "shotAlt": "PIANO desktop app screen showing worship projection"
     },
     "web": {
       "badge": "立即访问",
@@ -70,7 +71,8 @@
       "feature1": "无需安装",
       "feature2": "适用于任何系统",
       "feature3": "自动更新",
-      "cta": "在浏览器中打开"
+      "cta": "在浏览器中打开",
+      "shotAlt": "PIANO web interface open in the browser"
     },
     "mobile": {
       "badge": "新增",
@@ -80,7 +82,41 @@
       "feature1": "原生 Android 已上线",
       "feature2": "数字舞台控制",
       "feature3": "iOS 开发中",
-      "cta": "下载应用"
+      "cta": "下载应用",
+      "shotAlt": "PIANO Android app with stage control"
+    },
+    "ios": {
+      "shotAlt": "PIANO app icon for iOS",
+      "badge": "TestFlight",
+      "title": "iOS",
+      "subtitle": "iPhone and iPad",
+      "description": "iOS version on TestFlight: carry stage control in your pocket with a native iPhone experience.",
+      "feature1": "iPhone and iPad",
+      "feature2": "Cloud sync",
+      "feature3": "Offline mode",
+      "cta": "Join the Beta"
+    },
+    "tv": {
+      "shotAlt": "Stage on a Smart TV displaying a projected hymn",
+      "badge": "Stage",
+      "title": "Smart TV",
+      "subtitle": "Stage receiver",
+      "description": "Turn any Smart TV into a stage receiver: the TV shows hymns and liturgy while you control everything from your phone.",
+      "feature1": "Dedicated receiver",
+      "feature2": "Phone control",
+      "feature3": "Cast mirroring",
+      "cta": "See Stage"
+    },
+    "voidbr": {
+      "shotAlt": "Voidbr screen running the PIANO Linux build",
+      "badge": "Community",
+      "title": "Voidbr",
+      "subtitle": "Linux by the community",
+      "description": "Voidbr packages and ships PIANO for Linux distributions — a community build with the same full experience.",
+      "feature1": "Linux packaging",
+      "feature2": "USB stick install",
+      "feature3": "Fully offline",
+      "cta": "Meet Voidbr"
     }
   },
   "notifyModal": {
@@ -1203,8 +1239,12 @@
       "default": {
         "role": "团队成员"
       },
-      "Lipesantos658": { "role": "初级开发" },
-      "venatornocte": { "role": "初级开发" }
+      "Lipesantos658": {
+        "role": "初级开发"
+      },
+      "venatornocte": {
+        "role": "初级开发"
+      }
     },
     "work": {
       "title": "我们的工作方式",

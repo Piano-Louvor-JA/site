@@ -60,7 +60,8 @@
       "feature1": "멀티스크린 투영",
       "feature2": "완전한 오프라인 모드",
       "feature3": "키보드 단축키",
-      "cta": "자세히 보기"
+      "cta": "자세히 보기",
+      "shotAlt": "PIANO desktop app screen showing worship projection"
     },
     "web": {
       "badge": "바로 접속",
@@ -70,7 +71,8 @@
       "feature1": "설치 불필요",
       "feature2": "모든 OS 지원",
       "feature3": "자동 업데이트",
-      "cta": "브라우저에서 열기"
+      "cta": "브라우저에서 열기",
+      "shotAlt": "PIANO web interface open in the browser"
     },
     "mobile": {
       "badge": "신규",
@@ -80,7 +82,41 @@
       "feature1": "네이티브 안드로이드 출시",
       "feature2": "디지털 무대 제어",
       "feature3": "iOS 개발 중",
-      "cta": "앱 다운로드"
+      "cta": "앱 다운로드",
+      "shotAlt": "PIANO Android app with stage control"
+    },
+    "ios": {
+      "shotAlt": "PIANO app icon for iOS",
+      "badge": "TestFlight",
+      "title": "iOS",
+      "subtitle": "iPhone and iPad",
+      "description": "iOS version on TestFlight: carry stage control in your pocket with a native iPhone experience.",
+      "feature1": "iPhone and iPad",
+      "feature2": "Cloud sync",
+      "feature3": "Offline mode",
+      "cta": "Join the Beta"
+    },
+    "tv": {
+      "shotAlt": "Stage on a Smart TV displaying a projected hymn",
+      "badge": "Stage",
+      "title": "Smart TV",
+      "subtitle": "Stage receiver",
+      "description": "Turn any Smart TV into a stage receiver: the TV shows hymns and liturgy while you control everything from your phone.",
+      "feature1": "Dedicated receiver",
+      "feature2": "Phone control",
+      "feature3": "Cast mirroring",
+      "cta": "See Stage"
+    },
+    "voidbr": {
+      "shotAlt": "Voidbr screen running the PIANO Linux build",
+      "badge": "Community",
+      "title": "Voidbr",
+      "subtitle": "Linux by the community",
+      "description": "Voidbr packages and ships PIANO for Linux distributions — a community build with the same full experience.",
+      "feature1": "Linux packaging",
+      "feature2": "USB stick install",
+      "feature3": "Fully offline",
+      "cta": "Meet Voidbr"
     }
   },
   "notifyModal": {
@@ -1215,8 +1251,12 @@
       "default": {
         "role": "팀 멤버"
       },
-      "Lipesantos658": { "role": "주니어 개발자" },
-      "venatornocte": { "role": "주니어 개발자" }
+      "Lipesantos658": {
+        "role": "주니어 개발자"
+      },
+      "venatornocte": {
+        "role": "주니어 개발자"
+      }
     },
     "work": {
       "title": "일하는 방식",
