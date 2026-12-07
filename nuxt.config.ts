@@ -120,6 +120,8 @@ export default defineNuxtConfig({
         // GitHub API — pré-renderizado como JSON estático (sem servidor Node em produção)
         // Pular durante testes (VITEST) para evitar rate limit da API do GitHub
         ...(!process.env.VITEST ? ['/api/github/contributors', '/api/github/releases'] : []),
+        // Pacote de mídias (Drive) — JSON estático para o app desktop
+        '/api/media-pack',
       ],
     },
   },
