@@ -8,6 +8,10 @@ vi.mock('firebase/auth', () => ({
   verifyPasswordResetCode: vi.fn(),
   signOut: vi.fn(),
   onAuthStateChanged: vi.fn(() => vi.fn()),
+  GoogleAuthProvider: class GoogleAuthProvider {
+    setCustomParameters() {}
+  },
+  signInWithPopup: vi.fn(),
 }))
 
 import {
@@ -17,6 +21,7 @@ import {
   verifyPasswordResetCode,
   signOut,
   onAuthStateChanged,
+  signInWithPopup,
 } from 'firebase/auth'
 
 // Mock useState from Nuxt — returns a reactive ref backed by a Map
@@ -127,6 +132,35 @@ describe('useFirebaseAuth', () => {
     const { error, login } = useFirebaseAuth()
     await expect(login('bad@test.com', 'wrong')).rejects.toThrow('Invalid credentials')
     expect(error.value).toBe('Invalid credentials')
+  })
+
+  it('googleLogin sets user on success (SPEC F1: Google login na mesma conta)', async () => {
+    const mockUser = { uid: 'g1', email: 'same@t.com' }
+    vi.mocked(signInWithPopup).mockResolvedValue({ user: mockUser } as never)
+    const { user, error, googleLogin } = useFirebaseAuth()
+    error.value = 'previous'
+    await googleLogin()
+    expect(signInWithPopup).toHaveBeenCalledWith(expect.anything(), expect.anything())
+    expect(user.value).toEqual(mockUser)
+    expect(error.value).toBeNull()
+  })
+
+  it('googleLogin sets error and rethrows on failure', async () => {
+    vi.mocked(signInWithPopup).mockRejectedValue(new Error('popup closed'))
+    const { error, googleLogin } = useFirebaseAuth()
+    await expect(googleLogin()).rejects.toThrow('popup closed')
+    expect(error.value).toBe('popup closed')
+  })
+
+  it('googleLogin throws "Firebase not initialized" when auth is null', async () => {
+    vi.stubGlobal(
+      'useFirebaseClient',
+      vi.fn(() => {
+        throw new Error('Firebase not configured')
+      }),
+    )
+    const { googleLogin } = useFirebaseAuth()
+    await expect(googleLogin()).rejects.toThrow('Firebase not initialized')
   })
 
   it('login throws "Firebase not initialized" when auth is null', async () => {

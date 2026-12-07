@@ -485,8 +485,8 @@
         <i class="ti ti-alert-triangle" aria-hidden="true" /> {{ histError }}
       </p>
       <p class="tele__sub tele__map-hint">
-        Verde/cinza = online/offline · UF mais acessada fica com verde mais forte · zoom mostra o
-        nome da cidade · só Brasil com UF
+        Verde/cinza = online/offline · UF mais acessada fica com verde mais forte · únicos por UF na
+        legenda abaixo · zoom mostra o nome da cidade · só Brasil com UF
       </p>
       <div v-if="histLoading && !mapPoints.length" class="tele__state">Carregando mapa…</div>
       <AdminTelemetryBrazilMap v-else :points="mapPoints" :live-online="summary.online" />
