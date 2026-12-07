@@ -24,7 +24,7 @@ export default defineEventHandler(async (event) => {
   try {
     const INFRA_PUBLIC_URL = 'http://137.131.142.73/piano-infra/infra'
 
-    const url = process.env.INFRA_URL ?? INFRA_PUBLIC_URL
+    const url = process.env.INFRA_URL?.trim() || INFRA_PUBLIC_URL
     const res = await $fetch.raw(url, {
       headers: { 'X-Infra-Token': token },
       signal: controller.signal,

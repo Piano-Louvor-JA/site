@@ -36,6 +36,7 @@ describe('GET /api/admin/infra', () => {
 
   afterEach(() => {
     delete process.env.INFRA_TOKEN
+    delete process.env.INFRA_URL
   })
 
   async function callHandler() {
@@ -57,6 +58,13 @@ describe('GET /api/admin/infra', () => {
     await callHandler()
     const url = String(fetchMock.mock.calls[0][0])
     expect(url).toBe('http://137.131.142.73/piano-infra/infra')
+  })
+
+  it.each(['', '   '])('usa o endpoint padrão quando INFRA_URL está vazia (%j)', async (url) => {
+    process.env.INFRA_URL = url
+    fetchMock.mockResolvedValue({ status: 200, _data: { generated_at: 1 } })
+    await callHandler()
+    expect(fetchMock.mock.calls[0][0]).toBe('http://137.131.142.73/piano-infra/infra')
   })
 
   it('permite sobrescrever a URL via INFRA_URL', async () => {
