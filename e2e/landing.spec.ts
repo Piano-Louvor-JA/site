@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Landing page', () => {
+  test.use({ locale: 'pt-BR' })
+
   test('displays hero section with correct content', async ({ page }) => {
     await page.goto('/')
 
@@ -52,16 +54,28 @@ test.describe('Landing page', () => {
     }
   })
 
-  test('renders 3 platform cards', async ({ page }) => {
+  test('renders all 6 platforms and navigates the carousel', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
 
     const platforms = page.locator('[data-testid="platform-card"]')
-    await expect(platforms).toHaveCount(3)
-
-    // Desktop, Web, Mobile
+    await expect(platforms).toHaveCount(6)
+    await expect(platforms.locator('.platforms__card-name')).toHaveText([
+      'Desktop Nativo',
+      'Web (Navegador)',
+      'Mobile',
+      'iOS',
+      'Smart TV',
+      'Voidbr',
+    ])
     await expect(platforms.nth(0)).toContainText('Recomendado')
-    await expect(platforms.nth(1).locator('.platforms__card-name')).toBeVisible()
-    await expect(platforms.nth(2).locator('.platforms__card-name')).toBeVisible()
+
+    const dots = page.locator('.platforms__dot')
+    await expect(dots).toHaveCount(6)
+    await dots.last().click()
+    await expect(platforms.last()).toBeInViewport()
+    await dots.first().click()
+    await expect(platforms.first()).toBeInViewport()
   })
 
   test('renders how it works with 4 steps', async ({ page }) => {

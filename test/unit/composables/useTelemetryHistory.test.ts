@@ -108,6 +108,25 @@ describe('useTelemetryHistory', () => {
     expect(sorted.map((i) => i.key)).toEqual(['c', 'b', 'a'])
   })
 
+  it('desempata rankings por nome sem alterar a ordem recebida da API', async () => {
+    const { sortRankingsByOnline } = await import('../../../app/composables/useTelemetryHistory')
+    const items = [
+      { key: 'z', label: 'Zebra', devices: 4, online: 1 },
+      { key: 'a', label: 'Água', devices: 4, online: 1 },
+    ]
+    expect(sortRankingsByOnline(items).map((item) => item.key)).toEqual(['a', 'z'])
+    expect(items.map((item) => item.key)).toEqual(['z', 'a'])
+  })
+
+  it('usa o rótulo quando falta o código e preserva UF desconhecida sem rótulo', async () => {
+    const { formatRankingLabel } = await import('../../../app/composables/useTelemetryHistory')
+    expect(formatRankingLabel('region', { key: '', label: 'sp', devices: 1, online: 0 })).toBe(
+      'São Paulo',
+    )
+    expect(formatRankingLabel('region', { key: 'zz', label: '', devices: 1, online: 0 })).toBe('ZZ')
+    expect(formatRankingLabel('region', { key: '', label: '', devices: 1, online: 0 })).toBe('')
+  })
+
   it('refresh reordena rankings por online', async () => {
     fetchMock
       .mockResolvedValueOnce({
