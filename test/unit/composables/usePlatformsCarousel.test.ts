@@ -21,6 +21,7 @@ vi.mock('gsap', () => ({
       ? undefined
       : {
           to: animation.to,
+          registerPlugin: vi.fn(),
           context: (fn: () => void) => {
             fn()
             return { revert: animation.revert }

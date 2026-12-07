@@ -12,6 +12,7 @@ import { onMounted, onUnmounted, ref, type Ref } from 'vue'
 
 // Tipos estruturais mínimos — GSAP é importado dinamicamente (client-only)
 interface GsapLike {
+  registerPlugin: (plugin: unknown) => void
   to: (target: Element | null, vars: Record<string, unknown>) => unknown
   context: (fn: () => void) => { revert: () => void }
 }
@@ -77,9 +78,10 @@ export function usePlatformsCarousel(track: Ref<HTMLElement | null>, count: numb
     if (!desktop || reduced) return
 
     const { gsap } = await import('gsap')
-    await import('gsap/ScrollTrigger') // registra o plugin ScrollTrigger
+    const { ScrollTrigger } = await import('gsap/ScrollTrigger')
     gsapInstance = gsap as unknown as GsapLike
     if (!gsapInstance) return
+    gsapInstance.registerPlugin(ScrollTrigger)
 
     ctx = gsapInstance.context(() => {
       const g = gsapInstance as GsapLike
