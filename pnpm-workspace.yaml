@@ -14,15 +14,18 @@ hoistPattern:
   # Commitlint keeps its own newer preset instead of leaking it to release notes.
   - '!conventional-changelog-conventionalcommits'
 overrides:
+  # GHSA-25mm-r35j-6hgm / GHSA-ph3c-p786-j4rp (e demais advisories tar <8):
+  # tar transitivo via @vercel/nft>@mapbox/node-pre-gyp e node-gyp (re2).
+  tar: ^8.0.5
   # GHSA-7487-9gcw-9w8w / GHSA-v674-7268-hvqh: limites de memória WebSocket.
   'websocket-driver@<0.8.1': '0.8.3'
   # GHSA-37g9-w4hg-h9qr: limite de memória nas respostas pong de WebSocket.
   'ws@>=8.0.0 <8.23.0': '8.23.0'
-  'vue-i18n@11': '11.4.14'
-  '@intlify/core@11': '11.4.14'
-  '@intlify/core-base@11': '11.4.14'
+  'vue-i18n@11': '11.4.19'
+  '@intlify/core@11': '11.4.19'
+  '@intlify/core-base@11': '11.4.19'
   'zod@4': '4.6.6'
-  '@intlify/shared@11': '11.4.14'
+  '@intlify/shared@11': '11.4.19'
   # Preset 10 usa funções de renderização, disponíveis no writer 9.
   '@semantic-release/release-notes-generator>conventional-changelog-writer': '^9.3.0'
   rollup: 4.62.4
@@ -66,7 +69,7 @@ overrides:
   better-sqlite3: '-'
   # GHSA-ghv9-86vm-4v8m: cross-spawn <7.1.0 (command injection no Windows).
   # Pin 7.1.x — 8.x quebra import default do Nuxt kit/devtools.
-  cross-spawn: '7.1.0'
+  cross-spawn: '7.1.1'
   # GHSA de out/2026 — fixes publicados, overrides com range >=:
   '@modelcontextprotocol/sdk': '>=1.31.0'
   '@simple-git/argv-parser': '>=2.0.1'
@@ -120,3 +123,4 @@ patchedDependencies:
 
 minimumReleaseAgeExclude:
   - websocket-driver@0.8.3
+  - tar@8.0.5
