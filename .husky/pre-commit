@@ -1,4 +1,8 @@
-pnpm lint-staged
+pnpm lint-staged || exit $?
 
-# gitleaks: bloqueia commit de secrets (Onda 0.2)
-/home/rafaelejosi/.local/bin/gitleaks git --pre-commit --staged
+# gitleaks deve estar no PATH de cada colaborador.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo 'Instale gitleaks e disponibilize o executável no PATH antes de commitar.' >&2
+  exit 1
+fi
+gitleaks git --pre-commit --staged
