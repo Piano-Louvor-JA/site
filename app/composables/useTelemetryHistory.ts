@@ -62,6 +62,14 @@ function withDisplayLabels(by: RankingDim, items: RankingItem[]): RankingItem[] 
   return items.map((item) => ({ ...item, label: formatRankingLabel(by, item) }))
 }
 
+/** Padrão do dashboard: quem está online agora sobe; empate por volume 90d. */
+export function sortRankingsByOnline(items: RankingItem[]): RankingItem[] {
+  return [...items].sort(
+    (a, b) =>
+      b.online - a.online || b.devices - a.devices || a.label.localeCompare(b.label, 'pt-BR'),
+  )
+}
+
 async function adminToken(): Promise<string> {
   const { $firebaseAuth } = useNuxtApp() as unknown as {
     $firebaseAuth: { currentUser: { getIdToken(): Promise<string> } | null }
@@ -114,7 +122,7 @@ export function useTelemetryHistory() {
         }),
       ])
       history.value = h
-      rankings.value = withDisplayLabels(rankingBy.value, r.items)
+      rankings.value = sortRankingsByOnline(withDisplayLabels(rankingBy.value, r.items))
       mapPoints.value = m.points
     } catch (e) {
       error.value = errorMessage(e, 'Não foi possível carregar o histórico.')
@@ -134,7 +142,7 @@ export function useTelemetryHistory() {
         `${base}/v1/telemetry/rankings?days=${days.value}&by=${by}&limit=40`,
         { headers: { Authorization: `Bearer ${token}` } },
       )
-      rankings.value = withDisplayLabels(by, data.items)
+      rankings.value = sortRankingsByOnline(withDisplayLabels(by, data.items))
     } catch (e) {
       error.value = errorMessage(e, 'Não foi possível carregar o ranking.')
     } finally {

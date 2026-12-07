@@ -98,6 +98,44 @@ describe('useTelemetryHistory', () => {
     expect(hist.maxRankDevices.value).toBe(0)
   })
 
+  it('sortRankingsByOnline: online sobe antes do volume 90d', async () => {
+    const { sortRankingsByOnline } = await import('../../../app/composables/useTelemetryHistory')
+    const sorted = sortRankingsByOnline([
+      { key: 'a', label: 'Grande', devices: 13, online: 0 },
+      { key: 'b', label: 'Pequena', devices: 2, online: 1 },
+      { key: 'c', label: 'Média', devices: 5, online: 1 },
+    ])
+    expect(sorted.map((i) => i.key)).toEqual(['c', 'b', 'a'])
+  })
+
+  it('refresh reordena rankings por online', async () => {
+    fetchMock
+      .mockResolvedValueOnce({
+        period_days: 90,
+        generated_at: '2026-11-27T12:00:00.000Z',
+        online_window_min: 11,
+        totals: {
+          seen: 3,
+          online: 1,
+          offline_seen: 2,
+          with_church: 2,
+          with_geo: 3,
+          by_platform: {},
+        },
+      })
+      .mockResolvedValueOnce({
+        items: [
+          { key: 'grande', label: 'Grande', devices: 13, online: 0 },
+          { key: 'online', label: 'Online', devices: 2, online: 1 },
+        ],
+      })
+      .mockResolvedValueOnce({ points: [] })
+
+    const hist = await loadComposable()
+    await hist.refresh()
+    expect(hist.rankings.value.map((i) => i.key)).toEqual(['online', 'grande'])
+  })
+
   it('refresh monta URLs e headers corretos (remove "/" final da base)', async () => {
     pianoApiBase = 'https://api.example/'
     fetchMock.mockResolvedValueOnce({}).mockResolvedValueOnce({ items: [] }).mockResolvedValueOnce({
