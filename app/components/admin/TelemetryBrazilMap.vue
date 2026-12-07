@@ -102,9 +102,11 @@
     return out
   })
 
-  /** Legenda abaixo do canvas: só UF + únicos (90d), ordenada por volume. */
+  /** Legenda abaixo do canvas: online primeiro; empate por volume 90d. */
   const ufLegend = computed((): UfLegendItem[] => {
-    return [...ufLabels.value].sort((a, b) => b.devices - a.devices || a.uf.localeCompare(b.uf))
+    return [...ufLabels.value].sort(
+      (a, b) => b.online - a.online || b.devices - a.devices || a.uf.localeCompare(b.uf),
+    )
   })
 
   const showCityLabels = computed(() => zoom.value >= LABEL_ZOOM)
