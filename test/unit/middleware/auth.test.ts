@@ -84,13 +84,13 @@ describe('auth middleware', () => {
     mockUser.value = { uid: 'member', getIdToken: mockGetIdToken }
     mockFetch.mockRejectedValueOnce(Object.assign(new Error('Forbidden'), { statusCode: 403 }))
     await middleware({ path: '/admin' } as never)
-    expect(mockNavigateTo).toHaveBeenCalledWith('/')
+    expect(mockNavigateTo).toHaveBeenCalledWith('/admin/login')
   })
 
   it('indisponibilidade da autorização não libera o painel', async () => {
     mockUser.value = { uid: 'member', getIdToken: mockGetIdToken }
     mockFetch.mockRejectedValueOnce(Object.assign(new Error('Unavailable'), { statusCode: 503 }))
     await middleware({ path: '/admin' } as never)
-    expect(mockNavigateTo).toHaveBeenCalledWith('/')
+    expect(mockNavigateTo).toHaveBeenCalledWith('/admin/login')
   })
 })
