@@ -9,7 +9,7 @@
     title: 'Admin · Piano Louvor JA',
   })
 
-  const { login, sendPasswordReset, user, error } = useFirebaseAuth()
+  const { login, sendPasswordReset, user, error, logout, getToken } = useFirebaseAuth()
   const email = ref('')
   const password = ref('')
   const loading = ref(false)
@@ -17,6 +17,7 @@
   const showPassword = ref(false)
   const resetMode = ref(false)
   const resetSent = ref(false)
+  const checkingSession = ref(false)
 
   const returnToLogin = () => {
     resetMode.value = false
@@ -29,18 +30,43 @@
     errorMsg.value = ''
   }
 
+  /** Só entra no painel se /api/auth/verify autorizar GM. */
+  async function enterAdminOrReject(): Promise<boolean> {
+    const token = await getToken()
+    if (!token) return false
+    try {
+      await $fetch('/api/auth/verify', {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      await navigateTo('/admin')
+      return true
+    } catch {
+      await logout('/admin/login')
+      errorMsg.value = 'Esta conta não tem permissão de administrador (GM).'
+      return false
+    }
+  }
+
   // If arriving from password reset email (oobCode in URL), redirect to reset page
   const route = useRoute()
   if (route.query.oobCode) {
     navigateTo(`/admin/reset-password${route.fullPath.substring(route.fullPath.indexOf('?'))}`)
   }
 
-  // Redirect if already logged in
-  watchEffect(() => {
-    if (user.value) {
-      navigateTo('/admin')
-    }
-  })
+  // Sessão Firebase existente: só redireciona se for GM (evita loop login↔admin).
+  watch(
+    user,
+    async (u) => {
+      if (!u || checkingSession.value || loading.value) return
+      checkingSession.value = true
+      try {
+        await enterAdminOrReject()
+      } finally {
+        checkingSession.value = false
+      }
+    },
+    { immediate: true },
+  )
 
   const handleSubmit = async () => {
     errorMsg.value = ''
@@ -51,7 +77,7 @@
         resetSent.value = true
       } else {
         await login(email.value, password.value)
-        navigateTo('/admin')
+        await enterAdminOrReject()
       }
     } catch {
       errorMsg.value = resetMode.value

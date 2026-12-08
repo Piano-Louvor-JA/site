@@ -32,6 +32,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
       headers: { Authorization: `Bearer ${token}` },
     })
   } catch {
-    return navigateTo('/')
+    // Sem GM: volta ao login (não à home) para permitir trocar de conta.
+    return navigateTo('/admin/login')
   }
 })
