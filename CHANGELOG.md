@@ -3,6 +3,68 @@
 All notable changes to this project are documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.19.0](https://github.com/Piano-Louvor-JA/site/compare/v1.18.0...v1.19.0) (2026-12-08)
+
+### Features
+
+- **admin:** nomes legíveis e legenda de UF na telemetria ([08a302e](https://github.com/Piano-Louvor-JA/site/commit/08a302ea10a2391b06c8bc75b0154f9fcdff7715))
+- **admin:** review post upserts firestore members (SPEC piano-admin-comunidade-aprovacao v1.0.0) ([a203d0f](https://github.com/Piano-Louvor-JA/site/commit/a203d0f4807be150138c5cf05a67ae24c0b4b86a))
+- **admin:** tela de sync manual do catálogo (/admin/sync) — t_542521b1 ([7cea250](https://github.com/Piano-Louvor-JA/site/commit/7cea250c9d2f0170cd646e1adb10a9adfe9a39f5))
+- **api:** expõe /api/media-pack para o desktop baixar mídias ([87d58ef](https://github.com/Piano-Louvor-JA/site/commit/87d58eff02ec9b385c10f41aa6d4331da064ce5d))
+- **download:** seção 'Outras formas de instalar' (SPEC-download-alternativos-v1.1.0) ([0c9b36f](https://github.com/Piano-Louvor-JA/site/commit/0c9b36f3b3ba780eea1ba07bbf478df909c746da))
+- **member-area:** login, perfil e home por papel (SPEC piano-site-area-membro v1.0.0) ([0d1aa21](https://github.com/Piano-Louvor-JA/site/commit/0d1aa21b999f1a29e2ebea4ddbdc157b63613a97)), references [api#320](https://github.com/api/issues/320)
+- **platforms:** carrossel 6 plataformas com prints reais + GSAP snap (Fase 3) ([c7b33ac](https://github.com/Piano-Louvor-JA/site/commit/c7b33ac077d790de23983d9abe696b071c5e0639))
+- **tickets:** detalhe de triagem com diagnóstico colapsável + link no admin (SPEC-B1.2) ([c677c1b](https://github.com/Piano-Louvor-JA/site/commit/c677c1ba1bccf6afc7385717c42bea8414dd5d1c))
+
+### Bug Fixes
+
+- **admin:** fall back when infra URL is empty ([71820a0](https://github.com/Piano-Louvor-JA/site/commit/71820a04e3c60564eb99953358049757fa76b83b))
+- **admin:** infra via endpoint público + documentacao com Bearer token ([a9b2a04](https://github.com/Piano-Louvor-JA/site/commit/a9b2a04ad61323754de29372bbe086bdabc20e60))
+- **admin:** rankings de telemetria ordenam por online por padrão ([110b4a8](https://github.com/Piano-Louvor-JA/site/commit/110b4a814ec56395dc90499ec57c366cd93d6d7b))
+- **auth:** require firestore gm for administrative access ([ab69571](https://github.com/Piano-Louvor-JA/site/commit/ab69571a1baa216fb49b58d7372f1cdabfb964db))
+- **carousel:** preserve reduced-motion navigation and cleanup during imports ([b9f5d1c](https://github.com/Piano-Louvor-JA/site/commit/b9f5d1c46bcf102fd228abb96cef6f009c5eeb07))
+- **carousel:** register ScrollTrigger before creating animation ([7c8413c](https://github.com/Piano-Louvor-JA/site/commit/7c8413c7421d3e227129bd74b352abbd1c51a265))
+- **ci:** instala gitleaks no workflow Release para o commit do semantic-release ([b13b18c](https://github.com/Piano-Louvor-JA/site/commit/b13b18c57bb4116f7c8c0a7d58fd256a9ffe22f3))
+- **deps:** override tar ^8.0.5 (GHSA-25mm-r35j-6hgm, GHSA-ph3c-p786-j4rp) ([8216217](https://github.com/Piano-Louvor-JA/site/commit/821621703839a92faa39fc007026709907eb2b47)), references [#208](https://github.com/Piano-Louvor-JA/site/issues/208)
+- **deps:** overrides p/ advisories high tar, cross-spawn, vue-i18n ([601b2eb](https://github.com/Piano-Louvor-JA/site/commit/601b2ebbb2abaef39d9f15f87d70986eb12740a3))
+- **deps:** patch current i18n and cross-spawn advisories ([1f22d91](https://github.com/Piano-Louvor-JA/site/commit/1f22d917a3b573fe8b82aeaa567d6fe7a12a8ac8))
+- **deps:** patch vulnerable transitive ws versions ([d760b22](https://github.com/Piano-Louvor-JA/site/commit/d760b220184c1cb8d72a02721c29760164806802))
+- **deps:** patch websocket-driver memory exhaustion ([e820acc](https://github.com/Piano-Louvor-JA/site/commit/e820acc62f8b7c272313c563aea1249159df92c9))
+- **member-area:** terminate session when signing out ([852a952](https://github.com/Piano-Louvor-JA/site/commit/852a952042845b80a17edcfc6ed4e3e1a4994971))
+- **member-avatar:** resolve media URLs and authenticate private previews ([af512fa](https://github.com/Piano-Louvor-JA/site/commit/af512fae195e8f35e47c5edd1cdcd00a3b82aa4a))
+- **member-profile:** show errors after profile loads ([7e98b68](https://github.com/Piano-Louvor-JA/site/commit/7e98b6805d7433d8519f9bbc9750f33f58e61f20))
+- **roster:** avatar fallback neutro em gênero ([1fdcfd9](https://github.com/Piano-Louvor-JA/site/commit/1fdcfd93fb97069291a1412570b8582e17906b09))
+- **security:** pin cross-spawn 7.1.0 for GHSA-ghv9-86vm-4v8m ([130158f](https://github.com/Piano-Louvor-JA/site/commit/130158fadc4422e8a381b1242e7c50568ba82833))
+- **security:** use portable gitleaks hook and preserve lint failures ([8aaf424](https://github.com/Piano-Louvor-JA/site/commit/8aaf42467e344e059456cf4e012d37289f89e813))
+- **test:** header AC12 falha sem header e cobre rotas membro ([f828915](https://github.com/Piano-Louvor-JA/site/commit/f828915e7bb0f492888531a52bb4c574467bf0ba))
+- **test:** mock de módulo useMemberApi (import explícito nas páginas) + prettier ([f7e925c](https://github.com/Piano-Louvor-JA/site/commit/f7e925ca6fbf02142bd888b2bc887b3cf13eca0e))
+- **theme:** contraste AA no light e elevacao de camadas no dark (audit 30/09) ([2e12958](https://github.com/Piano-Louvor-JA/site/commit/2e129581bd73e3dd4a4d9dc29f9bf8d7f2a953c4)), references [#b45e2f](https://github.com/Piano-Louvor-JA/site/issues/b45e2f) [#a0522a](https://github.com/Piano-Louvor-JA/site/issues/a0522a) [#F8F9FF](https://github.com/Piano-Louvor-JA/site/issues/F8F9FF) [#2a2a2a](https://github.com/Piano-Louvor-JA/site/issues/2a2a2a) [#64748b](https://github.com/Piano-Louvor-JA/site/issues/64748b)
+
+### Tests
+
+- restore production coverage and six-platform carousel checks ([e7ca20e](https://github.com/Piano-Louvor-JA/site/commit/e7ca20e57a8a91e5bec0042df719375910e2fc32))
+- strengthen platform, member API and map interaction contracts ([3d3250a](https://github.com/Piano-Louvor-JA/site/commit/3d3250a0f0b997f4734df3f7039a6dda22de54f9))
+
+### Styles
+
+- **admin/sync:** design system dark — t_542521b1 ([ed9eab0](https://github.com/Piano-Louvor-JA/site/commit/ed9eab05b01e5ba73e1fbc7d1ac36af2f7c3e194))
+- prettier format ([a2ef877](https://github.com/Piano-Louvor-JA/site/commit/a2ef8779dacd787c27c6193311213e697ff82b05))
+- prettier format tickets admin ([107b3f4](https://github.com/Piano-Louvor-JA/site/commit/107b3f4614bd17a40de3d074e95e2c3e2fc7af6c))
+- prettier nos arquivos do fix ([466d433](https://github.com/Piano-Louvor-JA/site/commit/466d43320f1eae173a7896a687a8149119fe3049))
+- **tickets-admin:** aplica design system do admin (cards dark, badges coloridas, form de triage) — CSS antes inexistente ([3859a19](https://github.com/Piano-Louvor-JA/site/commit/3859a19f1a054488e9aad732487c1d915dab4830))
+- **tickets:** estiliza detalhe/diagnóstico e cobre getTriageDetail 100% ([894ed73](https://github.com/Piano-Louvor-JA/site/commit/894ed734b3f2aefd7f2847a21a24710caeb7ab28))
+
+### Miscellaneous Chores
+
+- **audit:** ignora advisories high do node-tar via node-pre-gyp (dev/build) ([13e01c8](https://github.com/Piano-Louvor-JA/site/commit/13e01c8524d163501c1d94cd9f6f9fcf268764a3))
+- **deps:** bump the npm-dependencies group across 1 directory with 28 updates ([5d70494](https://github.com/Piano-Louvor-JA/site/commit/5d70494d64441918a8fddb6480fd23ef28a6657f))
+- **lint:** ignorar .worktrees no eslint e prettier (worktrees locais de agentes) ([217911d](https://github.com/Piano-Louvor-JA/site/commit/217911df861da7b72a0e8d8e6232236c7613ce80))
+- merge staging into feat/admin-sync-manual ([5b3238a](https://github.com/Piano-Louvor-JA/site/commit/5b3238afa3b236de76f73cabd98e6e461afa36e3))
+- merge staging into feat/admin-tickets-page ([f1af1e8](https://github.com/Piano-Louvor-JA/site/commit/f1af1e801b5c818b3436ed2ed19dd98e374354c7))
+- retrigger hostinger preview build ([fbc0c82](https://github.com/Piano-Louvor-JA/site/commit/fbc0c82b67743cdac41ed3a4eaa75c0c0fb244a5))
+- retrigger hostinger preview build ([4bb439b](https://github.com/Piano-Louvor-JA/site/commit/4bb439b6b9b602f16bb8be959c74983604aa0345))
+- **security:** gitleaks no pre-commit (Onda 0.2) ([f1442c1](https://github.com/Piano-Louvor-JA/site/commit/f1442c12b080bf10953db4262b56bf3730b39afc))
+
 ## [1.18.0](https://github.com/Piano-Louvor-JA/site/compare/v1.17.0...v1.18.0) (2026-11-28)
 
 ### Features
