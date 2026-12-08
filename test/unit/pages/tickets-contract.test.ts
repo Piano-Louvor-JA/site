@@ -123,4 +123,30 @@ describe('ticket pages with real API response shapes', () => {
     expect(JSON.parse(sent[1].body)).toEqual({ tenant_id: 'organization' })
     expect(wrapper.find('[data-testid="ai-note"]').exists()).toBe(false)
   })
+
+  it('useTicketsApi().getTriageDetail chama GET /admin/triage/:id', async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          id: 'triage-uuid',
+          protocol: 'PROTO-REFERENCE',
+          requester_name: 'Maria',
+          requester_email: 'maria@example.com',
+          subject: 'Ajuda',
+          message: 'Detalhe',
+          status: 'new',
+          diagnostics: { ok: true },
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      ),
+    )
+    const { useTicketsApi } = await import('~/composables/useTicketsApi')
+    const detail = await useTicketsApi().getTriageDetail('triage-uuid')
+    expect(detail.diagnostics).toEqual({ ok: true })
+    expect(
+      fetchMock.mock.calls.some((c) =>
+        String(c[0]).endsWith('/v1/tickets/admin/triage/triage-uuid'),
+      ),
+    ).toBe(true)
+  })
 })

@@ -8,6 +8,10 @@ vi.mock('firebase/auth', () => ({
   verifyPasswordResetCode: vi.fn(),
   signOut: vi.fn(),
   onAuthStateChanged: vi.fn(() => vi.fn()),
+  GoogleAuthProvider: class GoogleAuthProvider {
+    setCustomParameters() {}
+  },
+  signInWithPopup: vi.fn(),
 }))
 
 import {
@@ -17,6 +21,7 @@ import {
   verifyPasswordResetCode,
   signOut,
   onAuthStateChanged,
+  signInWithPopup,
 } from 'firebase/auth'
 
 // Mock useState from Nuxt — returns a reactive ref backed by a Map
@@ -129,6 +134,35 @@ describe('useFirebaseAuth', () => {
     expect(error.value).toBe('Invalid credentials')
   })
 
+  it('googleLogin sets user on success (SPEC F1: Google login na mesma conta)', async () => {
+    const mockUser = { uid: 'g1', email: 'same@t.com' }
+    vi.mocked(signInWithPopup).mockResolvedValue({ user: mockUser } as never)
+    const { user, error, googleLogin } = useFirebaseAuth()
+    error.value = 'previous'
+    await googleLogin()
+    expect(signInWithPopup).toHaveBeenCalledWith(expect.anything(), expect.anything())
+    expect(user.value).toEqual(mockUser)
+    expect(error.value).toBeNull()
+  })
+
+  it('googleLogin sets error and rethrows on failure', async () => {
+    vi.mocked(signInWithPopup).mockRejectedValue(new Error('popup closed'))
+    const { error, googleLogin } = useFirebaseAuth()
+    await expect(googleLogin()).rejects.toThrow('popup closed')
+    expect(error.value).toBe('popup closed')
+  })
+
+  it('googleLogin throws "Firebase not initialized" when auth is null', async () => {
+    vi.stubGlobal(
+      'useFirebaseClient',
+      vi.fn(() => {
+        throw new Error('Firebase not configured')
+      }),
+    )
+    const { googleLogin } = useFirebaseAuth()
+    await expect(googleLogin()).rejects.toThrow('Firebase not initialized')
+  })
+
   it('login throws "Firebase not initialized" when auth is null', async () => {
     vi.stubGlobal(
       'useFirebaseClient',
@@ -223,6 +257,28 @@ describe('useFirebaseAuth', () => {
     user.value = { uid: '123' } as never
     await logout()
     expect(user.value).toBeNull()
+  })
+
+  it('logout de membro limpa a sessão e usa o destino de login informado', async () => {
+    const navigate = vi.fn(async (_path: string) => undefined)
+    vi.stubGlobal('navigateTo', navigate)
+    vi.mocked(signOut).mockResolvedValue(undefined as never)
+    const { user, logout } = useFirebaseAuth()
+    user.value = { uid: 'member' } as never
+    await logout('/login')
+    expect(signOut).toHaveBeenCalled()
+    expect(user.value).toBeNull()
+    expect(navigate).toHaveBeenCalledWith('/login')
+  })
+
+  it('clique no botão admin mantém o destino padrão de saída', async () => {
+    const navigate = vi.fn(async (_path: string) => undefined)
+    vi.stubGlobal('navigateTo', navigate)
+    vi.mocked(signOut).mockResolvedValue(undefined as never)
+    const { logout } = useFirebaseAuth()
+    await logout(new MouseEvent('click'))
+    expect(signOut).toHaveBeenCalled()
+    expect(navigate).toHaveBeenCalledWith('/admin/login')
   })
 
   it('logout does NOT call signOut when auth is null', async () => {

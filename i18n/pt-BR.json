@@ -60,7 +60,8 @@
       "feature1": "Projeção multi-tela",
       "feature2": "Modo offline total",
       "feature3": "Atalhos de teclado",
-      "cta": "Saiba Mais"
+      "cta": "Saiba Mais",
+      "shotAlt": "Tela do app PIANO no desktop com projeção do culto"
     },
     "web": {
       "badge": "Acessar Agora",
@@ -70,7 +71,8 @@
       "feature1": "Sem instalação",
       "feature2": "Funciona em qualquer SO",
       "feature3": "Atualizações automáticas",
-      "cta": "Abrir no Navegador"
+      "cta": "Abrir no Navegador",
+      "shotAlt": "Interface web do PIANO aberta no navegador"
     },
     "mobile": {
       "badge": "Novo",
@@ -80,7 +82,41 @@
       "feature1": "Android nativo disponível",
       "feature2": "Controle do palco digital",
       "feature3": "iOS em desenvolvimento",
-      "cta": "Baixar App"
+      "cta": "Baixar App",
+      "shotAlt": "App Android do PIANO com controle do palco"
+    },
+    "ios": {
+      "shotAlt": "Ícone do app PIANO para iOS",
+      "badge": "TestFlight",
+      "title": "iOS",
+      "subtitle": "iPhone e iPad",
+      "description": "Versão iOS em TestFlight: leve o controle do palco no bolso com a experiência nativa do iPhone.",
+      "feature1": "iPhone e iPad",
+      "feature2": "Sincroniza na nuvem",
+      "feature3": "Modo offline",
+      "cta": "Participar do Beta"
+    },
+    "tv": {
+      "shotAlt": "Palco na Smart TV exibindo hino projetado",
+      "badge": "Palco",
+      "title": "Smart TV",
+      "subtitle": "Receptor de palco",
+      "description": "Transforme qualquer Smart TV num receptor de palco: a TV exibe hinos e liturgia enquanto você controla tudo pelo celular.",
+      "feature1": "Receptor dedicado",
+      "feature2": "Controle pelo celular",
+      "feature3": "Espelhamento por cast",
+      "cta": "Ver Palco"
+    },
+    "voidbr": {
+      "shotAlt": "Tela do Voidbr com build Linux do PIANO",
+      "badge": "Comunidade",
+      "title": "Voidbr",
+      "subtitle": "Linux pela comunidade",
+      "description": "Voidbr empacota e distribui o PIANO para distribuições Linux — build da comunidade, mesma experiência completa.",
+      "feature1": "Empacotamento Linux",
+      "feature2": "Instalação via pendrive",
+      "feature3": "100% offline",
+      "cta": "Conhecer o Voidbr"
     }
   },
   "notifyModal": {
@@ -916,6 +952,30 @@
     }
   },
   "download": {
+    "alt": {
+      "title": "Outras formas de instalar",
+      "soon": "Em breve",
+      "groups": {
+        "linux": "Linux",
+        "windows": "Windows",
+        "macos": "macOS"
+      },
+      "items": {
+        "deb-x64": "DEB (x64)",
+        "deb-arm64": "DEB (ARM64)",
+        "rpm-x64": "RPM (x64)",
+        "rpm-arm64": "RPM (ARM64)",
+        "pacman-x64": "Pacman (x64)",
+        "pacman-arm64": "Pacman (ARM64)",
+        "targz-x64": "Tar.gz (x64)",
+        "targz-arm64": "Tar.gz (ARM64)",
+        "snap": "Snap (x64)",
+        "flatpak": "Flatpak",
+        "win-portable": "Portátil (.exe)",
+        "win-appx": "Pacote .appx",
+        "mac-zip": "Arquivo .zip"
+      }
+    },
     "metaTitle": "Baixar — PIANO LouvorJA",
     "metaDescription": "Baixe o PIANO LouvorJA para desktop (Linux, Windows, macOS), use o web app no navegador, ou acompanhe o roadmap mobile.",
     "heroEyebrow": "Downloads",
@@ -1203,8 +1263,12 @@
       "default": {
         "role": "Membro da equipe"
       },
-      "Lipesantos658": { "role": "Dev Junior" },
-      "venatornocte": { "role": "Dev Junior" }
+      "Lipesantos658": {
+        "role": "Dev Junior"
+      },
+      "venatornocte": {
+        "role": "Dev Junior"
+      }
     },
     "work": {
       "title": "Como trabalhamos",

@@ -22,7 +22,10 @@ export default defineEventHandler(async (event) => {
   const timer = setTimeout(() => controller.abort(), 10_000)
 
   try {
-    const res = await $fetch.raw('http://100.124.203.116:3020/infra', {
+    const INFRA_PUBLIC_URL = 'http://137.131.142.73/piano-infra/infra'
+
+    const url = process.env.INFRA_URL?.trim() || INFRA_PUBLIC_URL
+    const res = await $fetch.raw(url, {
       headers: { 'X-Infra-Token': token },
       signal: controller.signal,
       ignoreResponseError: true,

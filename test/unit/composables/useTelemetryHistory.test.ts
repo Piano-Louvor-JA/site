@@ -83,7 +83,7 @@ describe('useTelemetryHistory', () => {
       'Igrejas',
       'Distritos',
       'Cidades',
-      'Estados (UF)',
+      'Estados',
       'Países',
       'Sistema operacional',
     ])
@@ -96,6 +96,63 @@ describe('useTelemetryHistory', () => {
     expect(hist.loading.value).toBe(false)
     expect(hist.error.value).toBeNull()
     expect(hist.maxRankDevices.value).toBe(0)
+  })
+
+  it('sortRankingsByOnline: online sobe antes do volume 90d', async () => {
+    const { sortRankingsByOnline } = await import('../../../app/composables/useTelemetryHistory')
+    const sorted = sortRankingsByOnline([
+      { key: 'a', label: 'Grande', devices: 13, online: 0 },
+      { key: 'b', label: 'Pequena', devices: 2, online: 1 },
+      { key: 'c', label: 'Média', devices: 5, online: 1 },
+    ])
+    expect(sorted.map((i) => i.key)).toEqual(['c', 'b', 'a'])
+  })
+
+  it('desempata rankings por nome sem alterar a ordem recebida da API', async () => {
+    const { sortRankingsByOnline } = await import('../../../app/composables/useTelemetryHistory')
+    const items = [
+      { key: 'z', label: 'Zebra', devices: 4, online: 1 },
+      { key: 'a', label: 'Água', devices: 4, online: 1 },
+    ]
+    expect(sortRankingsByOnline(items).map((item) => item.key)).toEqual(['a', 'z'])
+    expect(items.map((item) => item.key)).toEqual(['z', 'a'])
+  })
+
+  it('usa o rótulo quando falta o código e preserva UF desconhecida sem rótulo', async () => {
+    const { formatRankingLabel } = await import('../../../app/composables/useTelemetryHistory')
+    expect(formatRankingLabel('region', { key: '', label: 'sp', devices: 1, online: 0 })).toBe(
+      'São Paulo',
+    )
+    expect(formatRankingLabel('region', { key: 'zz', label: '', devices: 1, online: 0 })).toBe('ZZ')
+    expect(formatRankingLabel('region', { key: '', label: '', devices: 1, online: 0 })).toBe('')
+  })
+
+  it('refresh reordena rankings por online', async () => {
+    fetchMock
+      .mockResolvedValueOnce({
+        period_days: 90,
+        generated_at: '2026-11-27T12:00:00.000Z',
+        online_window_min: 11,
+        totals: {
+          seen: 3,
+          online: 1,
+          offline_seen: 2,
+          with_church: 2,
+          with_geo: 3,
+          by_platform: {},
+        },
+      })
+      .mockResolvedValueOnce({
+        items: [
+          { key: 'grande', label: 'Grande', devices: 13, online: 0 },
+          { key: 'online', label: 'Online', devices: 2, online: 1 },
+        ],
+      })
+      .mockResolvedValueOnce({ points: [] })
+
+    const hist = await loadComposable()
+    await hist.refresh()
+    expect(hist.rankings.value.map((i) => i.key)).toEqual(['online', 'grande'])
   })
 
   it('refresh monta URLs e headers corretos (remove "/" final da base)', async () => {
@@ -125,6 +182,30 @@ describe('useTelemetryHistory', () => {
       'https://api.example/v1/telemetry/map?days=30&country=BR',
       { headers },
     )
+  })
+
+  it('refresh formata país/estado quando rankingBy é country ou region', async () => {
+    fetchMock
+      .mockResolvedValueOnce({})
+      .mockResolvedValueOnce({
+        items: [{ key: 'BR', label: 'BR', devices: 4, online: 1 }],
+      })
+      .mockResolvedValueOnce({ points: [] })
+    const hist = await loadComposable()
+    hist.rankingBy.value = 'country'
+    await hist.refresh()
+    expect(hist.rankings.value[0].label).toBe('Brasil')
+
+    fetchMock.mockReset()
+    fetchMock
+      .mockResolvedValueOnce({})
+      .mockResolvedValueOnce({
+        items: [{ key: 'BA', label: 'BA', devices: 2, online: 0 }],
+      })
+      .mockResolvedValueOnce({ points: [] })
+    hist.rankingBy.value = 'region'
+    await hist.refresh()
+    expect(hist.rankings.value[0].label).toBe('Bahia')
   })
 
   it('refresh liga e desliga loading e limpa erro anterior', async () => {
@@ -250,10 +331,32 @@ describe('useTelemetryHistory', () => {
       'https://api.example/v1/telemetry/rankings?days=15&by=region&limit=40',
       { headers: { Authorization: 'Bearer token-admin' } },
     )
-    expect(hist.rankings.value).toEqual([{ key: 'SP', label: 'SP', devices: 7, online: 2 }])
+    expect(hist.rankings.value).toEqual([{ key: 'SP', label: 'São Paulo', devices: 7, online: 2 }])
     expect(hist.maxRankDevices.value).toBe(7)
     expect(hist.loading.value).toBe(false)
     expect(hist.error.value).toBeNull()
+  })
+
+  it('setRankingBy country exibe nome completo do país', async () => {
+    fetchMock.mockResolvedValueOnce({
+      items: [
+        { key: 'BR', label: 'BR', devices: 10, online: 2 },
+        { key: 'GB', label: 'GB', devices: 3, online: 0 },
+      ],
+    })
+    const hist = await loadComposable()
+    await hist.setRankingBy('country')
+    expect(hist.rankings.value.map((i) => i.label)).toEqual(['Brasil', 'Reino Unido'])
+  })
+
+  it('formatRankingLabel cobre UF desconhecida e outras dimensões', async () => {
+    const { formatRankingLabel } = await import('../../../app/composables/useTelemetryHistory')
+    expect(formatRankingLabel('region', { key: 'ZZ', label: 'ZZ', devices: 1, online: 0 })).toBe(
+      'ZZ',
+    )
+    expect(formatRankingLabel('church', { key: 'a', label: 'IASD A', devices: 1, online: 0 })).toBe(
+      'IASD A',
+    )
   })
 
   it('setRankingBy limpa erro anterior', async () => {

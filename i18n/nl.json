@@ -60,7 +60,8 @@
       "feature1": "Projectie op meerdere schermen",
       "feature2": "Volledige offlinemodus",
       "feature3": "Sneltoetsen",
-      "cta": "Meer informatie"
+      "cta": "Meer informatie",
+      "shotAlt": "PIANO desktop app screen showing worship projection"
     },
     "web": {
       "badge": "Nu openen",
@@ -70,7 +71,8 @@
       "feature1": "Geen installatie",
       "feature2": "Werkt op elk besturingssysteem",
       "feature3": "Automatische updates",
-      "cta": "Openen in browser"
+      "cta": "Openen in browser",
+      "shotAlt": "PIANO web interface open in the browser"
     },
     "mobile": {
       "badge": "Nieuw",
@@ -80,7 +82,41 @@
       "feature1": "Native Android beschikbaar",
       "feature2": "Bediening van digitaal podium",
       "feature3": "iOS in ontwikkeling",
-      "cta": "App downloaden"
+      "cta": "App downloaden",
+      "shotAlt": "PIANO Android app with stage control"
+    },
+    "ios": {
+      "shotAlt": "PIANO app icon for iOS",
+      "badge": "TestFlight",
+      "title": "iOS",
+      "subtitle": "iPhone and iPad",
+      "description": "iOS version on TestFlight: carry stage control in your pocket with a native iPhone experience.",
+      "feature1": "iPhone and iPad",
+      "feature2": "Cloud sync",
+      "feature3": "Offline mode",
+      "cta": "Join the Beta"
+    },
+    "tv": {
+      "shotAlt": "Stage on a Smart TV displaying a projected hymn",
+      "badge": "Stage",
+      "title": "Smart TV",
+      "subtitle": "Stage receiver",
+      "description": "Turn any Smart TV into a stage receiver: the TV shows hymns and liturgy while you control everything from your phone.",
+      "feature1": "Dedicated receiver",
+      "feature2": "Phone control",
+      "feature3": "Cast mirroring",
+      "cta": "See Stage"
+    },
+    "voidbr": {
+      "shotAlt": "Voidbr screen running the PIANO Linux build",
+      "badge": "Community",
+      "title": "Voidbr",
+      "subtitle": "Linux by the community",
+      "description": "Voidbr packages and ships PIANO for Linux distributions — a community build with the same full experience.",
+      "feature1": "Linux packaging",
+      "feature2": "USB stick install",
+      "feature3": "Fully offline",
+      "cta": "Meet Voidbr"
     }
   },
   "notifyModal": {
@@ -916,6 +952,30 @@
     }
   },
   "download": {
+    "alt": {
+      "title": "Andere manieren om te installeren",
+      "soon": "Binnenkort",
+      "groups": {
+        "linux": "Linux",
+        "windows": "Windows",
+        "macos": "macOS"
+      },
+      "items": {
+        "deb-x64": "DEB (x64)",
+        "deb-arm64": "DEB (ARM64)",
+        "rpm-x64": "RPM (x64)",
+        "rpm-arm64": "RPM (ARM64)",
+        "pacman-x64": "Pacman (x64)",
+        "pacman-arm64": "Pacman (ARM64)",
+        "targz-x64": "Tar.gz (x64)",
+        "targz-arm64": "Tar.gz (ARM64)",
+        "snap": "Snap (x64)",
+        "flatpak": "Flatpak",
+        "win-portable": "Draagbaar (.exe)",
+        "win-appx": ".appx-pakket",
+        "mac-zip": ".zip-archief"
+      }
+    },
     "metaTitle": "Download — PIANO LouvorJA",
     "metaDescription": "Download PIANO LouvorJA for desktop (Linux, Windows, macOS), use the web app in your browser, or follow the mobile roadmap.",
     "heroEyebrow": "Downloads",
@@ -1200,8 +1260,12 @@
         "role": "Digital design, UI and UX",
         "bio": "Digital designer, experienced in visual asset production and developing UI and UX skills."
       },
-      "Lipesantos658": { "role": "Junior Dev" },
-      "venatornocte": { "role": "Junior Dev" },
+      "Lipesantos658": {
+        "role": "Junior Dev"
+      },
+      "venatornocte": {
+        "role": "Junior Dev"
+      },
       "default": {
         "role": "Teamlid"
       }

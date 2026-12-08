@@ -14,7 +14,7 @@ const point = (over: Partial<MapPoint> = {}): MapPoint => ({
   ...over,
 })
 
-const stubSvg = `<?xml version="1.0"?><svg viewBox="0 0 10 10"><path id="BR-SP" title="São Paulo" d="M0 0"/><path id="BR-BA" title="Bahia" d="M1 1"/></svg>`
+const stubSvg = `<?xml version="1.0"?><svg width="10" height="10" viewBox="0 0 10 10"><path id="BR-SP" title="São Paulo" d="M0 0"/><path id="BR-BA" title="Bahia" d="M1 1"/></svg>`
 
 describe('TelemetryBrazilMap', () => {
   beforeEach(() => {
@@ -57,36 +57,50 @@ describe('TelemetryBrazilMap', () => {
     expect(w.find('button[aria-label="Resetar zoom"]').exists()).toBe(true)
   })
 
-  it('mostra nome do estado, online no momento e únicos (90d) no centroide', async () => {
+  it('mostra nome do estado no mapa e únicos só na legenda abaixo', async () => {
     const w = mount(TelemetryBrazilMap, {
       props: {
         points: [
           point({ city: 'São Luís', region: 'MA', devices: 2, online: 1, is_online: true }),
           point({ city: 'Imperatriz', region: 'MA', devices: 3, online: 0, is_online: false }),
+          point({ city: 'Santos', region: 'SP', devices: 8, online: 2, is_online: true }),
         ],
       },
     })
     await flushPromises()
-    const uf = w.find('.tmap__uf')
-    expect(uf.exists()).toBe(true)
-    expect(uf.find('.tmap__uf-name').text()).toBe('MARANHÃO')
-    expect(uf.find('.tmap__uf-online').text().replace(/\s+/g, ' ').trim()).toBe('1 online')
-    expect(uf.find('.tmap__uf-count').text()).toBe('5 únicos · 90d')
-    expect(uf.attributes('title')).toContain('1 online')
-    expect(uf.attributes('title')).toContain('5 único(s) nos últimos 90 dias')
+    const names = w.findAll('.tmap__uf-name').map((n) => n.text())
+    expect(names).toContain('MARANHÃO')
+    expect(names).toContain('SÃO PAULO')
+    expect(w.find('.tmap__canvas .tmap__uf-count').exists()).toBe(false)
+    expect(w.find('.tmap__uf-online').exists()).toBe(false)
+
+    const legend = w.find('.tmap__uf-legend')
+    expect(legend.exists()).toBe(true)
+    expect(legend.attributes('aria-label')).toBe('Únicos por UF (90 dias)')
+    const items = w.findAll('.tmap__uf-legend-item')
+    expect(items).toHaveLength(2)
+    expect(items[0]!.find('.tmap__uf-legend-code').text()).toBe('SP')
+    expect(items[0]!.find('.tmap__uf-legend-count').text()).toBe('8 únicos')
+    expect(items[0]!.find('.tmap__uf-legend-online').text()).toBe('2 online')
+    expect(items[1]!.find('.tmap__uf-legend-code').text()).toBe('MA')
+    expect(items[1]!.find('.tmap__uf-legend-count').text()).toBe('5 únicos')
+    expect(items[1]!.find('.tmap__uf-legend-online').text()).toBe('1 online')
+    expect(items[1]!.attributes('title')).toContain('Maranhão')
+    expect(items[1]!.attributes('title')).toContain('5 único(s) nos últimos 90 dias')
   })
 
-  it('não mostra badge de online quando a UF está zerada', async () => {
+  it('não mostra online na legenda quando a UF está zerada', async () => {
     const w = mount(TelemetryBrazilMap, {
       props: {
         points: [point({ city: 'Belém', region: 'PA', devices: 3, online: 0, is_online: false })],
       },
     })
     await flushPromises()
-    const uf = w.find('.tmap__uf')
-    expect(uf.find('.tmap__uf-online').exists()).toBe(false)
-    expect(uf.find('.tmap__uf-count').text()).toBe('3 únicos · 90d')
-    expect(uf.attributes('title')).not.toContain('online')
+    const item = w.find('.tmap__uf-legend-item')
+    expect(item.find('.tmap__uf-legend-code').text()).toBe('PA')
+    expect(item.find('.tmap__uf-legend-count').text()).toBe('3 únicos')
+    expect(item.find('.tmap__uf-legend-online').exists()).toBe(false)
+    expect(item.attributes('title')).not.toContain('online')
   })
 
   it('pontos online e offline: renderiza pins, classes, títulos e contagens', async () => {
@@ -209,5 +223,114 @@ describe('TelemetryBrazilMap', () => {
     await flushPromises()
     expect(w.findAll('button.tmap__pin')).toHaveLength(1)
     expect(w.find('.tmap__empty').exists()).toBe(false)
+  })
+  async function interactiveMap() {
+    const w = mount(TelemetryBrazilMap, { props: { points: [point()] } })
+    await flushPromises()
+    const canvas = w.find('.tmap__canvas')
+    const element = canvas.element as HTMLElement
+    vi.spyOn(element, 'getBoundingClientRect').mockReturnValue({
+      x: 100,
+      y: 50,
+      left: 100,
+      top: 50,
+      width: 600,
+      height: 400,
+      right: 700,
+      bottom: 450,
+      toJSON: () => ({}),
+    })
+    let captured = false
+    const capture = vi.fn(() => {
+      captured = true
+    })
+    const release = vi.fn(() => {
+      captured = false
+    })
+    Object.defineProperties(element, {
+      setPointerCapture: { value: capture, configurable: true },
+      hasPointerCapture: { value: () => captured, configurable: true },
+      releasePointerCapture: { value: release, configurable: true },
+    })
+    const svg = () => w.find('.tmap__br svg')
+    const box = () => svg().attributes('viewBox').split(/\s+/).map(Number)
+    return { w, canvas, capture, release, svg, box }
+  }
+
+  it('carrega o SVG responsivo e atualiza calor e nomes acessíveis quando os dados mudam', async () => {
+    const { w, svg } = await interactiveMap()
+    expect(fetch).toHaveBeenCalledWith('/maps/mapa-brazil.svg')
+    expect(svg().attributes('width')).toBeUndefined()
+    expect(svg().attributes('height')).toBeUndefined()
+    expect(svg().attributes('preserveAspectRatio')).toBe('xMidYMid meet')
+    expect((svg().element as SVGElement).style.width).toBe('100%')
+    expect((svg().element as SVGElement).style.height).toBe('100%')
+    const path = () => w.find('path[id="BR-SP"]')
+    expect(path().attributes('aria-label')).toBe('São Paulo: 2 acesso(s)')
+    expect((path().element as SVGElement).style.strokeWidth).toBe('0.85')
+    const filled = (path().element as SVGElement).style.fill
+    await w.setProps({ points: [] })
+    expect(path().attributes('data-devices')).toBe('0')
+    expect(path().attributes('aria-label')).toBe('São Paulo: 0 acesso(s)')
+    expect((path().element as SVGElement).style.fill).not.toBe(filled)
+    w.unmount()
+  })
+
+  it('a roda aproxima sob o cursor, preserva o centro e volta ao enquadramento inicial', async () => {
+    const { w, canvas, box } = await interactiveMap()
+    const initial = box()
+    await canvas.trigger('wheel', { deltaY: -100, clientX: 400, clientY: 250 })
+    const zoomed = box()
+    expect(w.find('.tmap__zoom-readout').text()).toBe('1.2×')
+    expect(zoomed[2]).toBeLessThan(initial[2]!)
+    expect(zoomed[3]).toBeLessThan(initial[3]!)
+    expect(zoomed[0]! + zoomed[2]! / 2).toBeCloseTo(initial[2]! / 2)
+    expect(zoomed[1]! + zoomed[3]! / 2).toBeCloseTo(initial[3]! / 2)
+    await canvas.trigger('wheel', { deltaY: 100, clientX: 400, clientY: 250 })
+    expect(box()).toEqual(initial)
+    w.unmount()
+  })
+
+  it('arraste só funciona ampliado, captura o ponteiro e cessa ao soltá-lo', async () => {
+    const { w, canvas, box, capture, release } = await interactiveMap()
+    await canvas.trigger('pointerdown', { pointerId: 7, clientX: 400, clientY: 250 })
+    expect(capture).not.toHaveBeenCalled()
+    await w.find('button[aria-label="Aproximar"]').trigger('click')
+    const before = box()
+    await canvas.trigger('pointerdown', { pointerId: 7, clientX: 400, clientY: 250 })
+    expect(capture).toHaveBeenCalledWith(7)
+    await canvas.trigger('pointermove', { pointerId: 7, clientX: 460, clientY: 290 })
+    const moved = box()
+    expect(moved[0]).toBeCloseTo(before[0]! - before[2]! / 10)
+    expect(moved[1]).toBeCloseTo(before[1]! - before[3]! / 10)
+    await canvas.trigger('pointerup', { pointerId: 7, clientX: 460, clientY: 290 })
+    expect(release).toHaveBeenCalledWith(7)
+    await canvas.trigger('pointermove', { pointerId: 7, clientX: 100, clientY: 100 })
+    expect(box()).toEqual(moved)
+    w.unmount()
+  })
+
+  it('limita zoom e arraste às bordas do mapa e restaura a visão inteira', async () => {
+    const { w, canvas, box } = await interactiveMap()
+    const initial = box()
+    for (let i = 0; i < 20; i++) await w.find('button[aria-label="Aproximar"]').trigger('click')
+    expect(w.find('.tmap__zoom-readout').text()).toBe('5.0×')
+    expect(box()[2]).toBeCloseTo(initial[2]! / 5)
+    expect(box()[3]).toBeCloseTo(initial[3]! / 5)
+    expect((w.find('path[id="BR-SP"]').element as SVGElement).style.strokeWidth).toBe('0.35')
+    await canvas.trigger('pointerdown', { pointerId: 9, clientX: 400, clientY: 250 })
+    await canvas.trigger('pointermove', { pointerId: 9, clientX: 10000, clientY: 10000 })
+    expect(box().slice(0, 2)).toEqual([0, 0])
+    await canvas.trigger('pointerup', { pointerId: 9 })
+    await canvas.trigger('pointerdown', { pointerId: 9, clientX: 400, clientY: 250 })
+    await canvas.trigger('pointermove', { pointerId: 9, clientX: -10000, clientY: -10000 })
+    const edge = box()
+    expect(edge[0]! + edge[2]!).toBeCloseTo(initial[2]!)
+    expect(edge[1]! + edge[3]!).toBeCloseTo(initial[3]!)
+    await canvas.trigger('pointerup', { pointerId: 9 })
+    for (let i = 0; i < 20; i++) await w.find('button[aria-label="Afastar"]').trigger('click')
+    expect(w.find('.tmap__zoom-readout').text()).toBe('1.0×')
+    expect(box()).toEqual(initial)
+    w.unmount()
   })
 })

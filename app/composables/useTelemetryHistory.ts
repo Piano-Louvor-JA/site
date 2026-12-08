@@ -2,6 +2,8 @@
  * Histórico 90d / rankings / mapa — GET /v1/telemetry/{history,rankings,map}.
  */
 import { computed, ref } from 'vue'
+import { BR_UF_NAMES } from '~/utils/brUfCentroids'
+import { formatCountryName } from '~/utils/country-display'
 
 export type RankingDim = 'church' | 'district' | 'city' | 'region' | 'country' | 'os'
 
@@ -39,10 +41,34 @@ export const RANKING_OPTIONS: { value: RankingDim; label: string }[] = [
   { value: 'church', label: 'Igrejas' },
   { value: 'district', label: 'Distritos' },
   { value: 'city', label: 'Cidades' },
-  { value: 'region', label: 'Estados (UF)' },
+  { value: 'region', label: 'Estados' },
   { value: 'country', label: 'Países' },
   { value: 'os', label: 'Sistema operacional' },
 ]
+
+/** Converte sigla ISO/UF em nome legível no ranking (API continua enviando o código). */
+export function formatRankingLabel(by: RankingDim, item: RankingItem): string {
+  const code = (item.key || item.label || '').trim()
+  if (by === 'country') return formatCountryName(code, 'pt-BR')
+  if (by === 'region') {
+    const uf = code.toUpperCase()
+    return BR_UF_NAMES[uf] ?? (item.label || uf)
+  }
+  return item.label
+}
+
+function withDisplayLabels(by: RankingDim, items: RankingItem[]): RankingItem[] {
+  if (by !== 'country' && by !== 'region') return items
+  return items.map((item) => ({ ...item, label: formatRankingLabel(by, item) }))
+}
+
+/** Padrão do dashboard: quem está online agora sobe; empate por volume 90d. */
+export function sortRankingsByOnline(items: RankingItem[]): RankingItem[] {
+  return [...items].sort(
+    (a, b) =>
+      b.online - a.online || b.devices - a.devices || a.label.localeCompare(b.label, 'pt-BR'),
+  )
+}
 
 async function adminToken(): Promise<string> {
   const { $firebaseAuth } = useNuxtApp() as unknown as {
@@ -96,7 +122,7 @@ export function useTelemetryHistory() {
         }),
       ])
       history.value = h
-      rankings.value = r.items
+      rankings.value = sortRankingsByOnline(withDisplayLabels(rankingBy.value, r.items))
       mapPoints.value = m.points
     } catch (e) {
       error.value = errorMessage(e, 'Não foi possível carregar o histórico.')
@@ -116,7 +142,7 @@ export function useTelemetryHistory() {
         `${base}/v1/telemetry/rankings?days=${days.value}&by=${by}&limit=40`,
         { headers: { Authorization: `Bearer ${token}` } },
       )
-      rankings.value = data.items
+      rankings.value = sortRankingsByOnline(withDisplayLabels(by, data.items))
     } catch (e) {
       error.value = errorMessage(e, 'Não foi possível carregar o ranking.')
     } finally {

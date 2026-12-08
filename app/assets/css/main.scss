@@ -23,10 +23,10 @@
   // ============================================
   --site-bg: #131313;
   --site-surface: #1e1e1e;
-  --site-card: #242424;
+  --site-card: #2a2a2a;
   --site-container: #201f1f;
   --site-border: #353534;
-  --site-border-subtle: rgba(255, 255, 255, 0.08);
+  --site-border-subtle: rgba(255, 255, 255, 0.12);
   --site-text: #e5e2e1;
   --site-text-secondary: #bfc7d4;
   --site-text-muted: rgba(191, 199, 212, 0.7);
@@ -68,6 +68,9 @@
     --site-text-secondary: #43474e;
     --site-text-muted: #5f6670;
     --site-overlay: rgba(25, 28, 32, 0.55);
+    // Acento AA no claro: botões/texto laranja com contraste >=4.5:1 sobre #F8F9FF
+    --site-accent: #b45e2f;
+    --site-accent-hover: #a0522a;
     --site-accent-text: #b45e2f;
     --site-header: rgba(248, 249, 255, 0.85);
     --site-header-scrolled: rgba(248, 249, 255, 0.95);

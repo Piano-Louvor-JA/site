@@ -60,7 +60,8 @@
       "feature1": "عرض على شاشات متعددة",
       "feature2": "وضع كامل دون اتصال",
       "feature3": "اختصارات لوحة المفاتيح",
-      "cta": "اعرف المزيد"
+      "cta": "اعرف المزيد",
+      "shotAlt": "PIANO desktop app screen showing worship projection"
     },
     "web": {
       "badge": "ادخل الآن",
@@ -70,7 +71,8 @@
       "feature1": "دون تثبيت",
       "feature2": "يعمل على أي نظام",
       "feature3": "تحديثات تلقائية",
-      "cta": "افتح في المتصفح"
+      "cta": "افتح في المتصفح",
+      "shotAlt": "PIANO web interface open in the browser"
     },
     "mobile": {
       "badge": "جديد",
@@ -80,7 +82,41 @@
       "feature1": "أندرويد أصلي متاح",
       "feature2": "التحكم في المسرح الرقمي",
       "feature3": "iOS قيد التطوير",
-      "cta": "نزّل التطبيق"
+      "cta": "نزّل التطبيق",
+      "shotAlt": "PIANO Android app with stage control"
+    },
+    "ios": {
+      "shotAlt": "PIANO app icon for iOS",
+      "badge": "TestFlight",
+      "title": "iOS",
+      "subtitle": "iPhone and iPad",
+      "description": "iOS version on TestFlight: carry stage control in your pocket with a native iPhone experience.",
+      "feature1": "iPhone and iPad",
+      "feature2": "Cloud sync",
+      "feature3": "Offline mode",
+      "cta": "Join the Beta"
+    },
+    "tv": {
+      "shotAlt": "Stage on a Smart TV displaying a projected hymn",
+      "badge": "Stage",
+      "title": "Smart TV",
+      "subtitle": "Stage receiver",
+      "description": "Turn any Smart TV into a stage receiver: the TV shows hymns and liturgy while you control everything from your phone.",
+      "feature1": "Dedicated receiver",
+      "feature2": "Phone control",
+      "feature3": "Cast mirroring",
+      "cta": "See Stage"
+    },
+    "voidbr": {
+      "shotAlt": "Voidbr screen running the PIANO Linux build",
+      "badge": "Community",
+      "title": "Voidbr",
+      "subtitle": "Linux by the community",
+      "description": "Voidbr packages and ships PIANO for Linux distributions — a community build with the same full experience.",
+      "feature1": "Linux packaging",
+      "feature2": "USB stick install",
+      "feature3": "Fully offline",
+      "cta": "Meet Voidbr"
     }
   },
   "notifyModal": {
@@ -906,6 +942,30 @@
     }
   },
   "download": {
+    "alt": {
+      "title": "طرق أخرى للتثبيت",
+      "soon": "قريبًا",
+      "groups": {
+        "linux": "Linux",
+        "windows": "Windows",
+        "macos": "macOS"
+      },
+      "items": {
+        "deb-x64": "DEB (x64)",
+        "deb-arm64": "DEB (ARM64)",
+        "rpm-x64": "RPM (x64)",
+        "rpm-arm64": "RPM (ARM64)",
+        "pacman-x64": "Pacman (x64)",
+        "pacman-arm64": "Pacman (ARM64)",
+        "targz-x64": "Tar.gz (x64)",
+        "targz-arm64": "Tar.gz (ARM64)",
+        "snap": "Snap (x64)",
+        "flatpak": "Flatpak",
+        "win-portable": "نسخة محمولة (.exe)",
+        "win-appx": "حزمة .appx",
+        "mac-zip": "ملف .zip"
+      }
+    },
     "metaTitle": "تنزيل — PIANO LouvorJA",
     "metaDescription": "نزّل PIANO LouvorJA لسطح المكتب (لينكس، ويندوز، ماك أو إس)، أو استخدم تطبيق الويب في متصفحك، أو تابع خارطة طريق الجوال.",
     "heroEyebrow": "التنزيلات",
@@ -1190,8 +1250,12 @@
         "role": "التصميم الرقمي والواجهات وتجربة المستخدم",
         "bio": "مصمم رقمي، ذو خبرة في إنتاج الأصول البصرية وتطوير مهارات واجهات المستخدم وتجربتها."
       },
-      "Lipesantos658": { "role": "مطور مبتدئ" },
-      "venatornocte": { "role": "مطور مبتدئ" },
+      "Lipesantos658": {
+        "role": "مطور مبتدئ"
+      },
+      "venatornocte": {
+        "role": "مطور مبتدئ"
+      },
       "default": {
         "role": "عضو الفريق"
       }

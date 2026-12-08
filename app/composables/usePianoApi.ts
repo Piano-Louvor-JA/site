@@ -57,6 +57,35 @@ function readToken(): string | null {
   return localStorage.getItem(TOKEN_KEY)
 }
 
+export interface SyncRunResult {
+  requests?: number
+  applied?: boolean
+  media_checked?: number
+  media_downloaded?: number
+  media_skip?: number
+  media_fail?: number
+  media_ok?: boolean
+  error?: string
+}
+
+export interface SyncRun {
+  run_id: number
+  trigger: 'manual' | 'cron'
+  status: 'running' | 'completed' | 'failed'
+  phase: 'catalog' | 'media' | null
+  started_by: string | null
+  started_at: string
+  finished_at?: string | null
+  manifest_digest?: string | null
+  result?: SyncRunResult | null
+  error?: string | null
+}
+
+export interface SyncStatusResponse {
+  current: SyncRun | null
+  history: SyncRun[]
+}
+
 export function usePianoApi() {
   const token = ref<string | null>(readToken())
 
@@ -383,6 +412,19 @@ export function usePianoApi() {
     }
   }
 
+  async function triggerSync(): Promise<{ run_id: number; status: string; started_at: string }> {
+    return request<{ run_id: number; status: string; started_at: string }>(
+      '/v1/custom/admin/sync',
+      {
+        method: 'POST',
+      },
+    )
+  }
+
+  async function getSyncStatus(): Promise<SyncStatusResponse> {
+    return request<SyncStatusResponse>('/v1/custom/admin/sync/status')
+  }
+
   return {
     token,
     user,
@@ -405,5 +447,7 @@ export function usePianoApi() {
     updateLyric,
     deleteLyric,
     uploadFile,
+    triggerSync,
+    getSyncStatus,
   }
 }
