@@ -122,4 +122,41 @@ describe('PlatformsSection', () => {
     const track = wrapper.find('[data-testid="platforms-track"]')
     expect(track.exists()).toBe(true)
   })
+  it('apresenta as seis plataformas identificadas, com três recursos e ícones visíveis por card', () => {
+    const w = mountPlatform()
+    const cards = w.findAll('[data-testid="platform-card"]')
+    expect(cards.map((card) => card.find('.platforms__card-name').text())).toEqual([
+      'Desktop Nativo',
+      'Web (Navegador)',
+      'Mobile',
+      'iOS',
+      'Smart TV',
+      'Voidbr',
+    ])
+    for (const card of cards) {
+      expect(
+        card
+          .find('.platforms__card-icon i')
+          .classes()
+          .some((name) => /^ti-.+/.test(name)),
+      ).toBe(true)
+      const features = card.findAll('.platforms__card-list li')
+      expect(features).toHaveLength(3)
+      for (const feature of features) {
+        expect(feature.find('span').text()).not.toBe('')
+        expect(
+          feature
+            .find('i')
+            .classes()
+            .some((name) => /^ti-.+/.test(name)),
+        ).toBe(true)
+      }
+    }
+    for (const id of ['ios', 'tv']) {
+      const link = w.find(`.platforms__card--${id} .platforms__card-cta`)
+      expect(link.attributes('href')).toBe('/download')
+      expect(link.attributes('target')).toBeUndefined()
+    }
+    w.unmount()
+  })
 })
