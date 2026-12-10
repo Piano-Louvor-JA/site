@@ -3,6 +3,24 @@
 All notable changes to this project are documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.20.0](https://github.com/Piano-Louvor-JA/site/compare/v1.19.1...v1.20.0) (2026-12-10)
+
+### Features
+
+- **admin:** editor com visao renderizada default e auto-select por query ([a14ac07](https://github.com/Piano-Louvor-JA/site/commit/a14ac07cd38e423fe110f88dd501e1acfd021af7))
+- **admin:** middleware e login preservam destino via redirect sanitizado ([da10b59](https://github.com/Piano-Louvor-JA/site/commit/da10b599ea44dbaa5c253dc5f53a9d7dd8781389))
+- **docs:** footer publico edita via admin com login preservando destino ([07d987a](https://github.com/Piano-Louvor-JA/site/commit/07d987a384fabb845277de82f474bba2ca07fdef))
+
+### Bug Fixes
+
+- **docs:** aceitar slug aninhado install e sanitizar branch ([6c3109e](https://github.com/Piano-Louvor-JA/site/commit/6c3109e398ada8ef00cff7a763c6424b92fceb9b))
+- **docs:** decode utf-8 nas leituras getContent do github ([4538428](https://github.com/Piano-Louvor-JA/site/commit/453842849283b1b2159ee8f3b2b0c5b4845b1b81))
+- **telemetry:** highlight online map markers ([1a62bbc](https://github.com/Piano-Louvor-JA/site/commit/1a62bbc017c3cbf9672c89b2254bb7315f7885e7))
+
+### Continuous Integration
+
+- trigger staging validation after sync v1.19.1 ([f729708](https://github.com/Piano-Louvor-JA/site/commit/f729708629587bedd11d5b00bc00908b1f630920))
+
 ## [1.19.1](https://github.com/Piano-Louvor-JA/site/compare/v1.19.0...v1.19.1) (2026-12-08)
 
 ### Bug Fixes
