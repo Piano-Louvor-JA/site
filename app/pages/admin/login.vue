@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { ref } from 'vue'
+  import { safeAdminRedirect } from '~/utils/admin-redirect'
 
   definePageMeta({
     layout: 'admin',
@@ -38,7 +39,9 @@
       await $fetch('/api/auth/verify', {
         headers: { Authorization: `Bearer ${token}` },
       })
-      await navigateTo('/admin')
+      // Pós-login: volta de onde veio (footer "Editar esta página") ou /admin.
+      // Sanitização open-redirect fail-closed (SPEC v1.4 RF5/D4).
+      await navigateTo(safeAdminRedirect(route.query.redirect))
       return true
     } catch {
       await logout('/admin/login')
