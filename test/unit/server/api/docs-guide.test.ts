@@ -39,6 +39,13 @@ describe('GET /api/docs/guide', () => {
     expect(getGuideMarkdown).toHaveBeenCalledWith('manual')
   })
 
+  it('aceita slug aninhado install/windows (SPEC v1.4 AC4)', async () => {
+    mockQuery = { slug: 'install/windows' }
+    vi.mocked(getGuideMarkdown).mockResolvedValue('---\ntitle: Windows\n---\n\ncorpo')
+    expect(await handler({} as never)).toEqual({ markdown: '---\ntitle: Windows\n---\n\ncorpo' })
+    expect(getGuideMarkdown).toHaveBeenCalledWith('install/windows')
+  })
+
   it('slug inválido → 400', async () => {
     mockQuery = { slug: '../etc/passwd' }
     await expect(handler({} as never)).rejects.toMatchObject({ statusCode: 400 })

@@ -25,7 +25,29 @@ const { calls, mockOctokit } = vi.hoisted(() => {
 
 vi.mock('@octokit/rest', () => ({ Octokit: mockOctokit }))
 
-import { DocsGithubUnavailable, createDocsPullRequest } from '~~/server/utils/docs-propose'
+import {
+  DocsGithubUnavailable,
+  createDocsPullRequest,
+  getGuideMarkdown,
+} from '~~/server/utils/docs-propose'
+
+const UTF8_DOC =
+  '---\ntitle: Primeiro culto\n---\n\nAcentuação: ção, coração, hino nº 5 — é Á É Í Ú\n'
+
+describe('getGuideMarkdown', () => {
+  beforeEach(() => {
+    vi.resetAllMocks()
+    process.env.GITHUB_DOCS_TOKEN = 'test-token'
+    calls.getContent.mockResolvedValue({
+      data: { content: Buffer.from(UTF8_DOC, 'utf-8').toString('base64') },
+    })
+  })
+
+  it('decodes base64 content as UTF-8 (acentos PT-BR preservados)', async () => {
+    const markdown = await getGuideMarkdown('getting-started')
+    expect(markdown).toContain('Acentuação: ção, coração, hino nº 5 — é Á É Í Ú')
+  })
+})
 
 describe('createDocsPullRequest', () => {
   beforeEach(() => {
@@ -99,6 +121,51 @@ describe('createDocsPullRequest', () => {
         body: expect.stringContaining('Ana'),
       }),
     )
+  })
+
+  it('preserva frontmatter com acentos (UTF-8) ao remontar o guia', async () => {
+    calls.getContent.mockResolvedValue({
+      data: {
+        content: Buffer.from(
+          '---\ntitle: Primeiro culto\ndescrição: Como preparar a liturgia\n---\n\ncorpo',
+          'utf-8',
+        ).toString('base64'),
+      },
+    })
+    await createDocsPullRequest({
+      slug: 'manual',
+      title: 'Primeiro culto',
+      markdown: '# corpo novo',
+      author: 'Ana',
+      images: [],
+      now: new Date('2026-11-20T12:00:00Z'),
+    })
+    const docCommit = calls.createOrUpdateFileContents.mock.calls.find(
+      (args) => args[0].path === 'content/docs/pt-BR/manual.md',
+    )!
+    const committed = Buffer.from(docCommit[0].content, 'base64').toString('utf-8')
+    expect(committed).toContain('descrição: Como preparar a liturgia')
+  })
+
+  it('slug aninhado: branch sanitizada e path com barra (SPEC v1.4 AC5)', async () => {
+    await createDocsPullRequest({
+      slug: 'install/windows',
+      title: 'Instalação Windows',
+      markdown: '# Windows',
+      author: 'Ana',
+      images: [],
+      now: new Date('2026-12-10T12:00:00Z'),
+    })
+    expect(calls.createRef).toHaveBeenCalledWith(
+      expect.objectContaining({
+        ref: 'refs/heads/docs/edit-install-windows-20261210120000',
+        sha: 'base-sha',
+      }),
+    )
+    const docCommit = calls.createOrUpdateFileContents.mock.calls.find(
+      (args) => args[0].path === 'content/docs/pt-BR/install/windows.md',
+    )!
+    expect(docCommit[0].branch).toBe('docs/edit-install-windows-20261210120000')
   })
 
   it('fails gracefully when token is absent', async () => {

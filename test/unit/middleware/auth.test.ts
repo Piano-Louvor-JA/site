@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { ref } from 'vue'
 
-// Mock navigateTo
-const mockNavigateTo = vi.fn((path: string) => ({ path }))
+// Mock navigateTo (SPEC v1.4: chamado com objeto { path, query })
+const mockNavigateTo = vi.fn((to: unknown) => to)
 vi.stubGlobal('navigateTo', mockNavigateTo)
 
 // Mock defineNuxtRouteMiddleware — returns the async function directly
@@ -35,9 +35,31 @@ describe('auth middleware', () => {
     mockLoading.value = false
     mockUser.value = null
 
-    const result = await middleware({ path: '/admin' } as never)
-    expect(mockNavigateTo).toHaveBeenCalledWith('/admin/login')
-    expect(result).toEqual({ path: '/admin/login' })
+    const result = await middleware({ path: '/admin', fullPath: '/admin' } as never)
+    expect(mockNavigateTo).toHaveBeenCalledWith({
+      path: '/admin/login',
+      query: { redirect: '/admin' },
+    })
+    expect(result).toEqual({ path: '/admin/login', query: { redirect: '/admin' } })
+  })
+
+  // SPEC v1.4 AC9: middleware preserva o destino (return-URL) na query redirect.
+  it('preserva fullPath na query redirect (AC9)', async () => {
+    mockLoading.value = false
+    mockUser.value = null
+
+    const result = await middleware({
+      path: '/admin/documentacao',
+      fullPath: '/admin/documentacao?slug=faq',
+    } as never)
+    expect(mockNavigateTo).toHaveBeenCalledWith({
+      path: '/admin/login',
+      query: { redirect: '/admin/documentacao?slug=faq' },
+    })
+    expect(result).toEqual({
+      path: '/admin/login',
+      query: { redirect: '/admin/documentacao?slug=faq' },
+    })
   })
 
   it('does not redirect when user is authenticated', async () => {
@@ -62,9 +84,12 @@ describe('auth middleware', () => {
       mockLoading.value = false
     }, 150)
 
-    const result = await middleware({ path: '/admin' } as never)
-    expect(mockNavigateTo).toHaveBeenCalledWith('/admin/login')
-    expect(result).toEqual({ path: '/admin/login' })
+    const result = await middleware({ path: '/admin', fullPath: '/admin' } as never)
+    expect(mockNavigateTo).toHaveBeenCalledWith({
+      path: '/admin/login',
+      query: { redirect: '/admin' },
+    })
+    expect(result).toEqual({ path: '/admin/login', query: { redirect: '/admin' } })
   })
 
   it('waits for loading to resolve, then allows if user appears', async () => {
@@ -83,14 +108,20 @@ describe('auth middleware', () => {
   it('membro autenticado sem GM não entra no painel', async () => {
     mockUser.value = { uid: 'member', getIdToken: mockGetIdToken }
     mockFetch.mockRejectedValueOnce(Object.assign(new Error('Forbidden'), { statusCode: 403 }))
-    await middleware({ path: '/admin' } as never)
-    expect(mockNavigateTo).toHaveBeenCalledWith('/admin/login')
+    await middleware({ path: '/admin', fullPath: '/admin' } as never)
+    expect(mockNavigateTo).toHaveBeenCalledWith({
+      path: '/admin/login',
+      query: { redirect: '/admin' },
+    })
   })
 
   it('indisponibilidade da autorização não libera o painel', async () => {
     mockUser.value = { uid: 'member', getIdToken: mockGetIdToken }
     mockFetch.mockRejectedValueOnce(Object.assign(new Error('Unavailable'), { statusCode: 503 }))
-    await middleware({ path: '/admin' } as never)
-    expect(mockNavigateTo).toHaveBeenCalledWith('/admin/login')
+    await middleware({ path: '/admin', fullPath: '/admin' } as never)
+    expect(mockNavigateTo).toHaveBeenCalledWith({
+      path: '/admin/login',
+      query: { redirect: '/admin' },
+    })
   })
 })

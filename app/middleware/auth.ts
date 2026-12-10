@@ -22,7 +22,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   }
 
   if (!user.value) {
-    return navigateTo('/admin/login')
+    return navigateTo({ path: '/admin/login', query: { redirect: to.fullPath } })
   }
 
   // Uma sessão de membro não concede acesso administrativo.
@@ -33,6 +33,6 @@ export default defineNuxtRouteMiddleware(async (to) => {
     })
   } catch {
     // Sem GM: volta ao login (não à home) para permitir trocar de conta.
-    return navigateTo('/admin/login')
+    return navigateTo({ path: '/admin/login', query: { redirect: to.fullPath } })
   }
 })
