@@ -359,6 +359,7 @@
         v-for="(p, i) in placed"
         :key="`${p.region}-${p.city ?? ''}-${i}`"
         class="tmap__marker"
+        :class="{ 'tmap__marker--on': p.is_online }"
         :style="markerStyle(p)"
       >
         <button
@@ -569,12 +570,15 @@
     height: 0;
     z-index: 2;
   }
+  .tmap__marker--on {
+    z-index: 3;
+  }
   .tmap__pin {
     position: absolute;
     left: 0;
     top: 0;
-    width: 12px;
-    height: 12px;
+    width: 8px;
+    height: 8px;
     border: 0;
     border-radius: 50%;
     transform: translate(-50%, -50%);
@@ -582,6 +586,8 @@
     padding: 0;
   }
   .tmap__pin--on {
+    width: 16px;
+    height: 16px;
     background: #22c55e;
     box-shadow: 0 0 0 4px rgb(34 197 94 / 30%);
   }

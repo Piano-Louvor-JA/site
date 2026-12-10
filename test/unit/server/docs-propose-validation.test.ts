@@ -1,9 +1,42 @@
 import { describe, expect, it, beforeEach } from 'vitest'
 import {
+  SLUG_RE,
   allowDocsEdit,
   resetDocsRateLimit,
   validateProposal,
 } from '~~/server/utils/docs-propose-validation'
+
+describe('SLUG_RE v2 (nested 1-level — SPEC v1.4 RF2)', () => {
+  it.each(['manual', 'getting-started', 'install/windows', 'install/tv-lg-webos'])(
+    'accepts %s',
+    (slug) => {
+      expect(SLUG_RE.test(slug)).toBe(true)
+    },
+  )
+  it.each([
+    'install/',
+    'install//windows',
+    'a/b/c',
+    '../etc/passwd',
+    '..',
+    'Install/Windows',
+    'install/..',
+    '',
+  ])('rejects %s', (slug) => {
+    expect(SLUG_RE.test(slug)).toBe(false)
+  })
+
+  it('accepts nested slug in validateProposal', () => {
+    expect(
+      validateProposal({
+        slug: 'install/windows',
+        title: 'Instalação Windows',
+        markdown: '# Windows',
+        images: [],
+      }),
+    ).toEqual([])
+  })
+})
 
 describe('validateProposal', () => {
   const valid = { slug: 'manual', title: 'Manual do PIANO', markdown: '# Manual', images: [] }

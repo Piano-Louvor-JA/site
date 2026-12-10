@@ -69,7 +69,7 @@ export async function getGuideMarkdown(slug: string): Promise<string> {
     path: `content/docs/pt-BR/${slug}.md`,
   })
   if (!('content' in file.data)) throw new DocsGithubUnavailable()
-  return atob(String(file.data.content))
+  return Buffer.from(String(file.data.content), 'base64').toString('utf-8')
 }
 
 export async function createDocsPullRequest(
@@ -77,7 +77,7 @@ export async function createDocsPullRequest(
 ): Promise<DocsPullRequestResult> {
   const now = input.now ?? new Date()
   const stamp = timestamp(now)
-  const branch = `docs/edit-${input.slug}-${stamp}`
+  const branch = `docs/edit-${input.slug.replace(/\//g, '-')}-${stamp}`
   const octokit = new Octokit({ auth: token() })
   const baseRef = await octokit.rest.git.getRef({ owner: OWNER, repo: REPO, ref: `heads/${BASE}` })
 
@@ -88,7 +88,10 @@ export async function createDocsPullRequest(
     ref: BASE,
     path: `content/docs/pt-BR/${input.slug}.md`,
   })
-  const current = 'content' in currentFile.data ? atob(String(currentFile.data.content)) : ''
+  const current =
+    'content' in currentFile.data
+      ? Buffer.from(String(currentFile.data.content), 'base64').toString('utf-8')
+      : ''
 
   await octokit.rest.git.createRef({
     owner: OWNER,
