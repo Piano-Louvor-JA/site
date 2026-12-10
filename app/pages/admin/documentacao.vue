@@ -13,6 +13,7 @@
     splitFrontmatter,
     type DocsSection,
   } from '~/utils/docs-markdown'
+  import { DOCS_GUIDES, resolveAutoSelectSlug } from '~/utils/docs-guides'
 
   definePageMeta({
     layout: 'admin',
@@ -25,23 +26,8 @@
 
   useHead({ title: 'Editar Guias · Piano Louvor JA' })
 
-  // 14 guias reais do content/docs (árvore install/*) — SPEC v1.3
-  const docs = [
-    { slug: 'manual', title: 'Manual do PIANO' },
-    { slug: 'getting-started', title: 'Primeiros passos' },
-    { slug: 'faq', title: 'Perguntas frequentes' },
-    { slug: 'shortcuts', title: 'Atalhos' },
-    { slug: 'troubleshooting', title: 'Problemas comuns' },
-    { slug: 'palco-multi-device', title: 'Palco multi-tela' },
-    { slug: 'install/windows', title: 'Instalar no Windows' },
-    { slug: 'install/linux', title: 'Instalar no Linux' },
-    { slug: 'install/macos', title: 'Instalar no macOS' },
-    { slug: 'install/android-apk', title: 'Instalar no Android (APK)' },
-    { slug: 'install/web-pwa', title: 'Instalar (Web/PWA)' },
-    { slug: 'install/tv-android', title: 'Instalar na TV (Android)' },
-    { slug: 'install/tv-lg-webos', title: 'Instalar na TV (LG webOS)' },
-    { slug: 'install/tv-samsung-tizen', title: 'Instalar na TV (Samsung Tizen)' },
-  ]
+  // Whitelist dos 14 guias reais do content/docs — SPEC v1.4 RF6/D6 (docs-guides.ts)
+  const docs = DOCS_GUIDES
 
   const slug = ref('')
   const title = ref('')
@@ -50,7 +36,8 @@
   const fullMarkdown = ref('')
   const sectionIndex = ref<number | 'all'>('all')
   const block = ref('')
-  const preview = ref(false)
+  // SPEC v1.4 RF3: visão RENDERIZADA como default (leigo primeiro lê, depois edita).
+  const preview = ref(true)
   const images = ref<File[]>([])
   const sending = ref(false)
   const result = ref<{ ok: boolean; text: string; prUrl?: string } | null>(null)
@@ -100,6 +87,8 @@
       const titleMatch = frontmatter.match(/^title:\s*(.+)$/m)
       if (titleMatch) title.value = titleMatch[1]!.trim()
       pickSection('all')
+      // SPEC v1.4 RF3: trocar de guia volta ao modo leitura.
+      preview.value = true
     } catch {
       loadError.value = 'Não foi possível carregar o guia. Tente novamente.'
     } finally {
@@ -165,6 +154,16 @@
   }
 
   const previewHtml = computed(() => renderMarkdown(block.value))
+
+  // Deep-link do footer "Editar esta página": /admin/documentacao?slug=<slug>
+  // Whitelist estrita via resolveAutoSelectSlug (SPEC v1.4 RF6) — slug
+  // desconhecido/ausente não dispara fetch.
+  const route = useRoute()
+  const autoSlug = resolveAutoSelectSlug(route.query)
+  if (autoSlug) {
+    slug.value = autoSlug
+    loadGuide()
+  }
 
   async function send() {
     if (!canSend.value || localErrors.value.length > 0) return
@@ -269,21 +268,24 @@
       </label>
 
       <div class="toolbar" role="toolbar" aria-label="Formatação de texto">
-        <button type="button" class="btn" title="Negrito" @click="wrap('**')">
-          <b>B</b>
-        </button>
-        <button type="button" class="btn" title="Itálico" @click="wrap('*')">
-          <i>I</i>
-        </button>
-        <button type="button" class="btn" title="Lista" @click="wrap('\n- ', '', 'item')">
-          Lista
-        </button>
-        <button type="button" class="btn" title="Link" @click="wrap('[', '](https://)', 'texto')">
-          Link
-        </button>
-        <button type="button" class="btn" title="Título de seção" @click="insertHeading">
-          Título
-        </button>
+        <!-- SPEC v1.4 RF3: botões MD só em edição (em preview não operam sobre textarea). -->
+        <template v-if="!preview">
+          <button type="button" class="btn" title="Negrito" @click="wrap('**')">
+            <b>B</b>
+          </button>
+          <button type="button" class="btn" title="Itálico" @click="wrap('*')">
+            <i>I</i>
+          </button>
+          <button type="button" class="btn" title="Lista" @click="wrap('\n- ', '', 'item')">
+            Lista
+          </button>
+          <button type="button" class="btn" title="Link" @click="wrap('[', '](https://)', 'texto')">
+            Link
+          </button>
+          <button type="button" class="btn" title="Título de seção" @click="insertHeading">
+            Título
+          </button>
+        </template>
         <button type="button" class="btn" :aria-pressed="preview" @click="preview = !preview">
           {{ preview ? 'Editar' : 'Pré-visualizar' }}
         </button>
