@@ -77,7 +77,6 @@
   })
 
   const SITE_URL = 'https://pianolouvorja.com.br'
-  const REPO_BLOB = 'https://github.com/Piano-Louvor-JA/site/blob/main/content/docs'
 
   const breadcrumbJsonLd = computed(() => ({
     '@context': 'https://schema.org',
@@ -178,7 +177,9 @@
     ],
   })
 
-  const editUrl = computed(() => `${REPO_BLOB}/${usedDir.value}/${docSlug.value}.md`)
+  // "Editar esta página" leva ao editor leigo do admin (login obrigatório) —
+  // o editor trabalha sobre content/docs/pt-BR (fonte única, SPEC v1.4).
+  const editUrl = computed(() => `/admin/documentacao?slug=${docSlug.value}`)
 
   const isFallback = computed(() => usedDir.value !== locale.value)
 
@@ -260,9 +261,9 @@
         </ContentRenderer>
 
         <footer class="doc-footer">
-          <a :href="editUrl" class="doc-footer__edit" target="_blank" rel="noopener">
+          <a :href="editUrl" class="doc-footer__edit">
             <i class="ti ti-pencil" />
-            {{ t('docs.editOnGithub') || 'Editar esta página no GitHub' }}
+            {{ t('docs.editOnGithub') || 'Editar esta página' }}
           </a>
         </footer>
       </article>
