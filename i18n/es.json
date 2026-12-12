@@ -1568,5 +1568,22 @@
       "emailRequired": "Ingrese su correo para recuperar la contraseña.",
       "resetFailed": "No se pudo enviar el correo ahora. Intente más tarde."
     }
+  },
+  "languages": {
+    "ptBR": "Portugués",
+    "en": "Inglés",
+    "es": "Español",
+    "ru": "Ruso",
+    "uk": "Ucraniano",
+    "fr": "Francés",
+    "ja": "Japonés",
+    "ko": "Coreano",
+    "zh": "Chino",
+    "tr": "Turco",
+    "ar": "Árabe",
+    "hi": "Hindi",
+    "it": "Italiano",
+    "nl": "Neerlandés",
+    "pl": "Polaco"
   }
 }

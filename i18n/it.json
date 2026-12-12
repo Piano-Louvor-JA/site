@@ -1568,5 +1568,22 @@
       "emailRequired": "Inserisci la tua e-mail per recuperare la password.",
       "resetFailed": "Impossibile inviare l'e-mail ora. Riprova più tardi."
     }
+  },
+  "languages": {
+    "ptBR": "Portoghese",
+    "en": "Inglese",
+    "es": "Spagnolo",
+    "ru": "Russo",
+    "uk": "Ucraino",
+    "fr": "Francese",
+    "ja": "Giapponese",
+    "ko": "Coreano",
+    "zh": "Cinese",
+    "tr": "Turco",
+    "ar": "Arabo",
+    "hi": "Hindi",
+    "it": "Italiano",
+    "nl": "Olandese",
+    "pl": "Polacco"
   }
 }

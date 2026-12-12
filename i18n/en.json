@@ -1568,5 +1568,22 @@
       "emailRequired": "Enter your e-mail to recover your password.",
       "resetFailed": "Could not send the e-mail right now. Try again later."
     }
+  },
+  "languages": {
+    "ptBR": "Portuguese",
+    "en": "English",
+    "es": "Spanish",
+    "ru": "Russian",
+    "uk": "Ukrainian",
+    "fr": "French",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "zh": "Chinese",
+    "tr": "Turkish",
+    "ar": "Arabic",
+    "hi": "Hindi",
+    "it": "Italian",
+    "nl": "Dutch",
+    "pl": "Polish"
   }
 }

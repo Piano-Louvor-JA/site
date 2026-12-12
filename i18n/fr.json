@@ -1568,5 +1568,22 @@
       "emailRequired": "Indiquez votre e-mail pour récupérer votre mot de passe.",
       "resetFailed": "Impossible d'envoyer l'e-mail pour le moment. Réessayez plus tard."
     }
+  },
+  "languages": {
+    "ptBR": "Portugais",
+    "en": "Anglais",
+    "es": "Espagnol",
+    "ru": "Russe",
+    "uk": "Ukrainien",
+    "fr": "Français",
+    "ja": "Japonais",
+    "ko": "Coréen",
+    "zh": "Chinois",
+    "tr": "Turc",
+    "ar": "Arabe",
+    "hi": "Hindi",
+    "it": "Italien",
+    "nl": "Néerlandais",
+    "pl": "Polonais"
   }
 }

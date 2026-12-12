@@ -1572,5 +1572,22 @@
       "emailRequired": "Podaj swój e-mail, aby odzyskać hasło.",
       "resetFailed": "Nie udało się teraz wysłać e-maila. Spróbuj później."
     }
+  },
+  "languages": {
+    "ptBR": "Portugalski",
+    "en": "Angielski",
+    "es": "Hiszpański",
+    "ru": "Rosyjski",
+    "uk": "Ukraiński",
+    "fr": "Francuski",
+    "ja": "Japoński",
+    "ko": "Koreański",
+    "zh": "Chiński",
+    "tr": "Turecki",
+    "ar": "Arabski",
+    "hi": "Hindi",
+    "it": "Włoski",
+    "nl": "Niderlandzki",
+    "pl": "Polski"
   }
 }

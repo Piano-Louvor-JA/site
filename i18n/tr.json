@@ -1568,5 +1568,22 @@
       "emailRequired": "Şifrenizi kurtarmak için e-postanızı girin.",
       "resetFailed": "E-posta şu anda gönderilemedi. Daha sonra tekrar deneyin."
     }
+  },
+  "languages": {
+    "ptBR": "Portekizce",
+    "en": "İngilizce",
+    "es": "İspanyolca",
+    "ru": "Rusça",
+    "uk": "Ukraynaca",
+    "fr": "Fransızca",
+    "ja": "Japonca",
+    "ko": "Korece",
+    "zh": "Çince",
+    "tr": "Türkçe",
+    "ar": "Arapça",
+    "hi": "Hintçe",
+    "it": "İtalyanca",
+    "nl": "Felemenkçe",
+    "pl": "Lehçe"
   }
 }
