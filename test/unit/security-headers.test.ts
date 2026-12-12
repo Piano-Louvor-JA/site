@@ -36,7 +36,9 @@ describe('security headers (.htaccess) — PG-014 F-02', () => {
   })
 
   it('COOP + CORP presentes (finding F-02 lista ambos)', () => {
-    expect(content).toMatch(/Cross-Origin-Opener-Policy "same-origin"/)
+    // same-origin-allow-popups: preserva window.opener para o popup do
+    // signInWithPopup (Google OAuth em /login) mantendo isolamento de iframes.
+    expect(content).toMatch(/Cross-Origin-Opener-Policy "same-origin-allow-popups"/)
     expect(content).toMatch(/Cross-Origin-Resource-Policy "same-origin"/)
   })
 
@@ -66,6 +68,8 @@ describe('security headers (.htaccess) — PG-014 F-02', () => {
   it('CSP: GA/gtag permitido (script + connect)', () => {
     expect(csp).toMatch(/script-src [^;]*https:\/\/www\.googletagmanager\.com/)
     expect(csp).toMatch(/script-src [^;]*https:\/\/\*\.google-analytics\.com/)
+    // Google Tag Platform guidance: endpoint regional/fallback do GA4
+    expect(csp).toMatch(/connect-src [^;]*https:\/\/\*\.analytics\.google\.com/)
   })
 
   it('CSP: VLibras permitido (connect) — feature de tradução faz fetch client-side', () => {

@@ -22,7 +22,7 @@
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
   # Cross-origin isolation hints
-  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
   Header always set Cross-Origin-Resource-Policy "same-origin"
 
   # Permissions: só o que o site usa (geolocation não é usado)
@@ -33,7 +33,7 @@
   # hydration e estilos críticos inline em cada HTML pré-renderizado
   # (hash por página é inviável para ~300 rotas x 16 locales).
   # Endurecimento futuro: CSP level 2 com nonces via build custom.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://apis.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.google-analytics.com https://*.google-analytics.com wss://*.firebaseio.com https://api.pianolouvorja.com.br https://traducao2.vlibras.gov.br; frame-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://apis.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com wss://*.firebaseio.com https://api.pianolouvorja.com.br https://traducao2.vlibras.gov.br; frame-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 </IfModule>
 
 # Preserva o behavior do hosting: rotas sem extensão continuam HTML
