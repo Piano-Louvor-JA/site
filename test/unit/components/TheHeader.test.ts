@@ -10,6 +10,19 @@ const mockLocales = ref([
   { code: 'en', name: 'English' },
   { code: 'es', name: 'Español' },
 ])
+// t() mock: devolve nome transliterado fake a partir da chave languages.<code>
+const mockT = vi.fn((key: string) => {
+  if (key.startsWith('languages.')) {
+    const code = key.slice('languages.'.length)
+    const map: Record<string, string> = {
+      ptBR: 'Português (Brasil)',
+      en: 'English',
+      es: 'Espanhol',
+    }
+    return map[code] ?? code
+  }
+  return key
+})
 
 beforeEach(() => {
   mockSetLocale.mockClear()
@@ -21,6 +34,7 @@ beforeEach(() => {
     locale: mockLocale,
     locales: mockLocales,
     setLocale: mockSetLocale,
+    t: mockT,
   }))
 })
 

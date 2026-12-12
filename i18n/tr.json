@@ -1545,5 +1545,45 @@
       "ticketsTitle": "Talepler",
       "tenant": "Kuruluş kimliği"
     }
+  },
+  "memberLogin": {
+    "title": "Üye Alanı",
+    "hint": "Erişim PIANO topluluğunun kayıtlı üyelerine özgüdür.",
+    "email": "E-posta",
+    "password": "Şifre",
+    "emailPlaceholder": "sen{'@'}ornek.com",
+    "submit": "Giriş yap",
+    "submitting": "Giriş yapılıyor...",
+    "or": "veya",
+    "google": "Google ile giriş yap",
+    "reset": "Şifremi unuttum",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
+    "resetSent": "Bu e-posta için bir hesap varsa, şifrenizi belirleme bağlantısını alacaksınız.",
+    "back": "Siteye dön",
+    "errors": {
+      "invalid": "E-posta veya şifre hatalı.",
+      "rate": "Çok fazla deneme. Birkaç dakika bekleyin.",
+      "googleCancelled": "Google ile giriş iptal edildi.",
+      "emailRequired": "Şifrenizi kurtarmak için e-postanızı girin.",
+      "resetFailed": "E-posta şu anda gönderilemedi. Daha sonra tekrar deneyin."
+    }
+  },
+  "languages": {
+    "ptBR": "Portekizce",
+    "en": "İngilizce",
+    "es": "İspanyolca",
+    "ru": "Rusça",
+    "uk": "Ukraynaca",
+    "fr": "Fransızca",
+    "ja": "Japonca",
+    "ko": "Korece",
+    "zh": "Çince",
+    "tr": "Türkçe",
+    "ar": "Arapça",
+    "hi": "Hintçe",
+    "it": "İtalyanca",
+    "nl": "Felemenkçe",
+    "pl": "Lehçe"
   }
 }

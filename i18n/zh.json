@@ -1519,5 +1519,45 @@
       "ticketsTitle": "工单",
       "tenant": "组织标识符"
     }
+  },
+  "memberLogin": {
+    "title": "成员专区",
+    "hint": "仅限 PIANO 社区注册成员访问。",
+    "email": "电子邮箱",
+    "password": "密码",
+    "emailPlaceholder": "you{'@'}example.com",
+    "submit": "登录",
+    "submitting": "登录中...",
+    "or": "或",
+    "google": "使用 Google 登录",
+    "reset": "忘记密码",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "resetSent": "如果该邮箱存在账户，您将收到设置密码的链接。",
+    "back": "返回网站",
+    "errors": {
+      "invalid": "邮箱或密码不正确。",
+      "rate": "尝试次数过多，请等待几分钟。",
+      "googleCancelled": "Google 登录已取消。",
+      "emailRequired": "请输入您的邮箱以找回密码。",
+      "resetFailed": "暂时无法发送邮件，请稍后再试。"
+    }
+  },
+  "languages": {
+    "ptBR": "葡萄牙语",
+    "en": "英语",
+    "es": "西班牙语",
+    "ru": "俄语",
+    "uk": "乌克兰语",
+    "fr": "法语",
+    "ja": "日语",
+    "ko": "韩语",
+    "zh": "中文",
+    "tr": "土耳其语",
+    "ar": "阿拉伯语",
+    "hi": "印地语",
+    "it": "意大利语",
+    "nl": "荷兰语",
+    "pl": "波兰语"
   }
 }
