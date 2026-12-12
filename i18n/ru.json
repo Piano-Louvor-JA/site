@@ -1545,5 +1545,28 @@
     "contact": "Институциональный контакт: app{'@'}pianolouvorja.com.br",
     "printCta": "Печать / сохранить в PDF",
     "footer": "PIANO LouvorJA · https://pianolouvorja.com.br"
+  },
+  "memberLogin": {
+    "title": "Зона участника",
+    "hint": "Доступ только для зарегистрированных участников сообщества PIANO.",
+    "email": "Эл. почта",
+    "password": "Пароль",
+    "emailPlaceholder": "vy{'@'}primer.com",
+    "submit": "Войти",
+    "submitting": "Вход...",
+    "or": "или",
+    "google": "Войти через Google",
+    "reset": "Забыли пароль?",
+    "showPassword": "Показать пароль",
+    "hidePassword": "Скрыть пароль",
+    "resetSent": "Если для этого адреса есть аккаунт, вы получите ссылку для установки пароля.",
+    "back": "Вернуться на сайт",
+    "errors": {
+      "invalid": "Неверный адрес или пароль.",
+      "rate": "Слишком много попыток. Подождите несколько минут.",
+      "googleCancelled": "Вход через Google отменён.",
+      "emailRequired": "Укажите ваш адрес эл. почты для восстановления пароля.",
+      "resetFailed": "Не удалось отправить письмо. Попробуйте позже."
+    }
   }
 }

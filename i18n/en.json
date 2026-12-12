@@ -1545,5 +1545,28 @@
     "contact": "Institutional contact: app{'@'}pianolouvorja.com.br",
     "printCta": "Print / save as PDF",
     "footer": "PIANO LouvorJA · https://pianolouvorja.com.br"
+  },
+  "memberLogin": {
+    "title": "Member Area",
+    "hint": "Restricted access to registered members of the PIANO community.",
+    "email": "E-mail",
+    "password": "Password",
+    "emailPlaceholder": "you{'@'}example.com",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "or": "or",
+    "google": "Sign in with Google",
+    "reset": "Forgot my password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "resetSent": "If there is an account for this e-mail, you will receive the link to set your password.",
+    "back": "Back to site",
+    "errors": {
+      "invalid": "Incorrect e-mail or password.",
+      "rate": "Too many attempts. Please wait a few minutes.",
+      "googleCancelled": "Google sign-in cancelled.",
+      "emailRequired": "Enter your e-mail to recover your password.",
+      "resetFailed": "Could not send the e-mail right now. Try again later."
+    }
   }
 }

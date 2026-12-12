@@ -1535,5 +1535,28 @@
       "ticketsTitle": "チケット",
       "tenant": "組織 ID"
     }
+  },
+  "memberLogin": {
+    "title": "メンバーエリア",
+    "hint": "PIANOコミュニティの登録メンバーのみアクセスできます。",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "emailPlaceholder": "you{'@'}example.com",
+    "submit": "ログイン",
+    "submitting": "ログイン中...",
+    "or": "または",
+    "google": "Googleでログイン",
+    "reset": "パスワードを忘れた",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを隠す",
+    "resetSent": "このメールアドレスのアカウントが存在する場合は、パスワード設定用のリンクが届きます。",
+    "back": "サイトに戻る",
+    "errors": {
+      "invalid": "メールアドレスまたはパスワードが正しくありません。",
+      "rate": "試行回数が多すぎます。数分お待ちください。",
+      "googleCancelled": "Googleログインがキャンセルされました。",
+      "emailRequired": "パスワードを回復するにはメールアドレスを入力してください。",
+      "resetFailed": "現在メールを送信できません。後でもう一度お試しください。"
+    }
   }
 }
