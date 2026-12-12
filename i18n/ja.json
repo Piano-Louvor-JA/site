@@ -1575,5 +1575,57 @@
     "it": "イタリア語",
     "nl": "オランダ語",
     "pl": "ポーランド語"
+  },
+  "memberProfile": {
+    "title": "マイプロフィール",
+    "loading": "読み込み中…",
+    "avatarAlt": "あなたのアバター",
+    "name": "名前",
+    "bio": "自己紹介",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "アバター（JPG/PNG/WebP 最大2MB）",
+    "save": "保存",
+    "saved": "プロフィールを保存しました！",
+    "avatarSaved": "アバターを更新しました！",
+    "security": "セキュリティ",
+    "changePassword": "パスワードを変更",
+    "resetSent": "新しいパスワードを設定するためのメールが届きます。",
+    "status": {
+      "pendente": "登録は承認待ちです。",
+      "aprovado": "承認されました — コミュニティの一覧に表示されます。",
+      "revisao": "管理者がプロフィールの修正を求めています。",
+      "inativo": "登録は無効です。"
+    },
+    "errors": {
+      "resetFailed": "現在メールを送信できません。",
+      "avatarLoad": "アバターを読み込めませんでした。"
+    }
+  },
+  "memberArea": {
+    "title": "マイエリア",
+    "loading": "読み込み中…",
+    "pending": "登録は承認待ちです — 完全なカードは承認後に利用できます。",
+    "revisao": "管理者の指示に従って{perfil}を確認してください。",
+    "tester": {
+      "title": "テスト",
+      "report": "テスト報告を送る",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "開発"
+    },
+    "comum": {
+      "title": "ようこそ！",
+      "text": "サイトを探索し、ビルドを試したい場合はテスターに応募してください。"
+    },
+    "nav": {
+      "profile": "マイプロフィール",
+      "logout": "ログアウト"
+    }
   }
 }

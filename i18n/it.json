@@ -1585,5 +1585,57 @@
     "it": "Italiano",
     "nl": "Olandese",
     "pl": "Polacco"
+  },
+  "memberProfile": {
+    "title": "Il mio Profilo",
+    "loading": "Caricamento…",
+    "avatarAlt": "Il tuo avatar",
+    "name": "Nome",
+    "bio": "Bio",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "Avatar (JPG/PNG/WebP fino a 2MB)",
+    "save": "Salva",
+    "saved": "Profilo salvato!",
+    "avatarSaved": "Avatar aggiornato!",
+    "security": "Sicurezza",
+    "changePassword": "Cambia password",
+    "resetSent": "Riceverai un'e-mail per impostare una nuova password.",
+    "status": {
+      "pendente": "La tua registrazione è in attesa di approvazione.",
+      "aprovado": "Registrazione approvata — compari nell'elenco della comunità.",
+      "revisao": "Un amministratore ha richiesto una revisione del tuo profilo.",
+      "inativo": "Registrazione inattiva."
+    },
+    "errors": {
+      "resetFailed": "Impossibile inviare l'e-mail adesso.",
+      "avatarLoad": "Impossibile caricare l'avatar."
+    }
+  },
+  "memberArea": {
+    "title": "La mia Area",
+    "loading": "Caricamento…",
+    "pending": "La tua registrazione è in attesa di approvazione — le schede complete si sbloccano dopo l'approvazione.",
+    "revisao": "Rivedi il tuo {perfil} come richiesto dall'amministratore.",
+    "tester": {
+      "title": "Test",
+      "report": "Invia un rapporto di test",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "Sviluppo"
+    },
+    "comum": {
+      "title": "Benvenuto/a!",
+      "text": "Esplora il sito e, se vuoi provare le build, candidati come tester."
+    },
+    "nav": {
+      "profile": "Il mio profilo",
+      "logout": "Esci"
+    }
   }
 }

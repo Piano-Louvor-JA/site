@@ -1585,5 +1585,57 @@
     "it": "Italiaans",
     "nl": "Nederlands",
     "pl": "Pools"
+  },
+  "memberProfile": {
+    "title": "Mijn Profiel",
+    "loading": "Laden…",
+    "avatarAlt": "Je avatar",
+    "name": "Naam",
+    "bio": "Bio",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "Avatar (JPG/PNG/WebP tot 2MB)",
+    "save": "Opslaan",
+    "saved": "Profiel opgeslagen!",
+    "avatarSaved": "Avatar bijgewerkt!",
+    "security": "Beveiliging",
+    "changePassword": "Wachtwoord wijzigen",
+    "resetSent": "Je ontvangt een e-mail om een nieuw wachtwoord in te stellen.",
+    "status": {
+      "pendente": "Je registratie is in afwachting van goedkeuring.",
+      "aprovado": "Registratie goedgekeurd — je verschijnt in de communitylijst.",
+      "revisao": "Een beheerder heeft een herziening van je profiel gevraagd.",
+      "inativo": "Registratie inactief."
+    },
+    "errors": {
+      "resetFailed": "Kan de e-mail nu niet verzenden.",
+      "avatarLoad": "Kan de avatar niet laden."
+    }
+  },
+  "memberArea": {
+    "title": "Mijn Omgeving",
+    "loading": "Laden…",
+    "pending": "Je registratie is in afwachting van goedkeuring — de volledige kaarten worden vrijgegeven na goedkeuring.",
+    "revisao": "Bekijk je {perfil} zoals gevraagd door de beheerder.",
+    "tester": {
+      "title": "Testen",
+      "report": "Testrapport versturen",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "Ontwikkeling"
+    },
+    "comum": {
+      "title": "Welkom!",
+      "text": "Verken de site en meld je aan als tester als je builds wilt testen."
+    },
+    "nav": {
+      "profile": "Mijn profiel",
+      "logout": "Uitloggen"
+    }
   }
 }

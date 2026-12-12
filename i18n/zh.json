@@ -1559,5 +1559,57 @@
     "it": "意大利语",
     "nl": "荷兰语",
     "pl": "波兰语"
+  },
+  "memberProfile": {
+    "title": "我的资料",
+    "loading": "加载中…",
+    "avatarAlt": "你的头像",
+    "name": "姓名",
+    "bio": "简介",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "头像（JPG/PNG/WebP，最大 2MB）",
+    "save": "保存",
+    "saved": "资料已保存！",
+    "avatarSaved": "头像已更新！",
+    "security": "安全",
+    "changePassword": "修改密码",
+    "resetSent": "您将收到一封用于设置新密码的电子邮件。",
+    "status": {
+      "pendente": "您的注册正在等待批准。",
+      "aprovado": "注册已批准 — 您将出现在社区名单中。",
+      "revisao": "管理员要求您修改个人资料。",
+      "inativo": "注册已停用。"
+    },
+    "errors": {
+      "resetFailed": "目前无法发送电子邮件。",
+      "avatarLoad": "无法加载头像。"
+    }
+  },
+  "memberArea": {
+    "title": "我的专区",
+    "loading": "加载中…",
+    "pending": "您的注册正在等待批准 — 完整卡片将在批准后解锁。",
+    "revisao": "请按管理员的要求修改您的{perfil}。",
+    "tester": {
+      "title": "测试",
+      "report": "发送测试报告",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "开发"
+    },
+    "comum": {
+      "title": "欢迎！",
+      "text": "浏览网站，如想测试构建版本，请申请成为测试员。"
+    },
+    "nav": {
+      "profile": "我的资料",
+      "logout": "退出"
+    }
   }
 }

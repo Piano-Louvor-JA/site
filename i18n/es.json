@@ -1585,5 +1585,57 @@
     "it": "Italiano",
     "nl": "Neerlandés",
     "pl": "Polaco"
+  },
+  "memberProfile": {
+    "title": "Mi Perfil",
+    "loading": "Cargando…",
+    "avatarAlt": "Tu avatar",
+    "name": "Nombre",
+    "bio": "Biografía",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "Avatar (JPG/PNG/WebP hasta 2MB)",
+    "save": "Guardar",
+    "saved": "¡Perfil guardado!",
+    "avatarSaved": "¡Avatar actualizado!",
+    "security": "Seguridad",
+    "changePassword": "Cambiar contraseña",
+    "resetSent": "Recibirás un correo para definir una nueva contraseña.",
+    "status": {
+      "pendente": "Tu registro está pendiente de aprobación.",
+      "aprovado": "Registro aprobado — apareces en el roster de la comunidad.",
+      "revisao": "Un administrador solicitó una revisión de tu perfil.",
+      "inativo": "Registro inactivo."
+    },
+    "errors": {
+      "resetFailed": "No fue posible enviar el correo ahora.",
+      "avatarLoad": "No fue posible cargar el avatar."
+    }
+  },
+  "memberArea": {
+    "title": "Mi Área",
+    "loading": "Cargando…",
+    "pending": "Tu registro está pendiente de aprobación — las tarjetas completas se liberan tras la aprobación.",
+    "revisao": "Revisa tu {perfil} según lo solicitado por el administrador.",
+    "tester": {
+      "title": "Pruebas",
+      "report": "Enviar informe de prueba",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "Desarrollo"
+    },
+    "comum": {
+      "title": "¡Bienvenido/a!",
+      "text": "Explora el sitio y, si quieres probar compilaciones, postúlate como tester."
+    },
+    "nav": {
+      "profile": "Mi perfil",
+      "logout": "Salir"
+    }
   }
 }

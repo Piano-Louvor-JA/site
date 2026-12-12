@@ -1573,5 +1573,57 @@
     "it": "이탈리아어",
     "nl": "네덜란드어",
     "pl": "폴란드어"
+  },
+  "memberProfile": {
+    "title": "내 프로필",
+    "loading": "불러오는 중…",
+    "avatarAlt": "내 아바타",
+    "name": "이름",
+    "bio": "소개",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "아바타 (JPG/PNG/WebP 최대 2MB)",
+    "save": "저장",
+    "saved": "프로필이 저장되었습니다!",
+    "avatarSaved": "아바타가 업데이트되었습니다!",
+    "security": "보안",
+    "changePassword": "비밀번호 변경",
+    "resetSent": "새 비밀번호를 설정하는 이메일을 받게 됩니다.",
+    "status": {
+      "pendente": "가입이 승인 대기 중입니다.",
+      "aprovado": "승인되었습니다 — 커뮤니티 명단에 표시됩니다.",
+      "revisao": "관리자가 프로필 수정을 요청했습니다.",
+      "inativo": "가입이 비활성 상태입니다."
+    },
+    "errors": {
+      "resetFailed": "지금은 이메일을 보낼 수 없습니다.",
+      "avatarLoad": "아바타를 불러올 수 없습니다."
+    }
+  },
+  "memberArea": {
+    "title": "내 영역",
+    "loading": "불러오는 중…",
+    "pending": "가입이 승인 대기 중입니다 — 전체 카드는 승인 후 활성화됩니다.",
+    "revisao": "관리자의 요청에 따라 {perfil}을(를) 수정해 주세요.",
+    "tester": {
+      "title": "테스트",
+      "report": "테스트 보고서 보내기",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "개발"
+    },
+    "comum": {
+      "title": "환영합니다!",
+      "text": "사이트를 둘러보고 빌드를 테스트하고 싶다면 테스터로 지원하세요."
+    },
+    "nav": {
+      "profile": "내 프로필",
+      "logout": "로그아웃"
+    }
   }
 }

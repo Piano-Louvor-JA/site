@@ -1585,5 +1585,57 @@
     "it": "Italien",
     "nl": "Néerlandais",
     "pl": "Polonais"
+  },
+  "memberProfile": {
+    "title": "Mon Profil",
+    "loading": "Chargement…",
+    "avatarAlt": "Votre avatar",
+    "name": "Nom",
+    "bio": "Bio",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "Avatar (JPG/PNG/WebP jusqu'à 2 Mo)",
+    "save": "Enregistrer",
+    "saved": "Profil enregistré !",
+    "avatarSaved": "Avatar mis à jour !",
+    "security": "Sécurité",
+    "changePassword": "Changer le mot de passe",
+    "resetSent": "Vous recevrez un e-mail pour définir un nouveau mot de passe.",
+    "status": {
+      "pendente": "Votre inscription est en attente d'approbation.",
+      "aprovado": "Inscription approuvée — vous apparaissez dans l'annuaire de la communauté.",
+      "revisao": "Un administrateur a demandé une révision de votre profil.",
+      "inativo": "Inscription inactive."
+    },
+    "errors": {
+      "resetFailed": "Impossible d'envoyer l'e-mail pour le moment.",
+      "avatarLoad": "Impossible de charger l'avatar."
+    }
+  },
+  "memberArea": {
+    "title": "Mon Espace",
+    "loading": "Chargement…",
+    "pending": "Votre inscription est en attente d'approbation — les cartes complètes seront débloquées après approbation.",
+    "revisao": "Révisez votre {perfil} selon la demande de l'administrateur.",
+    "tester": {
+      "title": "Tests",
+      "report": "Envoyer un rapport de test",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "Développement"
+    },
+    "comum": {
+      "title": "Bienvenue !",
+      "text": "Explorez le site et, si vous souhaitez tester les versions, candidatez comme testeur."
+    },
+    "nav": {
+      "profile": "Mon profil",
+      "logout": "Se déconnecter"
+    }
   }
 }

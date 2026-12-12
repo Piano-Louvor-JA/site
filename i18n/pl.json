@@ -1589,5 +1589,57 @@
     "it": "Włoski",
     "nl": "Niderlandzki",
     "pl": "Polski"
+  },
+  "memberProfile": {
+    "title": "Mój Profil",
+    "loading": "Ładowanie…",
+    "avatarAlt": "Twój awatar",
+    "name": "Imię",
+    "bio": "Bio",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "Awatar (JPG/PNG/WebP do 2MB)",
+    "save": "Zapisz",
+    "saved": "Profil zapisany!",
+    "avatarSaved": "Awatar zaktualizowany!",
+    "security": "Bezpieczeństwo",
+    "changePassword": "Zmień hasło",
+    "resetSent": "Otrzymasz e-mail, aby ustawić nowe hasło.",
+    "status": {
+      "pendente": "Twoja rejestracja czeka na zatwierdzenie.",
+      "aprovado": "Rejestracja zatwierdzona — pojawiasz się na liście społeczności.",
+      "revisao": "Administrator poprosił o poprawienie Twojego profilu.",
+      "inativo": "Rejestracja nieaktywna."
+    },
+    "errors": {
+      "resetFailed": "Nie udało się teraz wysłać e-maila.",
+      "avatarLoad": "Nie udało się wczytać awatara."
+    }
+  },
+  "memberArea": {
+    "title": "Mój Obszar",
+    "loading": "Ładowanie…",
+    "pending": "Twoja rejestracja czeka na zatwierdzenie — pełne karty odblokują się po zatwierdzeniu.",
+    "revisao": "Popraw swój {perfil} zgodnie z prośbą administratora.",
+    "tester": {
+      "title": "Testy",
+      "report": "Wyślij raport z testów",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "Rozwój"
+    },
+    "comum": {
+      "title": "Witamy!",
+      "text": "Odkrywaj stronę, a jeśli chcesz testować wersje, zgłoś się jako tester."
+    },
+    "nav": {
+      "profile": "Mój profil",
+      "logout": "Wyloguj się"
+    }
   }
 }
