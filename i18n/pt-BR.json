@@ -1545,5 +1545,97 @@
     "contact": "Contato institucional: app{'@'}pianolouvorja.com.br",
     "printCta": "Imprimir / salvar em PDF",
     "footer": "PIANO LouvorJA · https://pianolouvorja.com.br"
+  },
+  "memberLogin": {
+    "title": "Área de Membro",
+    "hint": "Acesso restrito a membros cadastrados da comunidade PIANO.",
+    "email": "E-mail",
+    "password": "Senha",
+    "emailPlaceholder": "voce{'@'}exemplo.com",
+    "submit": "Entrar",
+    "submitting": "Entrando...",
+    "or": "ou",
+    "google": "Entrar com Google",
+    "reset": "Esqueci minha senha",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha",
+    "resetSent": "Se houver conta para este e-mail, você receberá o link para definir a senha.",
+    "back": "Voltar ao site",
+    "errors": {
+      "invalid": "E-mail ou senha incorretos.",
+      "rate": "Muitas tentativas. Aguarde alguns minutos.",
+      "googleCancelled": "Login com Google cancelado.",
+      "emailRequired": "Informe seu e-mail para recuperar a senha.",
+      "resetFailed": "Não foi possível enviar o e-mail agora. Tente mais tarde."
+    }
+  },
+  "languages": {
+    "ptBR": "Português (Brasil)",
+    "en": "Inglês",
+    "es": "Espanhol",
+    "ru": "Russo",
+    "uk": "Ucraniano",
+    "fr": "Francês",
+    "ja": "Japonês",
+    "ko": "Coreano",
+    "zh": "Chinês",
+    "tr": "Turco",
+    "ar": "Árabe",
+    "hi": "Híndi",
+    "it": "Italiano",
+    "nl": "Holandês",
+    "pl": "Polonês"
+  },
+  "memberProfile": {
+    "title": "Meu Perfil",
+    "loading": "Carregando…",
+    "avatarAlt": "Seu avatar",
+    "name": "Nome",
+    "bio": "Bio",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "Avatar (JPG/PNG/WebP até 2MB)",
+    "save": "Salvar",
+    "saved": "Perfil salvo!",
+    "avatarSaved": "Avatar atualizado!",
+    "security": "Segurança",
+    "changePassword": "Alterar senha",
+    "resetSent": "Você receberá um e-mail para definir uma nova senha.",
+    "status": {
+      "pendente": "Seu cadastro está pendente de aprovação.",
+      "aprovado": "Cadastro aprovado — você aparece no roster da comunidade.",
+      "revisao": "Um administrador pediu revisão do seu perfil.",
+      "inativo": "Cadastro inativo."
+    },
+    "errors": {
+      "resetFailed": "Não foi possível enviar o e-mail agora.",
+      "avatarLoad": "Não foi possível carregar o avatar."
+    }
+  },
+  "memberArea": {
+    "title": "Minha Área",
+    "loading": "Carregando…",
+    "pending": "Seu cadastro está pendente de aprovação — os cards completos liberam após a aprovação.",
+    "revisao": "Revise seu {perfil} conforme o pedido do administrador.",
+    "tester": {
+      "title": "Testes",
+      "report": "Enviar relato de teste",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "Desenvolvimento"
+    },
+    "comum": {
+      "title": "Bem-vindo(a)!",
+      "text": "Explore o site e, se quiser testar builds, candidate-se a testador."
+    },
+    "nav": {
+      "profile": "Meu perfil",
+      "logout": "Sair"
+    }
   }
 }

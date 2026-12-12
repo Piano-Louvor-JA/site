@@ -2,7 +2,7 @@
   import { ref, computed, onMounted, onUnmounted } from 'vue'
   import { navLinks, secondaryNavLinks, siteConfig } from '~/data/site'
 
-  const { locale, locales, setLocale } = useI18n()
+  const { locale, locales, setLocale, t } = useI18n()
   const { theme, toggleTheme, initTheme } = useTheme()
   onMounted(initTheme)
   const route = useRoute()
@@ -33,7 +33,14 @@
     return localePath(href)
   }
 
-  const availableLocales = computed(() => locales.value.filter((l) => l.code !== locale.value))
+  // Nome do idioma transliterado conforme o idioma ATIVO (paridade com o app):
+  // EN ativo -> "Portuguese"; PT ativo -> "Inglês". Fallback: nome nativo da config.
+  const availableLocales = computed(() =>
+    locales.value
+      .filter((l) => l.code !== locale.value)
+      .map((l) => ({ ...l, label: t(`languages.${String(l.code).replace('-', '')}`) })),
+  )
+  const currentLocaleLabel = computed(() => t(`languages.${String(locale.value).replace('-', '')}`))
 
   function toggleMobileMenu() {
     mobileMenuOpen.value = !mobileMenuOpen.value
@@ -158,12 +165,12 @@
           <button
             data-testid="header-lang-toggle"
             class="header__lang-btn"
-            :aria-label="`${$t('nav.language')} — ${locale.toUpperCase()}`"
+            :aria-label="`${$t('nav.language')} — ${currentLocaleLabel}`"
             :aria-expanded="langMenuOpen"
             @click.stop="toggleLangMenu"
           >
             <i class="ti ti-language" />
-            <span class="header__lang-code">{{ locale.toUpperCase() }}</span>
+            <span class="header__lang-code">{{ currentLocaleLabel }}</span>
           </button>
           <Transition name="lang-dropdown">
             <ul
@@ -179,7 +186,7 @@
                   :data-testid="`header-lang-${l.code}`"
                   @click="changeLocale(l.code)"
                 >
-                  {{ l.name }}
+                  {{ l.label }}
                 </button>
               </li>
             </ul>
@@ -242,7 +249,7 @@
             @click="changeLocale(l.code)"
           >
             <i class="ti ti-language" />
-            {{ l.name }}
+            {{ l.label }}
           </button>
         </div>
 

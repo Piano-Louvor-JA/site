@@ -1545,5 +1545,97 @@
     "contact": "Contact institutionnel : app{'@'}pianolouvorja.com.br",
     "printCta": "Imprimer / enregistrer en PDF",
     "footer": "PIANO LouvorJA · https://pianolouvorja.com.br"
+  },
+  "memberLogin": {
+    "title": "Espace Membre",
+    "hint": "Accès réservé aux membres inscrits de la communauté PIANO.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "emailPlaceholder": "vous{'@'}exemple.com",
+    "submit": "Se connecter",
+    "submitting": "Connexion...",
+    "or": "ou",
+    "google": "Se connecter avec Google",
+    "reset": "Mot de passe oublié",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "resetSent": "S'il existe un compte pour cet e-mail, vous recevrez le lien pour définir votre mot de passe.",
+    "back": "Retour au site",
+    "errors": {
+      "invalid": "E-mail ou mot de passe incorrect.",
+      "rate": "Trop de tentatives. Attendez quelques minutes.",
+      "googleCancelled": "Connexion Google annulée.",
+      "emailRequired": "Indiquez votre e-mail pour récupérer votre mot de passe.",
+      "resetFailed": "Impossible d'envoyer l'e-mail pour le moment. Réessayez plus tard."
+    }
+  },
+  "languages": {
+    "ptBR": "Portugais",
+    "en": "Anglais",
+    "es": "Espagnol",
+    "ru": "Russe",
+    "uk": "Ukrainien",
+    "fr": "Français",
+    "ja": "Japonais",
+    "ko": "Coréen",
+    "zh": "Chinois",
+    "tr": "Turc",
+    "ar": "Arabe",
+    "hi": "Hindi",
+    "it": "Italien",
+    "nl": "Néerlandais",
+    "pl": "Polonais"
+  },
+  "memberProfile": {
+    "title": "Mon Profil",
+    "loading": "Chargement…",
+    "avatarAlt": "Votre avatar",
+    "name": "Nom",
+    "bio": "Bio",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "Avatar (JPG/PNG/WebP jusqu'à 2 Mo)",
+    "save": "Enregistrer",
+    "saved": "Profil enregistré !",
+    "avatarSaved": "Avatar mis à jour !",
+    "security": "Sécurité",
+    "changePassword": "Changer le mot de passe",
+    "resetSent": "Vous recevrez un e-mail pour définir un nouveau mot de passe.",
+    "status": {
+      "pendente": "Votre inscription est en attente d'approbation.",
+      "aprovado": "Inscription approuvée — vous apparaissez dans l'annuaire de la communauté.",
+      "revisao": "Un administrateur a demandé une révision de votre profil.",
+      "inativo": "Inscription inactive."
+    },
+    "errors": {
+      "resetFailed": "Impossible d'envoyer l'e-mail pour le moment.",
+      "avatarLoad": "Impossible de charger l'avatar."
+    }
+  },
+  "memberArea": {
+    "title": "Mon Espace",
+    "loading": "Chargement…",
+    "pending": "Votre inscription est en attente d'approbation — les cartes complètes seront débloquées après approbation.",
+    "revisao": "Révisez votre {perfil} selon la demande de l'administrateur.",
+    "tester": {
+      "title": "Tests",
+      "report": "Envoyer un rapport de test",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "Développement"
+    },
+    "comum": {
+      "title": "Bienvenue !",
+      "text": "Explorez le site et, si vous souhaitez tester les versions, candidatez comme testeur."
+    },
+    "nav": {
+      "profile": "Mon profil",
+      "logout": "Se déconnecter"
+    }
   }
 }

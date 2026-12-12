@@ -1535,5 +1535,97 @@
       "ticketsTitle": "チケット",
       "tenant": "組織 ID"
     }
+  },
+  "memberLogin": {
+    "title": "メンバーエリア",
+    "hint": "PIANOコミュニティの登録メンバーのみアクセスできます。",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "emailPlaceholder": "you{'@'}example.com",
+    "submit": "ログイン",
+    "submitting": "ログイン中...",
+    "or": "または",
+    "google": "Googleでログイン",
+    "reset": "パスワードを忘れた",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを隠す",
+    "resetSent": "このメールアドレスのアカウントが存在する場合は、パスワード設定用のリンクが届きます。",
+    "back": "サイトに戻る",
+    "errors": {
+      "invalid": "メールアドレスまたはパスワードが正しくありません。",
+      "rate": "試行回数が多すぎます。数分お待ちください。",
+      "googleCancelled": "Googleログインがキャンセルされました。",
+      "emailRequired": "パスワードを回復するにはメールアドレスを入力してください。",
+      "resetFailed": "現在メールを送信できません。後でもう一度お試しください。"
+    }
+  },
+  "languages": {
+    "ptBR": "ポルトガル語",
+    "en": "英語",
+    "es": "スペイン語",
+    "ru": "ロシア語",
+    "uk": "ウクライナ語",
+    "fr": "フランス語",
+    "ja": "日本語",
+    "ko": "韓国語",
+    "zh": "中国語",
+    "tr": "トルコ語",
+    "ar": "アラビア語",
+    "hi": "ヒンディー語",
+    "it": "イタリア語",
+    "nl": "オランダ語",
+    "pl": "ポーランド語"
+  },
+  "memberProfile": {
+    "title": "マイプロフィール",
+    "loading": "読み込み中…",
+    "avatarAlt": "あなたのアバター",
+    "name": "名前",
+    "bio": "自己紹介",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "アバター（JPG/PNG/WebP 最大2MB）",
+    "save": "保存",
+    "saved": "プロフィールを保存しました！",
+    "avatarSaved": "アバターを更新しました！",
+    "security": "セキュリティ",
+    "changePassword": "パスワードを変更",
+    "resetSent": "新しいパスワードを設定するためのメールが届きます。",
+    "status": {
+      "pendente": "登録は承認待ちです。",
+      "aprovado": "承認されました — コミュニティの一覧に表示されます。",
+      "revisao": "管理者がプロフィールの修正を求めています。",
+      "inativo": "登録は無効です。"
+    },
+    "errors": {
+      "resetFailed": "現在メールを送信できません。",
+      "avatarLoad": "アバターを読み込めませんでした。"
+    }
+  },
+  "memberArea": {
+    "title": "マイエリア",
+    "loading": "読み込み中…",
+    "pending": "登録は承認待ちです — 完全なカードは承認後に利用できます。",
+    "revisao": "管理者の指示に従って{perfil}を確認してください。",
+    "tester": {
+      "title": "テスト",
+      "report": "テスト報告を送る",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "開発"
+    },
+    "comum": {
+      "title": "ようこそ！",
+      "text": "サイトを探索し、ビルドを試したい場合はテスターに応募してください。"
+    },
+    "nav": {
+      "profile": "マイプロフィール",
+      "logout": "ログアウト"
+    }
   }
 }

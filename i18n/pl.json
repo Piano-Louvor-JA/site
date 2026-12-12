@@ -1549,5 +1549,97 @@
     "contact": "Kontakt instytucjonalny: app{'@'}pianolouvorja.com.br",
     "printCta": "Drukuj / zapisz jako PDF",
     "footer": "PIANO LouvorJA · https://pianolouvorja.com.br"
+  },
+  "memberLogin": {
+    "title": "Strefa Członka",
+    "hint": "Dostęp tylko dla zarejestrowanych członków społeczności PIANO.",
+    "email": "E-mail",
+    "password": "Hasło",
+    "emailPlaceholder": "ty{'@'}przyklad.com",
+    "submit": "Zaloguj się",
+    "submitting": "Logowanie...",
+    "or": "lub",
+    "google": "Zaloguj się przez Google",
+    "reset": "Nie pamiętam hasła",
+    "showPassword": "Pokaż hasło",
+    "hidePassword": "Ukryj hasło",
+    "resetSent": "Jeśli istnieje konto dla tego adresu e-mail, otrzymasz link do ustawienia hasła.",
+    "back": "Powrót do strony",
+    "errors": {
+      "invalid": "Nieprawidłowy e-mail lub hasło.",
+      "rate": "Zbyt wiele prób. Odczekaj kilka minut.",
+      "googleCancelled": "Logowanie przez Google anulowane.",
+      "emailRequired": "Podaj swój e-mail, aby odzyskać hasło.",
+      "resetFailed": "Nie udało się teraz wysłać e-maila. Spróbuj później."
+    }
+  },
+  "languages": {
+    "ptBR": "Portugalski",
+    "en": "Angielski",
+    "es": "Hiszpański",
+    "ru": "Rosyjski",
+    "uk": "Ukraiński",
+    "fr": "Francuski",
+    "ja": "Japoński",
+    "ko": "Koreański",
+    "zh": "Chiński",
+    "tr": "Turecki",
+    "ar": "Arabski",
+    "hi": "Hindi",
+    "it": "Włoski",
+    "nl": "Niderlandzki",
+    "pl": "Polski"
+  },
+  "memberProfile": {
+    "title": "Mój Profil",
+    "loading": "Ładowanie…",
+    "avatarAlt": "Twój awatar",
+    "name": "Imię",
+    "bio": "Bio",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "Awatar (JPG/PNG/WebP do 2MB)",
+    "save": "Zapisz",
+    "saved": "Profil zapisany!",
+    "avatarSaved": "Awatar zaktualizowany!",
+    "security": "Bezpieczeństwo",
+    "changePassword": "Zmień hasło",
+    "resetSent": "Otrzymasz e-mail, aby ustawić nowe hasło.",
+    "status": {
+      "pendente": "Twoja rejestracja czeka na zatwierdzenie.",
+      "aprovado": "Rejestracja zatwierdzona — pojawiasz się na liście społeczności.",
+      "revisao": "Administrator poprosił o poprawienie Twojego profilu.",
+      "inativo": "Rejestracja nieaktywna."
+    },
+    "errors": {
+      "resetFailed": "Nie udało się teraz wysłać e-maila.",
+      "avatarLoad": "Nie udało się wczytać awatara."
+    }
+  },
+  "memberArea": {
+    "title": "Mój Obszar",
+    "loading": "Ładowanie…",
+    "pending": "Twoja rejestracja czeka na zatwierdzenie — pełne karty odblokują się po zatwierdzeniu.",
+    "revisao": "Popraw swój {perfil} zgodnie z prośbą administratora.",
+    "tester": {
+      "title": "Testy",
+      "report": "Wyślij raport z testów",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "Rozwój"
+    },
+    "comum": {
+      "title": "Witamy!",
+      "text": "Odkrywaj stronę, a jeśli chcesz testować wersje, zgłoś się jako tester."
+    },
+    "nav": {
+      "profile": "Mój profil",
+      "logout": "Wyloguj się"
+    }
   }
 }

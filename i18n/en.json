@@ -1545,5 +1545,97 @@
     "contact": "Institutional contact: app{'@'}pianolouvorja.com.br",
     "printCta": "Print / save as PDF",
     "footer": "PIANO LouvorJA · https://pianolouvorja.com.br"
+  },
+  "memberLogin": {
+    "title": "Member Area",
+    "hint": "Restricted access to registered members of the PIANO community.",
+    "email": "E-mail",
+    "password": "Password",
+    "emailPlaceholder": "you{'@'}example.com",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "or": "or",
+    "google": "Sign in with Google",
+    "reset": "Forgot my password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "resetSent": "If there is an account for this e-mail, you will receive the link to set your password.",
+    "back": "Back to site",
+    "errors": {
+      "invalid": "Incorrect e-mail or password.",
+      "rate": "Too many attempts. Please wait a few minutes.",
+      "googleCancelled": "Google sign-in cancelled.",
+      "emailRequired": "Enter your e-mail to recover your password.",
+      "resetFailed": "Could not send the e-mail right now. Try again later."
+    }
+  },
+  "languages": {
+    "ptBR": "Portuguese",
+    "en": "English",
+    "es": "Spanish",
+    "ru": "Russian",
+    "uk": "Ukrainian",
+    "fr": "French",
+    "ja": "Japanese",
+    "ko": "Korean",
+    "zh": "Chinese",
+    "tr": "Turkish",
+    "ar": "Arabic",
+    "hi": "Hindi",
+    "it": "Italian",
+    "nl": "Dutch",
+    "pl": "Polish"
+  },
+  "memberProfile": {
+    "title": "My Profile",
+    "loading": "Loading…",
+    "avatarAlt": "Your avatar",
+    "name": "Name",
+    "bio": "Bio",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "Avatar (JPG/PNG/WebP up to 2MB)",
+    "save": "Save",
+    "saved": "Profile saved!",
+    "avatarSaved": "Avatar updated!",
+    "security": "Security",
+    "changePassword": "Change password",
+    "resetSent": "You will receive an e-mail to set a new password.",
+    "status": {
+      "pendente": "Your registration is pending approval.",
+      "aprovado": "Registration approved — you appear on the community roster.",
+      "revisao": "An administrator has requested a review of your profile.",
+      "inativo": "Registration inactive."
+    },
+    "errors": {
+      "resetFailed": "Could not send the e-mail right now.",
+      "avatarLoad": "Could not load the avatar."
+    }
+  },
+  "memberArea": {
+    "title": "My Area",
+    "loading": "Loading…",
+    "pending": "Your registration is pending approval — the full cards unlock after approval.",
+    "revisao": "Review your {perfil} as requested by the administrator.",
+    "tester": {
+      "title": "Testing",
+      "report": "Send a test report",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "Portable EXE Windows",
+        "android": "Android APK"
+      }
+    },
+    "developer": {
+      "title": "Development"
+    },
+    "comum": {
+      "title": "Welcome!",
+      "text": "Explore the site and, if you want to test builds, apply to become a tester."
+    },
+    "nav": {
+      "profile": "My profile",
+      "logout": "Sign out"
+    }
   }
 }

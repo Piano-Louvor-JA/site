@@ -1545,5 +1545,97 @@
     "contact": "Contatto istituzionale: app{'@'}pianolouvorja.com.br",
     "printCta": "Stampa / salva come PDF",
     "footer": "PIANO LouvorJA · https://pianolouvorja.com.br"
+  },
+  "memberLogin": {
+    "title": "Area Membro",
+    "hint": "Accesso riservato ai membri registrati della comunità PIANO.",
+    "email": "E-mail",
+    "password": "Password",
+    "emailPlaceholder": "tu{'@'}esempio.com",
+    "submit": "Accedi",
+    "submitting": "Accesso...",
+    "or": "o",
+    "google": "Accedi con Google",
+    "reset": "Password dimenticata",
+    "showPassword": "Mostra password",
+    "hidePassword": "Nascondi password",
+    "resetSent": "Se esiste un account per questa e-mail, riceverai il link per impostare la password.",
+    "back": "Torna al sito",
+    "errors": {
+      "invalid": "E-mail o password errati.",
+      "rate": "Troppi tentativi. Attendi qualche minuto.",
+      "googleCancelled": "Accesso con Google annullato.",
+      "emailRequired": "Inserisci la tua e-mail per recuperare la password.",
+      "resetFailed": "Impossibile inviare l'e-mail ora. Riprova più tardi."
+    }
+  },
+  "languages": {
+    "ptBR": "Portoghese",
+    "en": "Inglese",
+    "es": "Spagnolo",
+    "ru": "Russo",
+    "uk": "Ucraino",
+    "fr": "Francese",
+    "ja": "Giapponese",
+    "ko": "Coreano",
+    "zh": "Cinese",
+    "tr": "Turco",
+    "ar": "Arabo",
+    "hi": "Hindi",
+    "it": "Italiano",
+    "nl": "Olandese",
+    "pl": "Polacco"
+  },
+  "memberProfile": {
+    "title": "Il mio Profilo",
+    "loading": "Caricamento…",
+    "avatarAlt": "Il tuo avatar",
+    "name": "Nome",
+    "bio": "Bio",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "Avatar (JPG/PNG/WebP fino a 2MB)",
+    "save": "Salva",
+    "saved": "Profilo salvato!",
+    "avatarSaved": "Avatar aggiornato!",
+    "security": "Sicurezza",
+    "changePassword": "Cambia password",
+    "resetSent": "Riceverai un'e-mail per impostare una nuova password.",
+    "status": {
+      "pendente": "La tua registrazione è in attesa di approvazione.",
+      "aprovado": "Registrazione approvata — compari nell'elenco della comunità.",
+      "revisao": "Un amministratore ha richiesto una revisione del tuo profilo.",
+      "inativo": "Registrazione inattiva."
+    },
+    "errors": {
+      "resetFailed": "Impossibile inviare l'e-mail adesso.",
+      "avatarLoad": "Impossibile caricare l'avatar."
+    }
+  },
+  "memberArea": {
+    "title": "La mia Area",
+    "loading": "Caricamento…",
+    "pending": "La tua registrazione è in attesa di approvazione — le schede complete si sbloccano dopo l'approvazione.",
+    "revisao": "Rivedi il tuo {perfil} come richiesto dall'amministratore.",
+    "tester": {
+      "title": "Test",
+      "report": "Invia un rapporto di test",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "Sviluppo"
+    },
+    "comum": {
+      "title": "Benvenuto/a!",
+      "text": "Esplora il sito e, se vuoi provare le build, candidati come tester."
+    },
+    "nav": {
+      "profile": "Il mio profilo",
+      "logout": "Esci"
+    }
   }
 }
