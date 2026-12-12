@@ -62,6 +62,26 @@ export default defineNuxtConfig({
   css: ['@tabler/icons-webfont/dist/tabler-icons.min.css', '~/assets/css/main.scss'],
 
   routeRules: {
+    // PG-014 F-02: security headers na camada Nitro — o site roda com SSR
+    // dinâmico na Hostinger (hcdn → Passenger/Nitro; /admin responde
+    // x-powered-by: Nuxt e set-cookie), então respostas dinâmicas precisam
+    // dos headers aqui. Arquivos servidos direto pelo Apache (assets,
+    // rotas pré-renderizadas) pegam os mesmos headers via public/.htaccess.
+    // CSP idêntica à do .htaccess (fonte única: manter as duas sincronizadas
+    // — travado por test/unit/security-headers.test.ts).
+    '/**': {
+      headers: {
+        'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+        'X-Frame-Options': 'SAMEORIGIN',
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Cross-Origin-Opener-Policy': 'same-origin',
+        'Cross-Origin-Resource-Policy': 'same-origin',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+        'Content-Security-Policy':
+          "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://apis.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.google-analytics.com https://*.google-analytics.com wss://*.firebaseio.com https://api.pianolouvorja.com.br https://traducao2.vlibras.gov.br; frame-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
+      },
+    },
     // Admin pages are client-only (Firebase Auth)
     '/admin/**': { ssr: true },
     // pt-BR é defaultLocale (sem prefixo). Evita 404 de URL antiga /pt-BR

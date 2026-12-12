@@ -1,10 +1,12 @@
 # ============================================================
 # Security headers — PG-014 F-02 (pianolouvorja.com.br)
-# SSG Nuxt em hosting estático Hostinger (Apache/LSWS + hcdn).
-# Nitro não roda em produção, então o hardening é no nível do
-# webserver via .htaccess (mesmo mecanismo já usado em
-# public/api/github/.htaccess). Headers de resposta só funcionam
-# como HTTP header — meta http-equiv é ignorado para HSTS/XFO.
+# Site Nuxt na Hostinger atrás do hcdn (hpanel). O origin é
+# Apache/LSWS + Passenger/Nitro: HTML/SSR sai do Nitro e os
+# headers de resposta dinâmica vêm de nuxt.config.ts
+# (routeRules '/**'); os arquivos servidos direto pelo Apache
+# (assets e rotas pré-renderizadas) pegam os mesmos headers AQUI.
+# Headers de resposta só funcionam como HTTP header — meta
+# http-equiv é ignorado para HSTS/XFO.
 # ============================================================
 <IfModule mod_headers.c>
   # HTTPS only por 1 ano, inclui subdomains
@@ -31,7 +33,7 @@
   # hydration e estilos críticos inline em cada HTML pré-renderizado
   # (hash por página é inviável para ~300 rotas x 16 locales).
   # Endurecimento futuro: CSP level 2 com nonces via build custom.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://apis.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.google-analytics.com https://*.google-analytics.com wss://*.firebaseio.com https://api.pianolouvorja.com.br; frame-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://apis.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.google-analytics.com https://*.google-analytics.com wss://*.firebaseio.com https://api.pianolouvorja.com.br https://traducao2.vlibras.gov.br; frame-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 </IfModule>
 
 # Preserva o behavior do hosting: rotas sem extensão continuam HTML

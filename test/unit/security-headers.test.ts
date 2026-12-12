@@ -3,14 +3,16 @@ import { existsSync, readFileSync } from 'node:fs'
 
 /**
  * PG-014 F-02 — security headers do painel.
- * O hardening vive em public/.htaccess (SSG em hosting estático Hostinger:
- * Nitro não roda em produção, então o header tem que ser aplicado pelo
- * webserver). Estes specs travam o conteúdo mínimo exigido pelo finding.
+ * Duas camadas: public/.htaccess (arquivos servidos pelo Apache no
+ * hosting Hostinger) e routeRules '/**' em nuxt.config.ts (respostas
+ * dinâmicas do Nitro — o origin roda SSR/Passenger atrás do hcdn).
+ * Estes specs travam o conteúdo mínimo exigido pelo finding.
  */
 const htaccessPath = 'public/.htaccess'
+const htaccessContent = existsSync(htaccessPath) ? readFileSync(htaccessPath, 'utf8') : ''
 
 describe('security headers (.htaccess) — PG-014 F-02', () => {
-  const content = existsSync(htaccessPath) ? readFileSync(htaccessPath, 'utf8') : ''
+  const content = htaccessContent
   const csp = content.match(/Content-Security-Policy "([^"]+)"/)?.[1] ?? ''
 
   it('arquivo public/.htaccess existe', () => {
@@ -66,8 +68,41 @@ describe('security headers (.htaccess) — PG-014 F-02', () => {
     expect(csp).toMatch(/script-src [^;]*https:\/\/\*\.google-analytics\.com/)
   })
 
+  it('CSP: VLibras permitido (connect) — feature de tradução faz fetch client-side', () => {
+    expect(csp).toMatch(/connect-src [^;]*https:\/\/traducao2\.vlibras\.gov\.br/)
+  })
+
   it('headers dentro de <IfModule mod_headers.c>', () => {
     expect(content).toMatch(/<IfModule mod_headers\.c>/)
     expect(content.match(/Header always set/g)?.length ?? 0).toBeGreaterThanOrEqual(7)
+  })
+})
+
+describe('security headers (Nitro routeRules) — PG-014 F-02', () => {
+  // O HTML/SSR sai do Nitro na Hostinger (hcdn → Passenger/Nitro):
+  // respostas dinâmicas precisam dos headers em nuxt.config.ts.
+  const nuxtConfig = existsSync('nuxt.config.ts') ? readFileSync('nuxt.config.ts', 'utf8') : ''
+
+  it("routeRules '/**' define headers de segurança globais", () => {
+    expect(nuxtConfig).toMatch(/'\/\*\*':\s*\{\s*headers:\s*\{/)
+    for (const header of [
+      'Strict-Transport-Security',
+      'X-Frame-Options',
+      'X-Content-Type-Options',
+      'Referrer-Policy',
+      'Cross-Origin-Opener-Policy',
+      'Cross-Origin-Resource-Policy',
+      'Permissions-Policy',
+      'Content-Security-Policy',
+    ]) {
+      expect(nuxtConfig, `${header} deve estar em routeRules headers`).toContain(`'${header}':`)
+    }
+  })
+
+  it('CSP idêntica nas duas camadas (Nitro e .htaccess)', () => {
+    const nitroCsp = nuxtConfig.match(/'Content-Security-Policy':\s*"(.+)",?$/m)?.[1] ?? ''
+    const htaccessCsp = htaccessContent.match(/Content-Security-Policy "([^"]+)"/)?.[1] ?? ''
+    expect(nitroCsp, 'CSP deve estar definida em nuxt.config.ts').not.toBe('')
+    expect(nitroCsp).toBe(htaccessCsp)
   })
 })
