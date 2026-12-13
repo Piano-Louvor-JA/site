@@ -1,3 +1,4 @@
+import { requireMiRole } from '../../../utils/pg018/rbac'
 import { buildProjection } from '../../../utils/pg017/projection'
 
 /**
@@ -11,9 +12,13 @@ import { buildProjection } from '../../../utils/pg017/projection'
  * Hostinger — provado por probe 401 nas /api/admin/* em prod+stg (13/12/2026).
  * Telemetria existente INTOCIDA — esta rota apenas LÊ (EM-1); jamais toca
  * /metrics (RF-05) nem telemetria de produto (RF-10).
+ *
+ * PG-018 EM-1: gate elevado para função MI (owner/ops/dev/legal/auditor) —
+ * gm sem função NÃO acessa a projeção bruta (evita bypass da matriz §3.3
+ * pelas vistas do Mission Control).
  */
 export default defineEventHandler(async (event) => {
-  await requireAuth(event)
+  await requireMiRole(event)
 
   setHeader(event, 'cache-control', 'private, max-age=60')
 
