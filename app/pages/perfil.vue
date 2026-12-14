@@ -4,14 +4,17 @@
    * noindex (AC12). Edita whitelist (name/bio/github/instagram), avatar
    * (upload → media própria, AC4) e card Segurança (AC1b). Status visível
    * (pendente/aprovado/revisao + review_note, AC10).
+   * i18n: rework QA t_8692d917 — strings extraídas p/ memberProfile.*
    */
   import { onMounted, onUnmounted, ref, watch } from 'vue'
   import { useMemberApi } from '~/composables/useMemberApi'
 
   definePageMeta({ layout: 'default' })
 
+  const { t } = useI18n()
+
   useHead({
-    title: 'Meu Perfil · Piano Louvor JA',
+    title: t('memberProfile.title') + ' · Piano Louvor JA',
     meta: [{ name: 'robots', content: 'noindex, nofollow' }],
   })
 
@@ -29,14 +32,9 @@
   const errorMsg = ref('')
   const resetSent = ref(false)
 
-  const STATUS_LABEL: Record<string, string> = {
-    pendente: 'Seu cadastro está pendente de aprovação.',
-    aprovado: 'Cadastro aprovado — você aparece no roster da comunidade.',
-    revisao: 'Um administrador pediu revisão do seu perfil.',
-    inativo: 'Cadastro inativo.',
-  }
-
-  const statusLabel = computed(() => STATUS_LABEL[String(profile.value?.status ?? '')] ?? '')
+  const statusLabel = computed(() =>
+    t(`memberProfile.status.${String(profile.value?.status ?? '')}`),
+  )
 
   onMounted(async () => {
     try {
@@ -65,7 +63,7 @@
         instagram: instagram.value || null,
       })
       profile.value = me as Record<string, unknown>
-      savedMsg.value = 'Perfil salvo!'
+      savedMsg.value = t('memberProfile.saved')
     } catch (e) {
       errorMsg.value = (e as Error).message
     } finally {
@@ -81,7 +79,7 @@
     try {
       const { avatar_url } = await uploadAvatar(file)
       if (profile.value) profile.value.avatar_url = avatar_url
-      savedMsg.value = 'Avatar atualizado!'
+      savedMsg.value = t('memberProfile.avatarSaved')
     } catch (e) {
       errorMsg.value = (e as Error).message
     } finally {
@@ -95,7 +93,7 @@
       await requestReset(String(user.value?.email ?? ''))
       resetSent.value = true
     } catch {
-      errorMsg.value = 'Não foi possível enviar o e-mail agora.'
+      errorMsg.value = t('memberProfile.errors.resetFailed')
     }
   }
 
@@ -123,7 +121,7 @@
           avatarUrl.value = source
         }
       } catch {
-        if (request === avatarRequest) errorMsg.value = 'Não foi possível carregar o avatar.'
+        if (request === avatarRequest) errorMsg.value = t('memberProfile.errors.avatarLoad')
       }
     },
   )
@@ -135,9 +133,11 @@
 
 <template>
   <div class="member-profile" data-testid="member-profile">
-    <h1>Meu Perfil</h1>
+    <h1>{{ t('memberProfile.title') }}</h1>
 
-    <p v-if="loading">Carregando…</p>
+    <p v-if="loading">
+      {{ t('memberProfile.loading') }}
+    </p>
     <p v-else-if="errorMsg && !profile" role="alert" data-testid="profile-error">
       {{ errorMsg }}
     </p>
@@ -147,7 +147,10 @@
         {{ errorMsg }}
       </p>
       <p
-        v-if="statusLabel"
+        v-if="
+          profile?.status &&
+          ['pendente', 'aprovado', 'revisao', 'inativo'].includes(String(profile.status))
+        "
         class="member-profile__status"
         :data-status="profile?.status"
         data-testid="profile-status"
@@ -165,25 +168,25 @@
       <img
         v-if="avatarUrl"
         :src="avatarUrl"
-        alt="Seu avatar"
+        :alt="t('memberProfile.avatarAlt')"
         class="member-profile__avatar"
         data-testid="profile-avatar"
       />
 
       <form class="member-profile__form" @submit.prevent="save">
-        <label for="profile-name">Nome</label>
+        <label for="profile-name">{{ t('memberProfile.name') }}</label>
         <input id="profile-name" v-model="name" data-testid="profile-name" />
 
-        <label for="profile-bio">Bio</label>
+        <label for="profile-bio">{{ t('memberProfile.bio') }}</label>
         <textarea id="profile-bio" v-model="bio" rows="3" data-testid="profile-bio" />
 
-        <label for="profile-github">GitHub</label>
+        <label for="profile-github">{{ t('memberProfile.github') }}</label>
         <input id="profile-github" v-model="github" data-testid="profile-github" />
 
-        <label for="profile-instagram">Instagram</label>
+        <label for="profile-instagram">{{ t('memberProfile.instagram') }}</label>
         <input id="profile-instagram" v-model="instagram" data-testid="profile-instagram" />
 
-        <label for="profile-avatar">Avatar (JPG/PNG/WebP até 2MB)</label>
+        <label for="profile-avatar">{{ t('memberProfile.avatarLabel') }}</label>
         <input
           id="profile-avatar"
           type="file"
@@ -192,19 +195,21 @@
           @change="onAvatarChange"
         />
 
-        <button type="submit" :disabled="saving" data-testid="profile-save">Salvar</button>
+        <button type="submit" :disabled="saving" data-testid="profile-save">
+          {{ t('memberProfile.save') }}
+        </button>
         <p v-if="savedMsg" data-testid="profile-saved">
           {{ savedMsg }}
         </p>
       </form>
 
       <section class="member-profile__security" data-testid="profile-security">
-        <h2>Segurança</h2>
+        <h2>{{ t('memberProfile.security') }}</h2>
         <button type="button" data-testid="profile-change-password" @click="changePassword">
-          Alterar senha
+          {{ t('memberProfile.changePassword') }}
         </button>
         <p v-if="resetSent" data-testid="profile-reset-sent">
-          Você receberá um e-mail para definir uma nova senha.
+          {{ t('memberProfile.resetSent') }}
         </p>
       </section>
     </template>
