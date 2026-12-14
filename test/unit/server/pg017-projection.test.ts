@@ -144,3 +144,97 @@ describe('projeção OI — bateria EM-2 (timeout, isolamento, degradação)', (
     expect(stale!.valor).toMatchObject({ api: { totalAbertos: 2, stale30d: 1, stale: [8] } })
   })
 })
+
+describe('projeção OI — rework round 1 (B1/B2/B3 do review t_d0ae7266)', () => {
+  beforeEach(() => {
+    resetPg017Memory()
+    vi.useFakeTimers({ now: new Date('2026-12-13T12:00:00Z') })
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('B1: o fetchImpl recebe init.signal (AbortSignal) — timeout ativo em produção', async () => {
+    let signalRecebido: unknown = null
+    const impl = vi.fn(async (_url: string, init?: RequestInit) => {
+      signalRecebido = init?.signal
+      return new Response(JSON.stringify(MCP_HEALTHZ), { status: 200 })
+    })
+    const p = await buildProjection({ fetchImpl: impl as never })
+    expect(impl).toHaveBeenCalled()
+    expect(signalRecebido).toBeInstanceOf(AbortSignal) // signal repassado, não descartado
+    const mcp = p.paineis.find((c) => c.id === 'agentic-engineering')!.indicadores[0]
+    expect(mcp.estado).toBe('ok')
+    expect(mcp.valor).toEqual(MCP_HEALTHZ) // Response real parseado via .json()
+  })
+
+  it('B1: default fetchImpl repassa init (signal) ao fetch nativo', async () => {
+    // substitui o fetch nativo: pendente até abortar (sem rede no unit test)
+    const spy = vi.spyOn(globalThis, 'fetch').mockImplementation(
+      ((_url: unknown, init?: RequestInit) =>
+        new Promise((_res, reject) => {
+          init?.signal?.addEventListener('abort', () =>
+            reject(Object.assign(new Error('aborted'), { name: 'AbortError' })),
+          )
+        })) as never,
+    )
+    try {
+      const pending = buildProjection({ timeoutMs: 100 })
+      await vi.advanceTimersByTimeAsync(200) // dispara o abort do timeout
+      const p = await pending
+      expect(spy).toHaveBeenCalled()
+      const init = spy.mock.calls[0]![1] as RequestInit | undefined
+      expect(init?.signal).toBeInstanceOf(AbortSignal) // default NÃO descarta o signal
+      expect(p.paineis.length).toBe(10) // timeout disparou e a projeção segue viva
+    } finally {
+      spy.mockRestore()
+    }
+  })
+
+  it('B2: Response não-ok (HTTP 500) ⇒ estado de falha por fonte, nunca garbage/ok', async () => {
+    const impl = vi.fn(
+      async () =>
+        new Response('Internal Server Error', { status: 500, statusText: 'Internal Server Error' }),
+    )
+    const p = await buildProjection({ fetchImpl: impl as never })
+    const mcp = p.paineis.find((c) => c.id === 'agentic-engineering')!.indicadores[0]
+    expect(mcp.estado).toBe('pendente')
+    expect(mcp.motivo).toContain('pendente de fonte')
+    expect(mcp.motivo).toContain('500')
+    expect(mcp.valor).toBeUndefined()
+  })
+
+  it('B3: UM repo da fonte caindo fica visível na projeção (pendente por repo, sem zerar)', async () => {
+    const impl = makeFetch(
+      {
+        '/pulls?': GITHUB_PRS,
+        '/actions/runs': GITHUB_RUNS,
+        '/releases?': GITHUB_RELEASES,
+        'sslip.io/healthz': MCP_HEALTHZ,
+      },
+      ['Piano-Louvor-JA/apk/pulls'],
+    )
+    const p = await buildProjection({ fetchImpl: impl })
+    const stale = p.paineis
+      .find((c) => c.id === 'repository-health')!
+      .indicadores.find((i) => i.id === 'prs-stale')!
+    expect(stale.estado).toBe('ok') // painel vivo com as outras fontes/repos
+    const valor = stale.valor as Record<string, unknown>
+    expect(valor.api).toMatchObject({ stale30d: 1 }) // repo saudável segue ok
+    expect(valor.apk).toMatchObject({ estado: 'pendente de fonte' }) // repo caído VISÍVEL
+  })
+
+  it('B3: fonte caindo após coleta válida ⇒ pendente com data da última coleta válida (EM-3)', async () => {
+    const ok = makeFetch({ 'sslip.io/healthz': MCP_HEALTHZ })
+    const p1 = await buildProjection({ fetchImpl: ok })
+    const ind1 = p1.paineis.find((c) => c.id === 'agentic-engineering')!.indicadores[0]
+    expect(ind1.estado).toBe('ok')
+    expect(ind1.lastValidAt).toBe('2026-12-13T12:00:00.000Z')
+
+    // TTL 60s expira, fonte cai
+    vi.setSystemTime(new Date('2026-12-13T12:05:00Z'))
+    const p2 = await buildProjection({ fetchImpl: makeFetch({}, ['sslip.io']) })
+    const ind2 = p2.paineis.find((c) => c.id === 'agentic-engineering')!.indicadores[0]
+    expect(ind2.estado).toBe('pendente')
+    expect(ind2.motivo).toContain('pendente de fonte')
+    expect(ind2.lastValidAt).toBe('2026-12-13T12:00:00.000Z') // data da última coleta válida
+  })
+})

@@ -96,7 +96,13 @@ export function resetPg017Memory(): void {
   lastValidStore.clear()
 }
 
-/** Fetch com timeout por fonte (EM-2). Erro vira exceção normalizada. */
+/**
+ * Fetch com timeout por fonte (EM-2). Erro vira exceção normalizada.
+ *
+ * B2 (review t_d0ae7266): se o fetchImpl devolver um `Response` HTTP (caso do
+ * fetch nativo em produção), valida `res.ok` + faz `await res.json()` — jamais
+ * cast do corpo bruto. Mocks que já devolvem dados parseados passam direto.
+ */
 async function fetchWithTimeout(
   url: string,
   fetchImpl: FetchLike,
@@ -105,12 +111,27 @@ async function fetchWithTimeout(
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
-    return await fetchImpl(url, { signal: controller.signal })
+    const res = await fetchImpl(url, { signal: controller.signal })
+    if (
+      res !== null &&
+      typeof res === 'object' &&
+      typeof (res as Response).ok === 'boolean' &&
+      typeof (res as Response).json === 'function'
+    ) {
+      const response = res as Response
+      if (!response.ok)
+        throw new Error(
+          `pendente de fonte — HTTP ${response.status} ${response.statusText ?? ''}`.trim(),
+        )
+      return await response.json()
+    }
+    return res
   } catch (error: unknown) {
     const name = (error as { name?: string })?.name ?? ''
     if (name === 'AbortError' || name === 'TimeoutError') {
       throw new Error(`pendente de fonte — timeout (${timeoutMs}ms) na fonte`, { cause: error })
     }
+    if ((error as Error)?.message?.startsWith('pendente de fonte')) throw error as Error
     throw new Error(
       `pendente de fonte — fonte inacessível (${String((error as Error)?.message ?? error)})`,
       { cause: error },
@@ -125,11 +146,17 @@ interface FonteResultado {
   erro?: string
   asOf?: number
   cache?: 'fresh' | 'miss'
+  /** B3: coleta anterior válida existe, mas a atual falhou (degradação explícita). */
+  degradado?: boolean
 }
 
 /**
  * Executa UMA fonte viva com cache TTL por categoria. Erros nunca propagam —
  * devolvem `erro` para degradação por indicador (EM-2/EM-3).
+ *
+ * B3 (review t_d0ae7266): cache TTL expirado + falha ⇒ degradação EXPLÍCITA
+ * (`degradado`), com a data da última coleta válida — nunca 'ok' com valor
+ * velho invisível, e nunca zero.
  */
 async function executarFonte(
   key: string,
@@ -145,11 +172,18 @@ async function executarFonte(
     const valor = await fn()
     const asOf = opts.now().getTime()
     cacheStore.set(key, { value: valor, asOf })
+    lastValidStore.set(`fonte:${key}`, asOf) // B3: lastValid por FONTE
     return { valor, asOf, cache: 'miss' }
   } catch (error: unknown) {
-    // EM-3: se existe coleta anterior válida, mantém o valor com a data da última
-    // coleta válida; sem nunca zerar.
-    if (cached) return { valor: cached.value, asOf: cached.asOf, cache: 'fresh' }
+    // EM-3/B3: se existe coleta anterior válida, degrada visível com a data
+    // da última coleta válida; sem nunca zerar.
+    if (cached)
+      return {
+        valor: cached.value,
+        asOf: cached.asOf,
+        erro: (error as Error).message,
+        degradado: true,
+      }
     return { erro: (error as Error).message }
   }
 }
@@ -159,6 +193,31 @@ async function coletarMcpHealthz(
   opts: Required<Pick<ProjectionOptions, 'fetchImpl' | 'timeoutMs'>>,
 ): Promise<unknown> {
   return fetchWithTimeout(MCP_HEALTHZ_URL, opts.fetchImpl, opts.timeoutMs)
+}
+
+/**
+ * B3 (review t_d0ae7266): repo individual que falhou fica VISÍVEL na projeção
+ * como `{ estado: 'pendente de fonte', motivo }` — falha parcial nunca é
+ * silêncio. Falha TOTAL (todos os repos) sobe como erro da fonte.
+ */
+function marcarFalhasPorRepo(
+  saida: Record<string, unknown>,
+  resultados: PromiseSettledResult<void>[],
+  repos: string[],
+): void {
+  let falhas = 0
+  resultados.forEach((r, i) => {
+    if (r.status === 'rejected') {
+      const repo = repos[i]
+      if (repo === undefined) return
+      falhas++
+      saida[repo] = {
+        estado: 'pendente de fonte',
+        motivo: String((r.reason as Error)?.message ?? r.reason),
+      }
+    }
+  })
+  if (falhas === repos.length) throw new Error('pendente de fonte — GitHub inacessível')
 }
 
 /** Coletor: CI do HEAD por repo (§3.2 — documental GitHub, TTL 24h). */
@@ -181,9 +240,9 @@ async function coletarCiHead(
         : null
     }),
   )
-  // repos privados/sem runs ficam null (ausência ≠ zero); falha total sobe
-  if (resultados.every((r) => r.status === 'rejected'))
-    throw new Error('pendente de fonte — GitHub inacessível')
+  // B3: repo privado/sem runs fica null (ausência ≠ zero); repo que FALHOU fica
+  // pendente visível por repo; falha total sobe
+  marcarFalhasPorRepo(saida, resultados, REPOS)
   return saida
 }
 
@@ -208,8 +267,8 @@ async function coletarPrsStale(
       }
     }),
   )
-  if (resultados.every((r) => r.status === 'rejected'))
-    throw new Error('pendente de fonte — GitHub inacessível')
+  // B3: repo que falhou fica pendente visível; falha total sobe
+  marcarFalhasPorRepo(saida, resultados, REPOS)
   return saida
 }
 
@@ -228,8 +287,8 @@ async function coletarReleases(
       saida[repo] = rel?.[0] ? { tag: rel[0].tag_name, publishedAt: rel[0].published_at } : null
     }),
   )
-  if (resultados.every((r) => r.status === 'rejected'))
-    throw new Error('pendente de fonte — GitHub inacessível')
+  // B3: repo que falhou fica pendente visível; falha total sobe
+  marcarFalhasPorRepo(saida, resultados, REPOS)
   return saida
 }
 
@@ -279,7 +338,10 @@ const FONTE_POR_PAINEL: Record<
  */
 export async function buildProjection(options: ProjectionOptions = {}): Promise<Projecao> {
   const opts = {
-    fetchImpl: (options.fetchImpl ?? ((url: string) => fetch(url))) as FetchLike,
+    // B1 (review t_d0ae7266): default repassa init (com signal) ao fetch nativo
+    // — o timeout EM-2 realmente aborta em produção. (Antes: fetch(url) descartava init.)
+    fetchImpl: (options.fetchImpl ??
+      ((url: string, init?: RequestInit) => fetch(url, init))) as FetchLike,
     timeoutMs: options.timeoutMs ?? DEFAULT_TIMEOUT,
     now: options.now ?? (() => new Date()),
   }
@@ -329,11 +391,27 @@ export async function buildProjection(options: ProjectionOptions = {}): Promise<
       }
 
       if (resultado?.erro) {
-        // Fonte viva falhou/timeout ⇒ degradação por indicador (EM-2/EM-3)
+        // Fonte viva falhou/timeout ⇒ degradação por indicador (EM-2/EM-3).
+        // B3: lastValidAt = data da última coleta VÁLIDA desta fonte (se houver),
+        // com valor servido do cache se disponível — nunca 'ok', nunca zero.
+        const lastValidFonteMs = fontePainel
+          ? lastValidStore.get(`fonte:${fontePainel.key}`)
+          : undefined
+        const lastValidMs = resultado.degradado
+          ? (resultado.asOf ?? null)
+          : (lastValidFonteMs ?? (ind.lastValidAt ? Date.parse(ind.lastValidAt) : null))
+        const lastValidIso =
+          lastValidMs != null && !Number.isNaN(lastValidMs)
+            ? new Date(lastValidMs).toISOString()
+            : null
         return {
           ...base,
           estado: 'pendente' as const,
-          motivo: resultado.erro,
+          motivo: lastValidIso
+            ? `${resultado.erro} (última coleta válida: ${lastValidIso})`
+            : resultado.erro,
+          valor: resultado.degradado ? resultado.valor : undefined,
+          lastValidAt: lastValidIso ?? ind.lastValidAt ?? null,
           cache: null,
         }
       }
