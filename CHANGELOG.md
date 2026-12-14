@@ -3,6 +3,39 @@
 All notable changes to this project are documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.20.1](https://github.com/Piano-Louvor-JA/site/compare/v1.20.0...v1.20.1) (2026-12-14)
+
+### Features
+
+- **admin:** add pg-017 oi metrics projection layer (option c, ttl in-memory) ([b7040eb](https://github.com/Piano-Louvor-JA/site/commit/b7040eb19fa4143bf002e43e9dcff6c52387ed67))
+- **admin:** página /admin/instituicoes + useInstitutionsApi + testes unit (PG-019 §10) ([1535e17](https://github.com/Piano-Louvor-JA/site/commit/1535e17b54b90e7ba71896f2f4b5001079a6a8d6))
+- **admin:** pg-018 mission control views + rbac server-side (em-1) ([10bff6c](https://github.com/Piano-Louvor-JA/site/commit/10bff6c0805b0187eed78eaafeb236eff8cda472))
+- **i18n:** internacionalizar /perfil e /minha-area nos 15 locales ([c652935](https://github.com/Piano-Louvor-JA/site/commit/c6529352ab5220846897cd40f4330049d40e9dda))
+- **i18n:** seletor de idioma transliterado conforme o locale ativo ([5844ae3](https://github.com/Piano-Louvor-JA/site/commit/5844ae3e008eb8275e55e5f5d318ce3a0caffc84))
+- **login:** identidade visual + i18n completo da Área de Membro ([d1bc34e](https://github.com/Piano-Louvor-JA/site/commit/d1bc34eaa4e532988cb6b3f110d24cb8b5562493))
+- **tokens:** pg021 catalog-mapping for site tokens with ci sync check ([3dc3b3c](https://github.com/Piano-Louvor-JA/site/commit/3dc3b3cff718ae1536aac335a98ddedcb77e3105)), references [#295](https://github.com/Piano-Louvor-JA/site/issues/295)
+
+### Bug Fixes
+
+- **admin:** restringir projeção às categorias autorizadas ([a5095f8](https://github.com/Piano-Louvor-JA/site/commit/a5095f851bc57e9c508fe1bd0deff752ff5d1a9c))
+- **institutions:** completar contratos autenticados para produção ([20587f9](https://github.com/Piano-Louvor-JA/site/commit/20587f97dfb8e4f9a09c48aeaeb91aa0d9e33f43))
+- **institutions:** preservar macro de props na instrumentação ([412a98c](https://github.com/Piano-Louvor-JA/site/commit/412a98cab00d56892e7218a025b4baa13c17084e))
+- **pg017:** blockers B1-B3 + RF-01 da review t_d0ae7266 (PR [#234](https://github.com/Piano-Louvor-JA/site/issues/234)) ([efa07f4](https://github.com/Piano-Louvor-JA/site/commit/efa07f44a40acd4f32ac5a309aaec0a80fba7b89))
+- **security:** coop allow-popups + ga4 domain na csp ([ba49f59](https://github.com/Piano-Louvor-JA/site/commit/ba49f597a6daf643c858c10137bb377521bbf546)), references [#231](https://github.com/Piano-Louvor-JA/site/issues/231)
+- **security:** headers HSTS/XFO/nosniff/Referrer-Policy/COOP/CORP/CSP via .htaccess ([4929357](https://github.com/Piano-Louvor-JA/site/commit/49293574d92c3d731b5d9611c4b738b976a7addd))
+- **security:** headers também na camada Nitro (routeRules /**) + VLibras na CSP ([d528cad](https://github.com/Piano-Louvor-JA/site/commit/d528cad3410ca2a7ebd6a8cc7d2f41769378be5c))
+- **tokens:** exclude .planning from prettier (SPEC byte-identical ao vault) ([f71e80d](https://github.com/Piano-Louvor-JA/site/commit/f71e80d08933a791fb96c464c172b8a8a2edcb28))
+
+### Documentation
+
+- **adr:** pg-017 probe ssg x node — nitro runtime vivo na hostinger (adr-001) ([2b3d5ad](https://github.com/Piano-Louvor-JA/site/commit/2b3d5ade09ed876f2c1be05c6a80187a2528572b))
+
+### Miscellaneous Chores
+
+- **deps:** bump the npm-dependencies group with 12 updates ([cc2e33a](https://github.com/Piano-Louvor-JA/site/commit/cc2e33a098b951d85bedf2cfd83398bf6e291894))
+- **release:** preparar patch v1.20.1 ([9c160f8](https://github.com/Piano-Louvor-JA/site/commit/9c160f8fe770fe395bfcb984a07bd6a1e9619913))
+- sync main v1.20.0 into staging ([bd6ed50](https://github.com/Piano-Louvor-JA/site/commit/bd6ed50a73274fcb2b39ea997bef3eaccb63e2f4))
+
 ## [1.20.0](https://github.com/Piano-Louvor-JA/site/compare/v1.19.1...v1.20.0) (2026-12-10)
 
 ### Features
