@@ -1545,5 +1545,97 @@
       "ticketsTitle": "Talepler",
       "tenant": "Kuruluş kimliği"
     }
+  },
+  "memberLogin": {
+    "title": "Üye Alanı",
+    "hint": "Erişim PIANO topluluğunun kayıtlı üyelerine özgüdür.",
+    "email": "E-posta",
+    "password": "Şifre",
+    "emailPlaceholder": "sen{'@'}ornek.com",
+    "submit": "Giriş yap",
+    "submitting": "Giriş yapılıyor...",
+    "or": "veya",
+    "google": "Google ile giriş yap",
+    "reset": "Şifremi unuttum",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
+    "resetSent": "Bu e-posta için bir hesap varsa, şifrenizi belirleme bağlantısını alacaksınız.",
+    "back": "Siteye dön",
+    "errors": {
+      "invalid": "E-posta veya şifre hatalı.",
+      "rate": "Çok fazla deneme. Birkaç dakika bekleyin.",
+      "googleCancelled": "Google ile giriş iptal edildi.",
+      "emailRequired": "Şifrenizi kurtarmak için e-postanızı girin.",
+      "resetFailed": "E-posta şu anda gönderilemedi. Daha sonra tekrar deneyin."
+    }
+  },
+  "languages": {
+    "ptBR": "Portekizce",
+    "en": "İngilizce",
+    "es": "İspanyolca",
+    "ru": "Rusça",
+    "uk": "Ukraynaca",
+    "fr": "Fransızca",
+    "ja": "Japonca",
+    "ko": "Korece",
+    "zh": "Çince",
+    "tr": "Türkçe",
+    "ar": "Arapça",
+    "hi": "Hintçe",
+    "it": "İtalyanca",
+    "nl": "Felemenkçe",
+    "pl": "Lehçe"
+  },
+  "memberProfile": {
+    "title": "Profilim",
+    "loading": "Yükleniyor…",
+    "avatarAlt": "Avatarınız",
+    "name": "İsim",
+    "bio": "Bio",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "Avatar (JPG/PNG/WebP en fazla 2MB)",
+    "save": "Kaydet",
+    "saved": "Profil kaydedildi!",
+    "avatarSaved": "Avatar güncellendi!",
+    "security": "Güvenlik",
+    "changePassword": "Şifre değiştir",
+    "resetSent": "Yeni şifre belirlemek için bir e-posta alacaksınız.",
+    "status": {
+      "pendente": "Kaydınız onay bekliyor.",
+      "aprovado": "Kayıt onaylandı — topluluk listesinde görünüyorsunuz.",
+      "revisao": "Bir yönetici profilinizin gözden geçirilmesini istedi.",
+      "inativo": "Kayıt etkin değil."
+    },
+    "errors": {
+      "resetFailed": "Şu anda e-posta gönderilemedi.",
+      "avatarLoad": "Avatar yüklenemedi."
+    }
+  },
+  "memberArea": {
+    "title": "Alanım",
+    "loading": "Yükleniyor…",
+    "pending": "Kaydınız onay bekliyor — tam kartlar onaydan sonra açılır.",
+    "revisao": "Yöneticinin isteği doğrultusunda {perfil}inizi gözden geçirin.",
+    "tester": {
+      "title": "Test",
+      "report": "Test raporu gönder",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "Geliştirme"
+    },
+    "comum": {
+      "title": "Hoş geldiniz!",
+      "text": "Siteyi keşfedin ve sürümleri test etmek isterseniz testçi olarak başvurun."
+    },
+    "nav": {
+      "profile": "Profilim",
+      "logout": "Çıkış"
+    }
   }
 }

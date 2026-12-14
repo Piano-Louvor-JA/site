@@ -17,6 +17,7 @@
     { to: '/admin/sync', label: 'Sync', icon: 'ti-refresh' },
     { to: '/admin/newsletter', label: 'Newsletter', icon: 'ti-mail' },
     { to: '/admin/tickets', label: 'Tickets', icon: 'ti-ticket' },
+    { to: '/admin/instituicoes', label: 'Instituições', icon: 'ti-building-community' },
   ] as const
 </script>
 
