@@ -1545,5 +1545,45 @@
     "contact": "Contatto istituzionale: app{'@'}pianolouvorja.com.br",
     "printCta": "Stampa / salva come PDF",
     "footer": "PIANO LouvorJA · https://pianolouvorja.com.br"
+  },
+  "memberLogin": {
+    "title": "Area Membro",
+    "hint": "Accesso riservato ai membri registrati della comunità PIANO.",
+    "email": "E-mail",
+    "password": "Password",
+    "emailPlaceholder": "tu{'@'}esempio.com",
+    "submit": "Accedi",
+    "submitting": "Accesso...",
+    "or": "o",
+    "google": "Accedi con Google",
+    "reset": "Password dimenticata",
+    "showPassword": "Mostra password",
+    "hidePassword": "Nascondi password",
+    "resetSent": "Se esiste un account per questa e-mail, riceverai il link per impostare la password.",
+    "back": "Torna al sito",
+    "errors": {
+      "invalid": "E-mail o password errati.",
+      "rate": "Troppi tentativi. Attendi qualche minuto.",
+      "googleCancelled": "Accesso con Google annullato.",
+      "emailRequired": "Inserisci la tua e-mail per recuperare la password.",
+      "resetFailed": "Impossibile inviare l'e-mail ora. Riprova più tardi."
+    }
+  },
+  "languages": {
+    "ptBR": "Portoghese",
+    "en": "Inglese",
+    "es": "Spagnolo",
+    "ru": "Russo",
+    "uk": "Ucraino",
+    "fr": "Francese",
+    "ja": "Giapponese",
+    "ko": "Coreano",
+    "zh": "Cinese",
+    "tr": "Turco",
+    "ar": "Arabo",
+    "hi": "Hindi",
+    "it": "Italiano",
+    "nl": "Olandese",
+    "pl": "Polacco"
   }
 }
