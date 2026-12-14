@@ -65,8 +65,21 @@ export async function verifyAuthToken(event: H3Event): Promise<string | null> {
   return (await verifyAuthIdentity(event))?.uid ?? null
 }
 
-/** Gate das rotas administrativas: sessão Firebase e GM do tenant no Firestore. */
-export async function requireAuth(event: H3Event): Promise<string> {
+export interface AuthContext {
+  uid: string
+  email: string
+  member: Record<string, unknown> | undefined
+}
+
+/**
+ * Gate das rotas administrativas: sessão Firebase e GM do tenant no Firestore.
+ *
+ * Evolução ADITIVA (SPEC-PG018 §3.3 regra 5): expõe o contexto (email + doc
+ * members) para a camada de função/escopo do Mission Control — `gm`/`tenant_id`
+ * permanecem o gate mínimo; nada foi removido. Revalida o doc a cada chamada
+ * (zero cache de autorização — EM-1(b) da PG-018).
+ */
+export async function requireAuthContext(event: H3Event): Promise<AuthContext> {
   const identity = await verifyAuthIdentity(event)
   if (!identity) {
     throw createError({ statusCode: 401, statusMessage: 'Unauthorized' })
@@ -83,13 +96,17 @@ export async function requireAuth(event: H3Event): Promise<string> {
   }
 
   if (member?.gm === true && member.tenant_id === ADMIN_TENANT) {
-    return identity.uid
+    return { uid: identity.uid, email, member }
   }
 
   // Fallback transitório (mesmo contrato da API isGmMember): lookup já foi conclusivo.
   if (legacyAdminEmails().has(email)) {
-    return identity.uid
+    return { uid: identity.uid, email, member }
   }
 
   throw createError({ statusCode: 403, statusMessage: 'Forbidden' })
+}
+
+export async function requireAuth(event: H3Event): Promise<string> {
+  return (await requireAuthContext(event)).uid
 }
