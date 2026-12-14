@@ -5,18 +5,18 @@
    */
   import type { InstitutionTreeNode } from '~/composables/useInstitutionsApi'
 
-  defineProps<{ node: InstitutionTreeNode }>()
+  const props = defineProps<{ node: InstitutionTreeNode }>()
 </script>
 
 <template>
   <li>
     <span class="inst-tree__node">
-      {{ node.institution.type.label }} · {{ node.institution.name }}
-      <small class="inst-tree__depth">Nível {{ node.institution.path_depth }}</small>
+      {{ props.node.institution.type.label }} · {{ props.node.institution.name }}
+      <small class="inst-tree__depth">Nível {{ props.node.institution.path_depth }}</small>
     </span>
-    <ul v-if="node.children.length > 0">
+    <ul v-if="props.node.children.length > 0">
       <InstitutionsTreeNode
-        v-for="child in node.children"
+        v-for="child in props.node.children"
         :key="child.institution.public_id"
         :node="child"
       />
