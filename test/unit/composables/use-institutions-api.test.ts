@@ -2,9 +2,8 @@ import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { useInstitutionsApi } from '~/composables/useInstitutionsApi'
 import { NotAuthenticatedError, UnauthorizedError } from '~/composables/useTicketsApi'
 
-vi.mock('~/composables/useFirebaseAuth', () => ({
-  useFirebaseAuth: () => ({ getToken: async () => 'default-token' }),
-}))
+const defaultGetToken = vi.fn(async () => 'default-token')
+vi.stubGlobal('useFirebaseAuth', () => ({ getToken: defaultGetToken }))
 const fetchMock = vi.fn()
 vi.stubGlobal('fetch', fetchMock)
 vi.stubGlobal('useRuntimeConfig', () => ({ public: { pianoApiBase: 'https://api.test.local/' } }))
@@ -31,6 +30,7 @@ const inst = (over: Record<string, unknown> = {}) => ({
 describe('institutions API contract (SPEC PG-019 §7, api#343)', () => {
   beforeEach(() => {
     fetchMock.mockReset()
+    defaultGetToken.mockClear()
   })
   const api = () => useInstitutionsApi({ getToken: async () => 'id-token' })
 
@@ -205,5 +205,68 @@ describe('institutions API contract (SPEC PG-019 §7, api#343)', () => {
       useInstitutionsApi({ getToken: async () => null }).listInstitutions({}),
     ).rejects.toBeInstanceOf(NotAuthenticatedError)
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('uses Firebase authentication and default pagination when no options are provided', async () => {
+    const result = { data: [], meta: { page: 1, page_size: 20, total: 0 } }
+    fetchMock.mockResolvedValue(response(result))
+    expect(await useInstitutionsApi().listInstitutions()).toEqual(result)
+    expect(defaultGetToken).toHaveBeenCalledOnce()
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://api.test.local/v1/institutions?page=1&page_size=20',
+      expect.objectContaining({
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer default-token' },
+      }),
+    )
+  })
+
+  it('omits explicitly empty filters and honors a custom page size', async () => {
+    fetchMock.mockResolvedValue(response({ data: [], meta: { page: 1, page_size: 50, total: 0 } }))
+    await api().listInstitutions({
+      type: '',
+      parent: '',
+      country: '',
+      status: '',
+      q: '',
+      page_size: 50,
+    })
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      'https://api.test.local/v1/institutions?page=1&page_size=50',
+    )
+  })
+
+  it('reports the HTTP status when an upstream error response is not JSON', async () => {
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 502,
+      json: async () => {
+        throw new SyntaxError('invalid JSON')
+      },
+    })
+    await expect(api().listInstitutions()).rejects.toThrow('API error 502')
+  })
+
+  it('creates a hierarchy link with authentication and the canonical payload', async () => {
+    const link = { parent_type: 'divisao', child_type: 'uniao', max_depth: 1 }
+    fetchMock.mockResolvedValue(response({ ...link, active: 1 }, 201))
+    expect(await api().createTypeLink(link)).toEqual({ ...link, active: 1 })
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://api.test.local/v1/institutions/types/links',
+      expect.objectContaining({
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer id-token' },
+        body: JSON.stringify(link),
+      }),
+    )
+  })
+
+  it('loads the first history page when no page is provided', async () => {
+    const result = { data: [], meta: { page: 1, page_size: 20, total: 0 } }
+    fetchMock.mockResolvedValue(response(result))
+    expect(await api().getHistory('inst_AAAAAAAAAAAAAAAAAAAAAA')).toEqual(result)
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      'https://api.test.local/v1/institutions/inst_AAAAAAAAAAAAAAAAAAAAAA/history?page=1',
+    )
   })
 })
