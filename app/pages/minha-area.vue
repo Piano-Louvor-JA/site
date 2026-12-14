@@ -3,14 +3,17 @@
    * SPEC piano-site-area-membro v1.0.0 (frozen) — S3: home por papel.
    * Cards por role (tester/developer/comum) — SEM acesso admin (F4).
    * noindex (AC12).
+   * i18n: rework QA t_8692d917 — strings extraídas p/ memberArea.*
    */
   import { onMounted, ref } from 'vue'
   import { useMemberApi } from '~/composables/useMemberApi'
 
   definePageMeta({ layout: 'default' })
 
+  const { t } = useI18n()
+
   useHead({
-    title: 'Minha Área · Piano Louvor JA',
+    title: t('memberArea.title') + ' · Piano Louvor JA',
     meta: [{ name: 'robots', content: 'noindex, nofollow' }],
   })
 
@@ -37,11 +40,11 @@
   const isTester = computed(() => roles.value.includes('tester'))
   const isDeveloper = computed(() => roles.value.includes('dev'))
 
-  const BUILDS = [
-    { label: 'AppImage Linux x64', url: '/download#linux' },
-    { label: 'EXE Portable Windows', url: '/download#windows' },
-    { label: 'APK Android', url: '/download#android' },
-  ]
+  const BUILDS = computed(() => [
+    { label: t('memberArea.tester.builds.linux'), url: '/download#linux' },
+    { label: t('memberArea.tester.builds.windows'), url: '/download#windows' },
+    { label: t('memberArea.tester.builds.android'), url: '/download#android' },
+  ])
   const REPOS = [
     { label: 'pianolouvorja/app', url: 'https://github.com/Piano-Louvor-JA/app' },
     { label: 'pianolouvorja/site', url: 'https://github.com/Piano-Louvor-JA/site' },
@@ -51,34 +54,43 @@
 
 <template>
   <div class="member-area" data-testid="member-area">
-    <h1>Minha Área</h1>
-    <p v-if="loading">Carregando…</p>
+    <h1>{{ t('memberArea.title') }}</h1>
+    <p v-if="loading">
+      {{ t('memberArea.loading') }}
+    </p>
     <p v-else-if="errorMsg" role="alert" data-testid="member-area-error">
       {{ errorMsg }}
     </p>
 
     <template v-else>
       <p v-if="status === 'pendente'" data-testid="member-area-pending">
-        Seu cadastro está pendente de aprovação — os cards completos liberam após a aprovação.
+        {{ t('memberArea.pending') }}
       </p>
-      <p v-if="status === 'revisao'" data-testid="member-area-revisao">
-        Revise seu <NuxtLink to="/perfil">perfil</NuxtLink> conforme o pedido do administrador.
-      </p>
+      <i18n-t
+        v-if="status === 'revisao'"
+        keypath="memberArea.revisao"
+        tag="p"
+        data-testid="member-area-revisao"
+      >
+        <template #perfil>
+          <NuxtLink to="/perfil">{{ t('memberArea.nav.profile') }}</NuxtLink>
+        </template>
+      </i18n-t>
 
       <section v-if="isTester" class="member-area__card" data-testid="member-area-tester">
-        <h2>Testes</h2>
+        <h2>{{ t('memberArea.tester.title') }}</h2>
         <ul>
           <li v-for="b in BUILDS" :key="b.url">
             <NuxtLink :to="b.url">{{ b.label }}</NuxtLink>
           </li>
         </ul>
         <NuxtLink to="/testers" class="member-area__cta" data-testid="member-area-report">
-          Enviar relato de teste
+          {{ t('memberArea.tester.report') }}
         </NuxtLink>
       </section>
 
       <section v-if="isDeveloper" class="member-area__card" data-testid="member-area-developer">
-        <h2>Desenvolvimento</h2>
+        <h2>{{ t('memberArea.developer.title') }}</h2>
         <ul>
           <li v-for="r in REPOS" :key="r.url">
             <a :href="r.url" target="_blank" rel="noopener">{{ r.label }}</a>
@@ -91,14 +103,16 @@
         class="member-area__card"
         data-testid="member-area-comum"
       >
-        <h2>Bem-vindo(a)!</h2>
-        <p>Explore o site e, se quiser testar builds, candidate-se a testador.</p>
+        <h2>{{ t('memberArea.comum.title') }}</h2>
+        <p>{{ t('memberArea.comum.text') }}</p>
       </section>
 
       <nav class="member-area__nav">
-        <NuxtLink to="/perfil" data-testid="member-area-profile-link">Meu perfil</NuxtLink>
+        <NuxtLink to="/perfil" data-testid="member-area-profile-link">
+          {{ t('memberArea.nav.profile') }}
+        </NuxtLink>
         <button type="button" data-testid="member-area-logout-link" @click="logout('/login')">
-          Sair
+          {{ t('memberArea.nav.logout') }}
         </button>
       </nav>
     </template>
