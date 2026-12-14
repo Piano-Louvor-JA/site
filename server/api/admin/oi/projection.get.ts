@@ -1,4 +1,4 @@
-import { requireMiRole } from '../../../utils/pg018/rbac'
+import { requireMiRole, categoriasParaRole } from '../../../utils/pg018/rbac'
 import { buildProjection } from '../../../utils/pg017/projection'
 
 /**
@@ -18,9 +18,9 @@ import { buildProjection } from '../../../utils/pg017/projection'
  * pelas vistas do Mission Control).
  */
 export default defineEventHandler(async (event) => {
-  await requireMiRole(event)
+  const { role } = await requireMiRole(event)
 
-  setHeader(event, 'cache-control', 'private, max-age=60')
+  setHeader(event, 'cache-control', 'private, no-store')
 
   // Em testes unitários não há rede: fontes vivas degradam para pendente (EM-2)
   // e a projeção continua íntegra — degradação é parte do contrato.
@@ -28,5 +28,10 @@ export default defineEventHandler(async (event) => {
     ? () => Promise.reject(new Error('vitest: rede desabilitada em unit tests'))
     : undefined
 
-  return buildProjection({ fetchImpl })
+  const projecao = await buildProjection({ fetchImpl })
+  const permitidas = new Set(categoriasParaRole(role))
+  return {
+    ...projecao,
+    paineis: projecao.paineis.filter((painel) => permitidas.has(painel.id)),
+  }
 })

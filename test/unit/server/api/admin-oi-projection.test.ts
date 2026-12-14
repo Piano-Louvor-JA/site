@@ -10,7 +10,8 @@ vi.setConfig({ testTimeout: 15_000 })
 const g = globalThis as Record<string, unknown>
 
 /** Handler importa requireMiRole EXPLICITAMENTE ⇒ vi.mock do módulo (não stubGlobal). */
-vi.mock('../../../../server/utils/pg018/rbac', () => ({
+vi.mock('../../../../server/utils/pg018/rbac', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../../server/utils/pg018/rbac')>()),
   requireMiRole: vi.fn(async () => {
     if (g.__projRole === 'reject401') {
       throw Object.assign(new Error('unauth'), { statusCode: 401 })
@@ -52,4 +53,22 @@ describe('server/api/admin/oi/projection.get.ts (handler)', () => {
     expect(result.paineis).toHaveLength(10)
     expect(result.geradoEm).toBeTruthy()
   })
+
+  it.each(['owner', 'ops', 'dev', 'legal', 'auditor'] as const)(
+    'a projeção bruta só retorna categorias autorizadas para %s',
+    async (role) => {
+      g.__projRole = role
+      const { categoriasParaRole } = await import('../../../../server/utils/pg018/rbac')
+      const { default: handler } = await import('../../../../server/api/admin/oi/projection.get')
+      const result = await handler({ headers: {}, node: { req: { headers: {} } } } as never)
+      expect(result.paineis.map((painel) => painel.id).sort()).toEqual(
+        categoriasParaRole(role).sort(),
+      )
+      expect(setHeader).toHaveBeenCalledWith(
+        expect.anything(),
+        'cache-control',
+        'private, no-store',
+      )
+    },
+  )
 })
