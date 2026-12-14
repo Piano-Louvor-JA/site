@@ -81,18 +81,11 @@ export type InstitutionTreeNode = {
 export function useInstitutionsApi(opts: { getToken?: GetToken } = {}) {
   const base = String(useRuntimeConfig().public.pianoApiBase).replace(/\/$/, '')
   const getToken = opts.getToken ?? (() => useFirebaseAuth().getToken())
-  async function request<T>(
-    path: string,
-    method = 'GET',
-    body?: unknown,
-    authenticated = true,
-  ): Promise<T> {
+  async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-    if (authenticated) {
-      const token = await getToken()
-      if (!token) throw new NotAuthenticatedError()
-      headers.Authorization = `Bearer ${token}`
-    }
+    const token = await getToken()
+    if (!token) throw new NotAuthenticatedError()
+    headers.Authorization = `Bearer ${token}`
     const res = await fetch(`${base}/v1/institutions${path}`, {
       method,
       headers,
