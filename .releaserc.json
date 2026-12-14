@@ -11,7 +11,41 @@
       {
         "preset": "conventionalcommits",
         "releaseRules": [
-          { "type": "feat", "release": "minor" },
+          {
+            "type": "feat",
+            "hash": "10bff6c0805b0187eed78eaafeb236eff8cda472",
+            "release": "patch"
+          },
+          {
+            "type": "feat",
+            "hash": "1535e17b54b90e7ba71896f2f4b5001079a6a8d6",
+            "release": "patch"
+          },
+          {
+            "type": "feat",
+            "hash": "3dc3b3cff718ae1536aac335a98ddedcb77e3105",
+            "release": "patch"
+          },
+          {
+            "type": "feat",
+            "hash": "b7040eb19fa4143bf002e43e9dcff6c52387ed67",
+            "release": "patch"
+          },
+          {
+            "type": "feat",
+            "hash": "c6529352ab5220846897cd40f4330049d40e9dda",
+            "release": "patch"
+          },
+          {
+            "type": "feat",
+            "hash": "5844ae3e008eb8275e55e5f5d318ce3a0caffc84",
+            "release": "patch"
+          },
+          {
+            "type": "feat",
+            "hash": "d1bc34eaa4e532988cb6b3f110d24cb8b5562493",
+            "release": "patch"
+          },
           { "type": "fix", "release": "patch" },
           { "type": "perf", "release": "patch" },
           { "type": "revert", "release": "patch" },
