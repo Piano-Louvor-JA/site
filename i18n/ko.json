@@ -1533,5 +1533,97 @@
       "ticketsTitle": "티켓",
       "tenant": "조직 식별자"
     }
+  },
+  "memberLogin": {
+    "title": "멤버 영역",
+    "hint": "PIANO 커뮤니티의 등록 멤버만 접근할 수 있습니다.",
+    "email": "이메일",
+    "password": "비밀번호",
+    "emailPlaceholder": "you{'@'}example.com",
+    "submit": "로그인",
+    "submitting": "로그인 중...",
+    "or": "또는",
+    "google": "Google로 로그인",
+    "reset": "비밀번호를 잊으셨나요",
+    "showPassword": "비밀번호 표시",
+    "hidePassword": "비밀번호 숨기기",
+    "resetSent": "이 이메일의 계정이 있으면 비밀번호 설정 링크를 받게 됩니다.",
+    "back": "사이트로 돌아가기",
+    "errors": {
+      "invalid": "이메일 또는 비밀번호가 올바르지 않습니다.",
+      "rate": "시도 횟수가 너무 많습니다. 몇 분 후 다시 시도해 주세요.",
+      "googleCancelled": "Google 로그인이 취소되었습니다.",
+      "emailRequired": "비밀번호를 찾으려면 이메일을 입력하세요.",
+      "resetFailed": "지금 이메일을 보낼 수 없습니다. 나중에 다시 시도해 주세요."
+    }
+  },
+  "languages": {
+    "ptBR": "포르투갈어",
+    "en": "영어",
+    "es": "스페인어",
+    "ru": "러시아어",
+    "uk": "우크라이나어",
+    "fr": "프랑스어",
+    "ja": "일본어",
+    "ko": "한국어",
+    "zh": "중국어",
+    "tr": "터키어",
+    "ar": "아랍어",
+    "hi": "힌디어",
+    "it": "이탈리아어",
+    "nl": "네덜란드어",
+    "pl": "폴란드어"
+  },
+  "memberProfile": {
+    "title": "내 프로필",
+    "loading": "불러오는 중…",
+    "avatarAlt": "내 아바타",
+    "name": "이름",
+    "bio": "소개",
+    "github": "GitHub",
+    "instagram": "Instagram",
+    "avatarLabel": "아바타 (JPG/PNG/WebP 최대 2MB)",
+    "save": "저장",
+    "saved": "프로필이 저장되었습니다!",
+    "avatarSaved": "아바타가 업데이트되었습니다!",
+    "security": "보안",
+    "changePassword": "비밀번호 변경",
+    "resetSent": "새 비밀번호를 설정하는 이메일을 받게 됩니다.",
+    "status": {
+      "pendente": "가입이 승인 대기 중입니다.",
+      "aprovado": "승인되었습니다 — 커뮤니티 명단에 표시됩니다.",
+      "revisao": "관리자가 프로필 수정을 요청했습니다.",
+      "inativo": "가입이 비활성 상태입니다."
+    },
+    "errors": {
+      "resetFailed": "지금은 이메일을 보낼 수 없습니다.",
+      "avatarLoad": "아바타를 불러올 수 없습니다."
+    }
+  },
+  "memberArea": {
+    "title": "내 영역",
+    "loading": "불러오는 중…",
+    "pending": "가입이 승인 대기 중입니다 — 전체 카드는 승인 후 활성화됩니다.",
+    "revisao": "관리자의 요청에 따라 {perfil}을(를) 수정해 주세요.",
+    "tester": {
+      "title": "테스트",
+      "report": "테스트 보고서 보내기",
+      "builds": {
+        "linux": "AppImage Linux x64",
+        "windows": "EXE Portable Windows",
+        "android": "APK Android"
+      }
+    },
+    "developer": {
+      "title": "개발"
+    },
+    "comum": {
+      "title": "환영합니다!",
+      "text": "사이트를 둘러보고 빌드를 테스트하고 싶다면 테스터로 지원하세요."
+    },
+    "nav": {
+      "profile": "내 프로필",
+      "logout": "로그아웃"
+    }
   }
 }
