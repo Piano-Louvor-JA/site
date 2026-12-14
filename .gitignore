@@ -33,7 +33,10 @@ docs/
 !server/api/docs/propose.post.ts
 
 # Internal planning (SDD)
-.planning/
+.planning/*
+# PG-021: catálogo de tokens + mapping + SPEC são artefatos versionados
+# (lidos pelo job tokens-sync — EM-1/RF-02)
+!.planning/pg021-design-tokens/
 
 # Firebase service account (nunca commitar)
 service-account.json

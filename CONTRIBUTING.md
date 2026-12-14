@@ -151,3 +151,13 @@ Abra uma [issue](https://github.com/Piano-Louvor-JA/site/issues) com:
 - Passos para reproduzir
 - Comportamento esperado vs atual
 - Screenshots (se aplicável)
+
+## Promoção patch v1.20.1
+
+Esta promoção foi escolhida como patch. As regras de release em `.releaserc.json`
+identificam pelos hashes completos os sete commits de funcionalidade desta entrega
+para classificá-los como patch. A regra padrão do semantic-release continua
+classificando funcionalidades futuras como minor e mudanças incompatíveis como
+major. Não reutilize os hashes nem altere tags existentes para preparar outra
+versão. O publicador automático atualiza versão, changelog e tag após o merge em
+main; alterar o manifest isoladamente não determina a versão publicada.

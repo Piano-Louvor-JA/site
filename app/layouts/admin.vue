@@ -7,6 +7,7 @@
 
   const navItems = [
     { to: '/admin', label: 'Dashboard', icon: 'ti-layout-dashboard' },
+    { to: '/admin/missoes', label: 'Missões', icon: 'ti-target-arrow' },
     { to: '/admin/infra', label: 'Infra', icon: 'ti-server-2' },
     { to: '/admin/telemetria', label: 'Telemetria', icon: 'ti-device-desktop-analytics' },
     { to: '/admin/conteudo', label: 'Conteúdo', icon: 'ti-music' },
@@ -16,6 +17,7 @@
     { to: '/admin/sync', label: 'Sync', icon: 'ti-refresh' },
     { to: '/admin/newsletter', label: 'Newsletter', icon: 'ti-mail' },
     { to: '/admin/tickets', label: 'Tickets', icon: 'ti-ticket' },
+    { to: '/admin/instituicoes', label: 'Instituições', icon: 'ti-building-community' },
   ] as const
 </script>
 

@@ -17,3 +17,7 @@ node_modules/
 
 # Local git worktrees (agent runs)
 .worktrees/
+
+# PG-021: SPEC copiada do vault precisa ser byte-identica (sha256 na PR);
+# docs de planejamento nao sao codigo
+.planning/
