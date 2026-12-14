@@ -84,6 +84,25 @@ describe('catálogo PG-017 (RF-01: catálogo fechado, 10 categorias)', () => {
     }
   })
 
+  it('RF-01: painel×catálogo §3 diff = vazio — inclui as 2 linhas PLANNED (§3.8/§3.9)', () => {
+    // review t_d0ae7266: painel omitia as linhas PLANNED "Feedback de igrejas"
+    // (§3.8) e "Catálogo por território; hardware validado" (§3.9)
+    const community = PG017_CATALOG.find((c) => c.id === 'community-contributions')!
+    const readiness = PG017_CATALOG.find((c) => c.id === 'global-readiness')!
+    expect(community.indicadores.map((i) => i.nome).join(' | ')).toContain('Feedback de igrejas')
+    expect(readiness.indicadores.map((i) => i.nome).join(' | ')).toContain(
+      'Catálogo por território; hardware validado',
+    )
+    for (const ind of [community.indicadores.at(-1)!, readiness.indicadores.at(-1)!]) {
+      // RF-02: 5 campos preenchidos também nas linhas PLANNED
+      expect(ind.fonte?.trim()).toBeTruthy()
+      expect(ind.freshness?.trim()).toBeTruthy()
+      expect(ind.limiteCobertura?.trim()).toBeTruthy()
+      expect(ind.dedup?.trim()).toBeTruthy()
+      expect(ind.motivoPendente).toContain('PLANNED')
+    }
+  })
+
   it('EM-3: indicadores com estado pendente fixo carregam motivo explícito (nunca zero/default)', () => {
     for (const cat of PG017_CATALOG) {
       for (const ind of cat.indicadores) {

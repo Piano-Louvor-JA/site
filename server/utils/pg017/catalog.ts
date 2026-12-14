@@ -314,6 +314,19 @@ export const PG017_CATALOG: CatalogCategory[] = [
         motivoPendente:
           'pendente de fonte — sem contribuição externa observada no M0; denominação de autoria exige PG-003 (autenticado)',
       },
+      {
+        // RF-01 (review t_d0ae7266): linha PLANNED do §3.8 antes omitida
+        id: 'feedback-igrejas',
+        nome: 'Feedback de igrejas',
+        fonte: 'Pilotos PG-036 (M5)',
+        fonteKind: 'documental',
+        freshness: 'PLANNED — por rodada de piloto (M5)',
+        limiteCobertura: 'só pós-M5 com autorização institucional',
+        dedup: 'pilotos = evento datado por igreja; sem espelho',
+        estadoFixo: 'pendente',
+        motivoPendente:
+          'pendente de fonte — PLANNED (SPEC §3.8): só pós-M5 com autorização institucional',
+      },
     ],
   },
   {
@@ -333,6 +346,19 @@ export const PG017_CATALOG: CatalogCategory[] = [
         estadoFixo: 'pendente',
         motivoPendente:
           'pendente de fonte — por release (release notes); consolidação de paridade é M4 (matriz futura)',
+      },
+      {
+        // RF-01 (review t_d0ae7266): linha PLANNED do §3.9 antes omitida
+        id: 'catalogo-territorio-hardware',
+        nome: 'Catálogo por território; hardware validado',
+        fonte: 'PG-028/029/031 quando executados',
+        fonteKind: 'documental',
+        freshness: 'PLANNED (M4) — sem dado até existir',
+        limiteCobertura: 'sem dado até PG-028/029/031 existirem',
+        dedup: 'catálogo/matriz = instância única por rodada; sem espelho',
+        estadoFixo: 'pendente',
+        motivoPendente:
+          'pendente de fonte — PLANNED (SPEC §3.9, M4): sem dado até PG-028/029/031 serem executados',
       },
     ],
   },
