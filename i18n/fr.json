@@ -1238,6 +1238,8 @@
       }
     },
     "reports": {
+      "error": "Impossible de charger les rapports.",
+      "retry": "Réessayer",
       "title": "Rapports de tests récents",
       "loading": "Chargement des rapports…",
       "empty": "Aucun rapport pour le moment.",

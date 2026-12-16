@@ -1339,6 +1339,8 @@
       }
     },
     "reports": {
+      "error": "Nie udało się wczytać opinii.",
+      "retry": "Spróbuj ponownie",
       "title": "Ostatnie raporty z testów",
       "loading": "Ładowanie raportów…",
       "empty": "Brak raportów.",

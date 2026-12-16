@@ -1335,6 +1335,8 @@
       }
     },
     "reports": {
+      "error": "Não foi possível carregar os relatos.",
+      "retry": "Tentar novamente",
       "title": "Relatos recentes de testes",
       "loading": "Carregando relatos…",
       "empty": "Nenhum relato por enquanto.",
