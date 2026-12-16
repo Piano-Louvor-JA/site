@@ -137,3 +137,41 @@ describe('useTestersRoster', () => {
     expect(testers.value).toEqual([])
   })
 })
+
+describe('useTestersReports — estado de erro distinguível de vazio (G19 Emenda 5)', () => {
+  it('fetch falho expõe error=true (não colapsa para lista vazia silenciosa)', async () => {
+    mocks.runtimeConfig.public.testersSheetUrl = 'https://example.com/csv'
+    mocks.fetchMock.mockReset().mockRejectedValue(new Error('request failed'))
+    const { error, pending, reports, hasReports } = useTestersReports()
+    await vi.waitFor(() => expect(pending.value).toBe(false))
+    expect(error.value).toBe(true)
+    expect(reports.value).toBeNull()
+    expect(hasReports.value).toBe(false)
+  })
+
+  it('fetch com sucesso limpa error e distinguível de empty-state legítimo', async () => {
+    mocks.runtimeConfig.public.testersSheetUrl = 'https://example.com/csv'
+    mocks.fetchMock.mockReset().mockResolvedValue('Nome,Status,Relato\n"Ana","ok","ok"')
+    const { error, pending, hasReports } = useTestersReports()
+    await vi.waitFor(() => expect(pending.value).toBe(false))
+    expect(error.value).toBe(false)
+    expect(hasReports.value).toBe(true)
+  })
+
+  it('env ausente continua SEM erro (vazio legítimo)', async () => {
+    mocks.runtimeConfig.public.testersSheetUrl = ''
+    const { error, pending } = useTestersReports()
+    await vi.waitFor(() => expect(pending.value).toBe(false))
+    expect(error.value).toBe(false)
+  })
+})
+
+describe('useTestersRoster — estado de erro distinguível de vazio (G19 Emenda 5)', () => {
+  it('fetch falho expõe error=true', async () => {
+    mocks.runtimeConfig.public.testersSheetUrl = 'https://example.com/sheet'
+    mocks.fetchMock.mockReset().mockRejectedValue(new Error('request failed'))
+    const { error, pending } = useTestersRoster()
+    await vi.waitFor(() => expect(pending.value).toBe(false))
+    expect(error.value).toBe(true)
+  })
+})
