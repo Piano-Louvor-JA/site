@@ -110,3 +110,43 @@ describe('security headers (Nitro routeRules) — PG-014 F-02', () => {
     expect(nitroCsp).toBe(htaccessCsp)
   })
 })
+
+describe('CSP connect-src — inventário de origens fetch client-side (G18 Emenda 5)', () => {
+  // Toda origem consumida por fetch/XHR/beacon client-side DEVE estar na
+  // allowlist da CSP nas DUAS camadas — origem esquecida = tela "vazia"
+  // silenciosa mascarada por empty-state (incidente P0 16/12, gviz).
+  const htaccessCsp = htaccessContent.match(/Content-Security-Policy "([^"]+)"/)?.[1] ?? ''
+  const nuxtConfig = existsSync('nuxt.config.ts') ? readFileSync('nuxt.config.ts', 'utf8') : ''
+  const nitroCsp = nuxtConfig.match(/'Content-Security-Policy':\s*"(.+)",?$/m)?.[1] ?? ''
+
+  const origins = [
+    'https://docs.google.com', // gviz CSV da sheet de testers (useTesters)
+    'https://api.pianolouvorja.com.br', // API custom (usePianoApi, useRoster)
+    'https://*.googleapis.com', // Firebase Auth (identitytoolkit/securetoken)
+    'wss://*.firebaseio.com', // Firebase RTDB
+    'https://www.google-analytics.com', // GA4 gtag
+    'https://*.analytics.google.com', // GA4 endpoint regional
+    'https://traducao2.vlibras.gov.br', // VLibras tradução
+  ]
+
+  for (const layer of [
+    { name: '.htaccess', csp: htaccessCsp },
+    { name: 'nuxt.config routeRules', csp: nitroCsp },
+  ]) {
+    it(`connect-src inclui TODO o inventário de origens client-side (${layer.name})`, () => {
+      expect(layer.csp, 'CSP deve existir na camada').not.toBe('')
+      for (const origin of origins) {
+        const escaped = origin.replace(/\./g, '\\.').replace(/\*/g, '\\*')
+        expect(
+          layer.csp.match(new RegExp(`connect-src [^;]*${escaped}`)),
+          `connect-src deve permitir ${origin} em ${layer.name}`,
+        ).not.toBeNull()
+      }
+    })
+  }
+
+  it('CSP: gviz (docs.google.com) permitido em connect-src nas DUAS camadas (RF-01 G18)', () => {
+    expect(htaccessCsp).toMatch(/connect-src [^;]*https:\/\/docs\.google\.com/)
+    expect(nitroCsp).toMatch(/connect-src [^;]*https:\/\/docs\.google\.com/)
+  })
+})
