@@ -56,7 +56,7 @@ async function call<T>(
   bearer: string,
   base: string,
   path: string,
-  opts: { method?: string; body?: unknown } = {},
+  opts: { method?: 'GET' | 'POST'; body?: unknown } = {},
 ): Promise<T> {
   if (!bearer) throw httpError(401, 'Token ausente')
   try {
