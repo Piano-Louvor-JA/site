@@ -1825,5 +1825,18 @@
       "sent": "Report enviado. Obrigado.",
       "duplicate": "Você já reportou este conteúdo."
     }
+  },
+  "errors": {
+    "generic": "Algo deu errado. Tente novamente em instantes.",
+    "server": "Nosso serviço está com dificuldade agora. Tente novamente em alguns minutos.",
+    "network": "Não conseguimos falar com o servidor. Confira sua conexão e tente de novo.",
+    "unauthorized": "Sua sessão expirou. Entre novamente.",
+    "forbidden": "Você não tem permissão para fazer isso.",
+    "notFound": "Não encontramos o que você procurava.",
+    "rateLimited": "Muitas tentativas. Aguarde um pouco e tente de novo.",
+    "invalid": "Alguma informação enviada não é válida. Revise e tente de novo.",
+    "publishSuspended": "A publicação está pausada na sua conta. Você continua podendo ler e usar tudo.",
+    "alreadyDecided": "Este caso já foi decidido.",
+    "conflictOfInterest": "Você não pode decidir este caso por conflito de interesse."
   }
 }

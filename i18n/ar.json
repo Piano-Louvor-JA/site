@@ -1813,5 +1813,18 @@
       "sent": "Report sent. Thank you.",
       "duplicate": "You already reported this content."
     }
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again in a moment.",
+    "server": "Our service is having trouble right now. Please try again in a few minutes.",
+    "network": "We couldn't reach the server. Check your connection and try again.",
+    "unauthorized": "Your session has expired. Please sign in again.",
+    "forbidden": "You don't have permission to do this.",
+    "notFound": "We couldn't find what you were looking for.",
+    "rateLimited": "Too many attempts. Please wait a little and try again.",
+    "invalid": "Some of the information sent isn't valid. Please review it and try again.",
+    "publishSuspended": "Publishing is paused on your account. You can still read and use everything.",
+    "alreadyDecided": "This case has already been decided.",
+    "conflictOfInterest": "You can't decide on this case because of a conflict of interest."
   }
 }
