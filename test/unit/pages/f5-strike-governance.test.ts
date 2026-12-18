@@ -103,7 +103,7 @@ describe('StrikeBanner (RF-4.5)', () => {
     await w
       .find('[data-testid="strike-appeal-text"]')
       .setValue('Peço revisão pois o conteúdo é meu.')
-    await w.find('[data-testid="strike-appeal-send"]').trigger('click')
+    await w.find('form').trigger('submit')
     await flushPromises()
     expect(gov.appeal).toHaveBeenCalledWith(3, 'Peço revisão pois o conteúdo é meu.')
     expect(w.find('[data-testid="strike-feedback"]').attributes('data-ok')).toBe('true')
@@ -122,7 +122,7 @@ describe('StrikeBanner (RF-4.5)', () => {
     await w
       .find('[data-testid="strike-appeal-text"]')
       .setValue('Peço revisão pois o conteúdo é meu.')
-    await w.find('[data-testid="strike-appeal-send"]').trigger('click')
+    await w.find('form').trigger('submit')
     await flushPromises()
     const f = w.find('[data-testid="strike-feedback"]')
     expect(f.attributes('data-ok')).toBe('false')
@@ -204,7 +204,7 @@ describe('Governança (RF-5.1..5.3 / R1)', () => {
     await flushPromises()
     await w.find('[data-testid="gov-revoke-5"]').trigger('click')
     await w.find('[data-testid="gov-reason"]').setValue('Inatividade prolongada de 30 dias')
-    await w.find('[data-testid="gov-confirm"]').trigger('click')
+    await w.find('form.gov__form').trigger('submit')
     await flushPromises()
     expect(gov.changeRole).toHaveBeenCalledWith({
       user_id: 5,
@@ -215,7 +215,7 @@ describe('Governança (RF-5.1..5.3 / R1)', () => {
     gov.changeRole.mockRejectedValueOnce(err(409, 'seat-limit'))
     await w.find('[data-testid="gov-renew-6"]').trigger('click')
     await w.find('[data-testid="gov-reason"]').setValue('Renovação por mais um ano de serviço')
-    await w.find('[data-testid="gov-confirm"]').trigger('click')
+    await w.find('form.gov__form').trigger('submit')
     await flushPromises()
     expect(w.find('[data-testid="gov-feedback"]').attributes('data-ok')).toBe('false')
   })

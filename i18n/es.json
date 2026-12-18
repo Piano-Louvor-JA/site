@@ -1639,6 +1639,11 @@
     }
   },
   "moderation": {
+    "nav": {
+      "gm": "Panel del GM",
+      "governance": "Gobernanza",
+      "denied": "No tienes acceso a esa área."
+    },
     "common": {
       "loading": "Cargando…",
       "error": "No se pudo completar la acción.",

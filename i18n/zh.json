@@ -1613,6 +1613,11 @@
     }
   },
   "moderation": {
+    "nav": {
+      "gm": "GM Panel",
+      "governance": "Governance",
+      "denied": "You do not have access to that area."
+    },
     "common": {
       "loading": "Loading…",
       "error": "The action could not be completed.",
