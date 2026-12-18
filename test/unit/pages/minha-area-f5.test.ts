@@ -13,8 +13,16 @@ const getMe = vi.hoisted(() => vi.fn())
 vi.mock('~/composables/useMemberApi', () => ({ useMemberApi: () => ({ getMe }) }))
 vi.mock('~/composables/useCommunityRoles', () => ({
   useCommunityRoles: () => ({
-    isAdmin: { get value() { return state.admin } },
-    isModerator: { get value() { return state.gm || state.admin } },
+    isAdmin: {
+      get value() {
+        return state.admin
+      },
+    },
+    isModerator: {
+      get value() {
+        return state.gm || state.admin
+      },
+    },
     ensure: vi.fn(async () => undefined),
   }),
 }))

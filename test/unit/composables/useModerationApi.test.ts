@@ -123,7 +123,11 @@ describe('useModerationApi', () => {
     const api = await load()
     const many = Array.from({ length: 51 }, (_, i) => ({ type: 'collection' as const, id: i + 1 }))
     await expect(
-      api.setModerationState({ items: many, state: 'desativado', reason: 'Motivo suficiente aqui' }),
+      api.setModerationState({
+        items: many,
+        state: 'desativado',
+        reason: 'Motivo suficiente aqui',
+      }),
     ).rejects.toMatchObject({ code: 'invalid-batch' })
     await expect(
       api.setModerationState({ items: [], state: 'desativado', reason: 'Motivo suficiente aqui' }),
