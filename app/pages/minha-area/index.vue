@@ -119,22 +119,6 @@
         <p>{{ t('memberArea.comum.text') }}</p>
       </section>
 
-      <StrikeBanner />
-
-      <section
-        v-if="canGm || canGovernance"
-        class="member-area__card"
-        data-testid="member-area-moderation"
-      >
-        <h2>{{ t('moderation.nav.gm') }}</h2>
-        <NuxtLink v-if="canGm" to="/minha-area/gm" data-testid="member-area-gm">
-          {{ t('moderation.nav.gm') }}
-        </NuxtLink>
-        <NuxtLink v-if="canGovernance" to="/admin/governanca" data-testid="member-area-governance">
-          {{ t('moderation.nav.governance') }}
-        </NuxtLink>
-      </section>
-
       <nav class="member-area__nav">
         <NuxtLink to="/perfil" data-testid="member-area-profile-link">
           {{ t('memberArea.nav.profile') }}
@@ -144,6 +128,22 @@
         </button>
       </nav>
     </template>
+
+    <StrikeBanner />
+
+    <section
+      v-if="canGm || canGovernance"
+      class="member-area__card"
+      data-testid="member-area-moderation"
+    >
+      <h2>{{ t('moderation.nav.gm') }}</h2>
+      <NuxtLink v-if="canGm" to="/minha-area/gm" data-testid="member-area-gm">
+        {{ t('moderation.nav.gm') }}
+      </NuxtLink>
+      <NuxtLink v-if="canGovernance" to="/admin/governanca" data-testid="member-area-governance">
+        {{ t('moderation.nav.governance') }}
+      </NuxtLink>
+    </section>
   </div>
 </template>
 

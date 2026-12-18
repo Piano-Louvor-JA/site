@@ -78,6 +78,14 @@ describe('Minha área — entrada do Painel do GM e Governança', () => {
     const w = await mountArea()
     expect(w.find('[data-testid="strike-stub"]').exists()).toBe(true)
   })
+  it('falha do perfil (/members/me) NÃO esconde a entrada do Painel do GM (moderação independe do perfil)', async () => {
+    state.gm = true
+    getMe.mockRejectedValueOnce(new Error('500 Internal Server Error'))
+    const w = await mountArea()
+    expect(w.find('[data-testid="member-area-error"]').exists()).toBe(true)
+    expect(w.find('[data-testid="member-area-gm"]').exists()).toBe(true)
+  })
+
   it('?acesso=negado mostra aviso acessível (rota direta sem papel)', async () => {
     route.query = { acesso: 'negado' }
     const w = await mountArea()
