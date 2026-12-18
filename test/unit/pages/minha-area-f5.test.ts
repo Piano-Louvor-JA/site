@@ -32,6 +32,7 @@ vi.mock('~/components/moderation/StrikeBanner.vue', () => ({
 vi.stubGlobal('useFirebaseAuth', () => ({ logout: vi.fn() }))
 vi.stubGlobal('definePageMeta', vi.fn())
 vi.stubGlobal('useHead', vi.fn())
+vi.stubGlobal('useRuntimeConfig', () => ({ public: { telemetriaDsn: '' } }))
 vi.stubGlobal('useRoute', () => route)
 
 import { createI18n } from 'vue-i18n'

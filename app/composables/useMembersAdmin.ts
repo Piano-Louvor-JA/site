@@ -1,3 +1,4 @@
+import { useFriendlyError } from '~/composables/useFriendlyError'
 /**
  * PLAN §2.3/§3.1 — cliente dos endpoints admin do domínio Membro.
  * SSG: fetch direto na API pública via NUXT_PUBLIC_PIANO_API_BASE
@@ -52,6 +53,7 @@ function apiBase(): string {
 }
 
 export function useMembersAdmin() {
+  const friendly = useFriendlyError('members-admin')
   const members = ref<AdminMember[]>([])
   const nextCursor = ref<string | null>(null)
   const loading = ref(false)
@@ -90,7 +92,7 @@ export function useMembersAdmin() {
       members.value = params?.cursor ? [...members.value, ...res.data] : res.data
       nextCursor.value = res.next_cursor
     } catch (e) {
-      error.value = e instanceof Error ? e.message : 'Erro ao carregar membros'
+      error.value = friendly(e, 'errors.generic')
     } finally {
       loading.value = false
     }

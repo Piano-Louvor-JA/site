@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
+  const friendly = useFriendlyError()
   interface InfraPayload {
     generated_at: number
     ram: { total: number; available: number; used_pct: number }
@@ -69,7 +71,10 @@
           statusMessage?: string
           message?: string
         } | null
-        errorMsg.value = body?.statusMessage || body?.message || `Erro ${res.status}`
+        errorMsg.value = friendly({
+          statusCode: res.status,
+          message: body?.statusMessage || body?.message || `Erro ${res.status}`,
+        })
         return
       }
       data.value = (await res.json()) as InfraPayload

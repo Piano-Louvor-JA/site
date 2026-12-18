@@ -1,3 +1,4 @@
+import { reportRawError } from '~/utils/report-raw-error'
 /**
  * SPEC F5 RF-0.2/0.5 + PLAN R1 — papéis de comunidade (`community_roles`) lidos
  * de GET /v1/custom/auth/me. Fonte única de poder de moderação é a API; aqui só
@@ -91,7 +92,11 @@ export function useCommunityRoles() {
       } catch (e) {
         // fail-closed: falha de rede/API nunca concede poder
         roles.value = []
-        error.value = (e as Error)?.message || 'roles-unavailable'
+        void reportRawError(e, {
+          where: 'community-roles',
+          dsn: String(useRuntimeConfig().public.telemetriaDsn ?? ''),
+        })
+        error.value = 'roles-unavailable'
         fetchedAt.value = 0
       }
     })().finally(() => {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
   /**
    * SPEC piano-site-area-membro v1.0.0 (frozen) — S3: home por papel.
    * Cards por role (tester/developer/comum) — SEM acesso admin (F4).
@@ -20,6 +21,7 @@
   })
 
   const { getMe } = useMemberApi()
+  const friendly = useFriendlyError()
   const communityRoles = useCommunityRoles()
   const route = useRoute()
   // F5 RF-0.5: entradas só com papel de comunidade (a barreira real é o 403 da API)
@@ -40,7 +42,7 @@
       roles.value = Array.isArray(me.roles) ? (me.roles as string[]) : []
       status.value = String(me.status ?? '')
     } catch (e) {
-      errorMsg.value = (e as Error).message
+      errorMsg.value = friendly(e)
     } finally {
       loading.value = false
     }

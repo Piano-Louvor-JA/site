@@ -9,6 +9,7 @@ vi.stubGlobal('onUnmounted', vi.fn())
 
 // Import AFTER mocks
 import { useDashboardStats } from '~/composables/useDashboardStats'
+import ptJson from '../../../i18n/pt-BR.json'
 
 describe('useDashboardStats', () => {
   beforeEach(() => {
@@ -118,7 +119,7 @@ describe('useDashboardStats', () => {
       const { error, fetchStats } = useDashboardStats()
       await fetchStats()
 
-      expect(error.value).toBe('Erro ao buscar dados')
+      expect(error.value).toBe(ptJson.errors.generic)
     })
 
     it('envia Bearer token no header Authorization', async () => {
