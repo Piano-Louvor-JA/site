@@ -27,17 +27,35 @@ vi.mock('~/composables/usePianoApi', () => ({
 }))
 vi.mock('~/composables/useCommunityRoles', () => ({
   useCommunityRoles: () => ({
-    isAdmin: { get value() { return roles.admin } },
+    isAdmin: {
+      get value() {
+        return roles.admin
+      },
+    },
     ensure: vi.fn(async () => undefined),
     onForbidden: roles.onForbidden,
   }),
 }))
 
+// stub global de useI18n (test/setup.ts) ignora interpolação: usar vue-i18n real
+// com o JSON pt-BR para provar o texto final com {reason}/{n}.
+import { createI18n } from 'vue-i18n'
+import ptJson from '../../../i18n/pt-BR.json'
+const realI18n = createI18n({ legacy: false, locale: 'pt', messages: { pt: ptJson } })
+vi.stubGlobal('useI18n', () => realI18n.global)
+
 import ModerationStatePanel from '~/components/admin/ModerationStatePanel.vue'
 
 const colls = [
   { id: 1, name: 'Hinos A', visibility: 'public', moderation_state: 'ativo', authorName: 'Ana' },
-  { id: 2, name: 'Hinos B', visibility: 'private', moderation_state: 'desativado', moderation_reason: 'Violou o item 2.improprio', authorName: 'Beto' },
+  {
+    id: 2,
+    name: 'Hinos B',
+    visibility: 'private',
+    moderation_state: 'desativado',
+    moderation_reason: 'Violou o item 2.improprio',
+    authorName: 'Beto',
+  },
 ]
 
 const mountPanel = async () => {
@@ -93,24 +111,32 @@ describe('ModerationStatePanel — desativar (AC-7)', () => {
       state: 'desativado',
       reason: 'Motivo com mais de dez caracteres',
     })
-    expect(w.find('[data-testid="mod-row-collection-1"] [data-testid="mod-badge"]').text()).toMatch(/Desativad/i)
+    expect(w.find('[data-testid="mod-row-collection-1"] [data-testid="mod-badge"]').text()).toMatch(
+      /Desativad/i,
+    )
     expect(w.find('[data-testid="mod-feedback"]').attributes('data-ok')).toBe('true')
   })
 
   it('erro 500 da API NUNCA vira sucesso: estado não muda e erro é exibido', async () => {
-    api.setModerationState.mockRejectedValueOnce(Object.assign(new Error('x'), { status: 500, code: 'request-failed' }))
+    api.setModerationState.mockRejectedValueOnce(
+      Object.assign(new Error('x'), { status: 500, code: 'request-failed' }),
+    )
     const w = await mountPanel()
     await w.find('[data-testid="mod-check-collection-1"]').setValue(true)
     await w.find('[data-testid="mod-open-disable"]').trigger('click')
     await w.find('[data-testid="mod-reason"]').setValue('Motivo com mais de dez caracteres')
     await w.find('[data-testid="mod-confirm"]').trigger('click')
     await flushPromises()
-    expect(w.find('[data-testid="mod-row-collection-1"] [data-testid="mod-badge"]').text()).toMatch(/Ativ/i)
+    expect(w.find('[data-testid="mod-row-collection-1"] [data-testid="mod-badge"]').text()).toMatch(
+      /Ativ/i,
+    )
     expect(w.find('[data-testid="mod-feedback"]').attributes('data-ok')).toBe('false')
   })
 
   it('403 da API revalida papéis (onForbidden) e mostra erro', async () => {
-    api.setModerationState.mockRejectedValueOnce(Object.assign(new Error('x'), { status: 403, code: 'Sem permissão' }))
+    api.setModerationState.mockRejectedValueOnce(
+      Object.assign(new Error('x'), { status: 403, code: 'Sem permissão' }),
+    )
     const w = await mountPanel()
     await w.find('[data-testid="mod-check-collection-1"]').setValue(true)
     await w.find('[data-testid="mod-open-disable"]').trigger('click')
@@ -132,12 +158,19 @@ describe('ModerationStatePanel — reativar e lote', () => {
     await w.find('[data-testid="mod-confirm"]').trigger('click')
     await flushPromises()
     expect(api.setModerationState).toHaveBeenCalledWith(expect.objectContaining({ state: 'ativo' }))
-    expect(w.find('[data-testid="mod-row-collection-2"] [data-testid="mod-badge"]').text()).toMatch(/Ativ/i)
+    expect(w.find('[data-testid="mod-row-collection-2"] [data-testid="mod-badge"]').text()).toMatch(
+      /Ativ/i,
+    )
   })
 
   it('lote > 50 selecionados: confirmar bloqueado (RF-3.5)', async () => {
     pianoApi.listAdminCollections.mockResolvedValue(
-      Array.from({ length: 51 }, (_, i) => ({ id: i + 1, name: `C${i + 1}`, visibility: 'public', moderation_state: 'ativo' })),
+      Array.from({ length: 51 }, (_, i) => ({
+        id: i + 1,
+        name: `C${i + 1}`,
+        visibility: 'public',
+        moderation_state: 'ativo',
+      })),
     )
     const w = await mountPanel()
     await w.find('[data-testid="mod-select-all"]').setValue(true)
@@ -152,8 +185,12 @@ describe('ModerationStatePanel — sem papel admin (AC-8)', () => {
   it('controles desabilitados e aviso exibido quando não é admin', async () => {
     roles.admin = false
     const w = await mountPanel()
-    expect((w.find('[data-testid="mod-open-disable"]').element as HTMLButtonElement).disabled).toBe(true)
-    expect((w.find('[data-testid="mod-check-collection-1"]').element as HTMLInputElement).disabled).toBe(true)
+    expect((w.find('[data-testid="mod-open-disable"]').element as HTMLButtonElement).disabled).toBe(
+      true,
+    )
+    expect(
+      (w.find('[data-testid="mod-check-collection-1"]').element as HTMLInputElement).disabled,
+    ).toBe(true)
     expect(w.find('[data-testid="mod-admin-only"]').exists()).toBe(true)
   })
 })
@@ -161,11 +198,20 @@ describe('ModerationStatePanel — sem papel admin (AC-8)', () => {
 describe('ModerationStatePanel — auditoria (RF-3.6)', () => {
   it('lista auditoria e exporta CSV', async () => {
     api.getAudit.mockResolvedValue([
-      { id: 9, created_at: '2026-12-17T10:00:00Z', actor: 'user:1', action: 'content.moderation_state', target: 'collection:1', before_json: '{"state":"ativo"}', after_json: '{"state":"desativado","reason":"x"}' },
+      {
+        id: 9,
+        created_at: '2026-12-17T10:00:00Z',
+        actor: 'user:1',
+        action: 'content.moderation_state',
+        target: 'collection:1',
+        before_json: '{"state":"ativo"}',
+        after_json: '{"state":"desativado","reason":"x"}',
+      },
     ])
     api.exportAuditCsv.mockResolvedValue('id,created_at\n9,2026')
     const createUrl = vi.fn(() => 'blob:x')
-    vi.stubGlobal('URL', { ...URL, createObjectURL: createUrl, revokeObjectURL: vi.fn() })
+    URL.createObjectURL = createUrl as unknown as typeof URL.createObjectURL
+    URL.revokeObjectURL = vi.fn()
     const w = await mountPanel()
     expect(w.find('[data-testid="mod-audit-row-9"]').text()).toContain('content.moderation_state')
     await w.find('[data-testid="mod-audit-csv"]').trigger('click')
@@ -175,7 +221,9 @@ describe('ModerationStatePanel — auditoria (RF-3.6)', () => {
   })
 
   it('falha ao exportar CSV mostra erro (não sucesso)', async () => {
-    api.exportAuditCsv.mockRejectedValueOnce(Object.assign(new Error('x'), { status: 500, code: 'request-failed' }))
+    api.exportAuditCsv.mockRejectedValueOnce(
+      Object.assign(new Error('x'), { status: 500, code: 'request-failed' }),
+    )
     const w = await mountPanel()
     await w.find('[data-testid="mod-audit-csv"]').trigger('click')
     await flushPromises()
