@@ -149,34 +149,63 @@ describe('StrikeBanner (RF-4.5)', () => {
 })
 
 describe('Governança (RF-5.1..5.3 / R1)', () => {
+  // Payload REAL da API (piano-api feat/f5-moderacao-api: governance.service.ts
+  // `overview` / `monthlyTransparency`) — teste de contrato (QA D3). Não "simplificar".
   const overview = {
-    seats: { used: 2, max: 12 },
+    seats: { total: 12, occupied: 1, vacant: 11 },
     gms: [
       {
         user_id: 5,
-        email: 'a@x.com',
         display_name: 'Ana',
         status: 'active',
-        term_end: '2027-12-01',
+        term_end: '2027-12-18T16:18:33.033Z',
+        granted_via: 'nomination',
         decided: 4,
         overdue: 0,
+        avg_hours: null,
+        divergence_rate: null,
       },
       {
         user_id: 6,
-        email: 'b@x.com',
         display_name: 'Beto',
         status: 'paused',
-        term_end: '2026-11-01',
+        term_end: null,
+        granted_via: 'nomination',
         decided: 1,
         overdue: 1,
+        avg_hours: null,
+        divergence_rate: 0.5,
       },
     ],
-    alerts: [{ kind: 'queue_overdue', n: 3 }],
+    alerts: [
+      { code: 'board_below_minimum', detail: { active: 1, minimum: 7 } },
+      { code: 'queue_overdue', detail: { overdue: 3 } },
+      { code: 'gm_inactive', detail: { user_id: 5 } },
+    ],
   }
+  const transp = { month: '2026-12', reports_total: 10, kept: 4, removed: 5, appeals: 1 }
+
+  it('contrato real: título "n/12", data legível, alertas por code e transparência com total', async () => {
+    gov.getOverview.mockResolvedValueOnce(overview)
+    gov.getTransparency.mockResolvedValueOnce(transp)
+    const w = mnt(GovernancePage)
+    await flushPromises()
+    expect(w.find('h2').text()).toBe('Cadeiras de GM (1/12)')
+    expect(w.text()).not.toContain('undefined')
+    expect(w.text()).not.toContain('(/)')
+    const seat = w.find('[data-testid="seat-5"]').text()
+    expect(seat).not.toMatch(/\d{4}-\d{2}-\d{2}T/) // D9: nunca ISO cru
+    expect(seat).toContain('2027')
+    expect(w.find('[data-testid="seat-6"]').text()).toContain('—') // term_end null
+    const alerts = w.find('[data-testid="gov-alerts"]').text()
+    expect(alerts).toContain('board_below_minimum')
+    expect(alerts).toContain('gm_inactive')
+    expect(w.find('[data-testid="gov-transparency"] p').text()).toBe('10 · 4 · 5 · 1')
+  })
 
   it('mostra 12 cadeiras: ocupadas e vagas', async () => {
     gov.getOverview.mockResolvedValueOnce(overview)
-    gov.getTransparency.mockResolvedValueOnce({ reports: 10, kept: 4, removed: 5, appeals: 1 })
+    gov.getTransparency.mockResolvedValueOnce(transp)
     const w = mnt(GovernancePage)
     await flushPromises()
     expect(w.findAll('[data-testid^="seat-"]').length).toBe(12)
@@ -187,33 +216,51 @@ describe('Governança (RF-5.1..5.3 / R1)', () => {
 
   it('conceder/pausar/revogar/renovar exigem motivo ≥ 10 antes da rede', async () => {
     gov.getOverview.mockResolvedValue(overview)
-    gov.getTransparency.mockResolvedValue({ reports: 0, kept: 0, removed: 0, appeals: 0 })
+    gov.getTransparency.mockResolvedValue({
+      ...transp,
+      reports_total: 0,
+      kept: 0,
+      removed: 0,
+      appeals: 0,
+    })
     const w = mnt(GovernancePage)
     await flushPromises()
     await w.find('[data-testid="gov-pause-5"]').trigger('click')
+    await w.find('[data-testid="gov-email"]').setValue('ana@x.com')
     await w.find('[data-testid="gov-reason"]').setValue('curto')
+    expect((w.find('[data-testid="gov-confirm"]').element as HTMLButtonElement).disabled).toBe(true)
+    await w.find('[data-testid="gov-reason"]').setValue('Motivo com mais de dez caracteres')
+    await w.find('[data-testid="gov-email"]').setValue('sem-arroba')
     expect((w.find('[data-testid="gov-confirm"]').element as HTMLButtonElement).disabled).toBe(true)
     expect(gov.changeRole).not.toHaveBeenCalled()
   })
 
   it('revogar propaga user, action e motivo e recarrega; erro da API NÃO vira sucesso', async () => {
     gov.getOverview.mockResolvedValue(overview)
-    gov.getTransparency.mockResolvedValue({ reports: 0, kept: 0, removed: 0, appeals: 0 })
+    gov.getTransparency.mockResolvedValue({
+      ...transp,
+      reports_total: 0,
+      kept: 0,
+      removed: 0,
+      appeals: 0,
+    })
     gov.changeRole.mockResolvedValueOnce({ ok: true })
     const w = mnt(GovernancePage)
     await flushPromises()
     await w.find('[data-testid="gov-revoke-5"]').trigger('click')
+    await w.find('[data-testid="gov-email"]').setValue('ana@x.com')
     await w.find('[data-testid="gov-reason"]').setValue('Inatividade prolongada de 30 dias')
     await w.find('form.gov__form').trigger('submit')
     await flushPromises()
     expect(gov.changeRole).toHaveBeenCalledWith({
-      user_id: 5,
+      email: 'ana@x.com',
       role: 'gm',
       action: 'revoke',
       reason: 'Inatividade prolongada de 30 dias',
     })
     gov.changeRole.mockRejectedValueOnce(err(409, 'seat-limit'))
     await w.find('[data-testid="gov-renew-6"]').trigger('click')
+    await w.find('[data-testid="gov-email"]').setValue('beto@x.com')
     await w.find('[data-testid="gov-reason"]').setValue('Renovação por mais um ano de serviço')
     await w.find('form.gov__form').trigger('submit')
     await flushPromises()
@@ -232,7 +279,13 @@ describe('Governança (RF-5.1..5.3 / R1)', () => {
   it('aviso de coerência R1: claim Firebase admin sem papel admin na comunidade', async () => {
     state.admin = false
     gov.getOverview.mockRejectedValueOnce(err(403, 'forbidden'))
-    gov.getTransparency.mockResolvedValueOnce({ reports: 0, kept: 0, removed: 0, appeals: 0 })
+    gov.getTransparency.mockResolvedValueOnce({
+      ...transp,
+      reports_total: 0,
+      kept: 0,
+      removed: 0,
+      appeals: 0,
+    })
     const w = mnt(GovernancePage)
     await flushPromises()
     expect(w.find('[data-testid="gov-coherence"]').exists()).toBe(true)

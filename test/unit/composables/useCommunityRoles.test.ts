@@ -42,6 +42,17 @@ describe('useCommunityRoles', () => {
     expect(r.isModerator.value).toBe(true)
   })
 
+  it('userId vem de /auth/me (user.id_user) e zera sem sessão/erro (UX D8)', async () => {
+    fetchMock.mockResolvedValueOnce(me([{ role: 'gm', status: 'active', term_end: null }]))
+    const { useCommunityRoles } = await import('~/composables/useCommunityRoles')
+    const r = useCommunityRoles()
+    await r.refresh()
+    expect(r.userId.value).toBe(7)
+    fetchMock.mockRejectedValueOnce(new Error('boom'))
+    await r.onForbidden()
+    expect(r.userId.value).toBeNull()
+  })
+
   it('sem papel (array vazio) → hasRole false e isModerator false', async () => {
     fetchMock.mockResolvedValueOnce(me([]))
     const { useCommunityRoles } = await import('~/composables/useCommunityRoles')

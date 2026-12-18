@@ -46,6 +46,7 @@
   const cocItem = ref('')
   const note = ref('')
   const submitting = ref(false)
+  const justOpined = ref(false)
   const feedback = ref<null | { ok: boolean; text: string }>(null)
   const mine = ref<MineItem[]>([])
 
@@ -60,7 +61,41 @@
       !!cocItem.value &&
       note.value.trim().length >= MIN_NOTE,
   )
-  const showForm = computed(() => !!current.value && !closed.value && !conflict.value)
+  // D8: GM que já opinou OU caso escalado ao admin (só admin decide) não vê o formulário.
+  const alreadyOpined = computed(
+    () =>
+      justOpined.value ||
+      (roles.userId.value !== null &&
+        !!current.value?.opinions?.some((o) => o.gm_user_id === roles.userId.value)),
+  )
+  const escalated = computed(() => current.value?.status === 'escalado_admin')
+  const showForm = computed(
+    () =>
+      !!current.value &&
+      !closed.value &&
+      !conflict.value &&
+      !alreadyOpined.value &&
+      !(escalated.value && !roles.isAdmin.value),
+  )
+  // D8 (paridade c/ app): pareceres de outros GMs não aparecem para GM comum
+  // (segundo parecer independente, RF-2.4); admin vê todos; GM vê só o próprio.
+  const visibleOpinions = computed(() =>
+    (current.value?.opinions ?? []).filter(
+      (o) => roles.isAdmin.value || o.gm_user_id === roles.userId.value,
+    ),
+  )
+  // D9: preview vira campos legíveis (nunca dump chave/valor do objeto da API).
+  const previewInfo = computed(() => {
+    const p = current.value?.target?.preview as Record<string, unknown> | null | undefined
+    if (!p) return null
+    const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : '')
+    return {
+      name: str(p.name) || str(p.title),
+      description: str(p.description) || str(p.lyric) || str(p.lyrics),
+      author: str(p.author_name),
+      state: str(p.moderation_state),
+    }
+  })
 
   function errText(e: unknown): string {
     const code = (e as { code?: string })?.code ?? 'request-failed'
@@ -100,6 +135,7 @@
   async function openCase(id: number) {
     feedback.value = null
     conflict.value = false
+    justOpined.value = false
     current.value = null
     decision.value = ''
     cocItem.value = ''
@@ -144,11 +180,13 @@
         ok: true,
         text: [t('moderation.gm.recorded'), extra].filter(Boolean).join(' '),
       }
+      justOpined.value = true
       current.value = { ...current.value, status: r.status }
       await loadQueue()
     } catch (e) {
       const code = (e as { code?: string })?.code
       if (code === 'conflict-of-interest') conflict.value = true
+      if (code === 'already-opined') justOpined.value = true
       if ((e as { status?: number })?.status === 403 && code !== 'conflict-of-interest') {
         await roles.onForbidden()
       }
@@ -258,11 +296,19 @@
         <p aria-live="polite" data-testid="gm-count">
           {{ t('moderation.gm.count', { n: count }) }}
         </p>
-        <p data-testid="gm-oldest">{{ t('moderation.gm.oldest', { n: oldest }) }}</p>
+        <p data-testid="gm-oldest">
+          {{ t('moderation.gm.oldest', { n: oldest }) }}
+        </p>
 
-        <p v-if="loading">{{ t('moderation.common.loading') }}</p>
-        <p v-else-if="loadError" role="alert" data-testid="gm-error">{{ loadError }}</p>
-        <p v-else-if="items.length === 0" data-testid="gm-empty">{{ t('moderation.gm.empty') }}</p>
+        <p v-if="loading">
+          {{ t('moderation.common.loading') }}
+        </p>
+        <p v-else-if="loadError" role="alert" data-testid="gm-error">
+          {{ loadError }}
+        </p>
+        <p v-else-if="items.length === 0" data-testid="gm-empty">
+          {{ t('moderation.gm.empty') }}
+        </p>
         <ul
           v-else
           class="gm__list"
@@ -305,12 +351,23 @@
             {{ current.hidden ? t('moderation.gm.hiddenNow') : t('moderation.gm.visibleNow') }}
           </p>
           <h2>{{ t('moderation.gm.preview') }}</h2>
-          <dl v-if="current.target?.preview">
-            <template v-for="(v, k) in current.target.preview" :key="k">
-              <dt>{{ k }}</dt>
-              <dd>{{ v }}</dd>
-            </template>
-          </dl>
+          <div v-if="previewInfo" data-testid="gm-preview">
+            <p v-if="previewInfo.name">
+              <strong>{{ previewInfo.name }}</strong>
+              <span v-if="previewInfo.author"> · {{ previewInfo.author }}</span>
+              <span v-if="previewInfo.state" data-testid="gm-preview-state">
+                ·
+                {{
+                  previewInfo.state === 'desativado'
+                    ? t('moderation.content.disabled')
+                    : t('moderation.content.active')
+                }}
+              </span>
+            </p>
+            <p v-if="previewInfo.description" class="gm__preview-text">
+              {{ previewInfo.description }}
+            </p>
+          </div>
 
           <h2>{{ t('moderation.gm.reports') }}</h2>
           <ul>
@@ -327,8 +384,9 @@
 
           <h2>{{ t('moderation.gm.opinions') }}</h2>
           <ul>
-            <li v-for="o in current.opinions" :key="o.gm_user_id">
-              {{ o.decision }} · {{ o.coc_item }} — {{ o.note }}
+            <li v-for="o in visibleOpinions" :key="o.gm_user_id" data-testid="gm-opinion">
+              {{ o.decision === 'removido' ? t('moderation.gm.removed') : t('moderation.gm.kept') }}
+              · {{ o.coc_item }} — {{ o.note }}
             </li>
           </ul>
 
@@ -382,11 +440,19 @@
         <p v-else-if="closed && !conflict" data-testid="gm-closed">
           {{ t('moderation.gm.closed') }}
         </p>
+        <p v-else-if="alreadyOpined && !conflict" data-testid="gm-already-opined">
+          {{ t('moderation.gm.alreadyOpined') }}
+        </p>
+        <p v-else-if="escalated && !conflict" data-testid="gm-escalated">
+          {{ t('moderation.gm.escalated') }}
+        </p>
       </section>
 
       <section v-else-if="tab === 'mine'">
         <h2>{{ t('moderation.gm.mineTitle') }}</h2>
-        <p v-if="mine.length === 0">{{ t('moderation.gm.mineEmpty') }}</p>
+        <p v-if="mine.length === 0">
+          {{ t('moderation.gm.mineEmpty') }}
+        </p>
         <ul v-else>
           <li v-for="m in mine" :key="m.case_id" :data-testid="`gm-mine-${m.case_id}`">
             {{ t('moderation.gm.myDecision') }}: {{ m.my_decision }} ·

@@ -22,6 +22,8 @@ export interface RoleView {
 export const ROLES_TTL_MS = 10 * 60_000
 
 const roles = ref<RoleView[]>([])
+/** id_user da API (de /auth/me) — usado só para UX (ex.: esconder parecer já dado); o servidor decide. */
+const userId = ref<number | null>(null)
 const error = ref<string | null>(null)
 const fetchedAt = ref(0)
 /** Identidade (email) a quem pertencem os papéis em cache — troca de conta invalida (anti-vazamento). */
@@ -41,6 +43,7 @@ function apiBase(): string {
 /** Só para testes: zera o cache de módulo. */
 export function __resetCommunityRolesForTests(): void {
   roles.value = []
+  userId.value = null
   error.value = null
   fetchedAt.value = 0
   cachedFor = null
@@ -60,6 +63,7 @@ export function useCommunityRoles() {
     const id = identity()
     if (cachedFor !== id) {
       roles.value = []
+      userId.value = null
       error.value = null
       fetchedAt.value = 0
       cachedFor = id
@@ -73,6 +77,7 @@ export function useCommunityRoles() {
       const u = user.value as null | { getIdToken?: () => Promise<string> }
       if (!u || typeof u.getIdToken !== 'function') {
         roles.value = []
+        userId.value = null
         error.value = null
         fetchedAt.value = 0
         return
@@ -83,15 +88,20 @@ export function useCommunityRoles() {
           url: string,
           opts?: Record<string, unknown>,
         ) => Promise<R>
-        const me = await doFetch<{ roles?: RoleView[] }>(`${apiBase()}/v1/custom/auth/me`, {
-          headers: { Authorization: `Bearer ${token}`, 'X-Tenant': COMMUNITY_TENANT },
-        })
+        const me = await doFetch<{ roles?: RoleView[]; user?: { id_user?: number } }>(
+          `${apiBase()}/v1/custom/auth/me`,
+          {
+            headers: { Authorization: `Bearer ${token}`, 'X-Tenant': COMMUNITY_TENANT },
+          },
+        )
         roles.value = Array.isArray(me?.roles) ? me.roles : []
+        userId.value = typeof me?.user?.id_user === 'number' ? me.user.id_user : null
         error.value = null
         fetchedAt.value = Date.now()
       } catch (e) {
         // fail-closed: falha de rede/API nunca concede poder
         roles.value = []
+        userId.value = null
         void reportRawError(e, {
           where: 'community-roles',
           dsn: String(useRuntimeConfig().public.telemetriaDsn ?? ''),
@@ -126,5 +136,5 @@ export function useCommunityRoles() {
   const isAdmin = computed(() => hasRole('admin'))
   const isModerator = computed(() => hasRole('gm') || hasRole('admin'))
 
-  return { roles, error, refresh, ensure, onForbidden, hasRole, isAdmin, isModerator }
+  return { roles, userId, error, refresh, ensure, onForbidden, hasRole, isAdmin, isModerator }
 }

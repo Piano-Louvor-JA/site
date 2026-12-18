@@ -8,7 +8,7 @@ import { nextTick } from 'vue'
  * (note+coc_item propagam), 2º parecer, impedimento, Meus pareceres, reportante
  * só dentro do painel, erro da API nunca vira sucesso, teclado.
  */
-const state = vi.hoisted(() => ({ gm: true, admin: false }))
+const state = vi.hoisted(() => ({ gm: true, admin: false, uid: 21 as number | null }))
 const api = vi.hoisted(() => ({
   getQueue: vi.fn(),
   getCaseDetail: vi.fn(),
@@ -27,6 +27,11 @@ vi.mock('~/composables/useModerationApi', async (orig) => ({
 }))
 vi.mock('~/composables/useCommunityRoles', () => ({
   useCommunityRoles: () => ({
+    userId: {
+      get value() {
+        return state.uid
+      },
+    },
     isModerator: {
       get value() {
         return state.gm || state.admin
@@ -114,6 +119,7 @@ beforeEach(() => {
   vi.clearAllMocks()
   state.gm = true
   state.admin = false
+  state.uid = 21
   api.getQueue.mockResolvedValue(queue)
   api.getMine.mockResolvedValue([])
   api.getCaseDetail.mockResolvedValue(detail())
@@ -281,6 +287,96 @@ describe('Painel do GM — detalhe e parecer', () => {
     await w.find('form.gm__form').trigger('submit')
     await flushPromises()
     expect(w.text()).toContain('escalado ao admin')
+  })
+  it('D8: GM que já deu parecer não vê o formulário; vê só o próprio parecer', async () => {
+    const op = (gm: number, decision: string) => ({
+      gm_user_id: gm,
+      decision,
+      coc_item: '2.doutrina',
+      note: `nota do gm ${gm} com mais de vinte caracteres`,
+      created_at: '2026-12-02T00:00:00Z',
+    })
+    api.getCaseDetail.mockResolvedValueOnce(
+      detail({
+        status: 'aguardando_segundo_parecer',
+        opinions: [op(21, 'removido'), op(22, 'mantido')],
+      }),
+    )
+    const w = await open()
+    expect(w.find('[data-testid="gm-submit"]').exists()).toBe(false)
+    expect(w.find('[data-testid="gm-already-opined"]').exists()).toBe(true)
+    const ops = w.findAll('[data-testid="gm-opinion"]')
+    expect(ops.length).toBe(1)
+    expect(ops[0]!.text()).toContain('nota do gm 21')
+    expect(w.text()).not.toContain('nota do gm 22')
+  })
+  it('D8: GM comum não vê formulário em caso escalado_admin; admin vê tudo e decide', async () => {
+    api.getCaseDetail.mockResolvedValueOnce(detail({ status: 'escalado_admin' }))
+    const w = await open()
+    expect(w.find('[data-testid="gm-submit"]').exists()).toBe(false)
+    expect(w.find('[data-testid="gm-escalated"]').exists()).toBe(true)
+
+    state.admin = true
+    api.getCaseDetail.mockResolvedValueOnce(detail({ status: 'escalado_admin' }))
+    const a = await open()
+    expect(a.find('[data-testid="gm-submit"]').exists()).toBe(true)
+  })
+  it('D8: 2º GM (ainda sem parecer) vê o formulário em aguardando_segundo_parecer', async () => {
+    api.getCaseDetail.mockResolvedValueOnce(
+      detail({
+        status: 'aguardando_segundo_parecer',
+        opinions: [
+          {
+            gm_user_id: 22,
+            decision: 'removido',
+            coc_item: '2.doutrina',
+            note: 'n'.repeat(25),
+            created_at: 'x',
+          },
+        ],
+      }),
+    )
+    const w = await open()
+    expect(w.find('[data-testid="gm-submit"]').exists()).toBe(true)
+    expect(w.findAll('[data-testid="gm-opinion"]').length).toBe(0)
+  })
+  it('D8: server 409 already-opined esconde o formulário', async () => {
+    api.decide.mockRejectedValueOnce(
+      Object.assign(new Error('x'), { status: 409, code: 'already-opined' }),
+    )
+    const w = await open()
+    await w.find('[data-testid="gm-decision-mantido"]').setValue(true)
+    await w.find('[data-testid="gm-note"]').setValue('Justificativa com mais de vinte caracteres.')
+    await w.find('form.gm__form').trigger('submit')
+    await flushPromises()
+    expect(w.find('[data-testid="gm-submit"]').exists()).toBe(false)
+    expect(w.find('[data-testid="gm-feedback"]').attributes('data-ok')).toBe('false')
+  })
+  it('D9: preview legível (nome/autor/estado/descrição), nunca dump "id … moderation_state"', async () => {
+    api.getCaseDetail.mockResolvedValueOnce(
+      detail({
+        target: {
+          type: 'collection',
+          id: 4,
+          preview: {
+            id: 4,
+            name: 'Hinos A',
+            description: 'Coletânea de hinos',
+            author_name: 'Ana',
+            visibility: 'public',
+            moderation_state: 'ativo',
+          },
+        },
+      }),
+    )
+    const w = await open()
+    const p = w.find('[data-testid="gm-preview"]').text()
+    expect(p).toContain('Hinos A')
+    expect(p).toContain('Ana')
+    expect(p).toContain('Coletânea de hinos')
+    expect(p).not.toContain('moderation_state')
+    expect(p).not.toMatch(/\bid\b/)
+    expect(p).not.toContain('ativo') // estado traduzido ("Ativo"), não a chave crua
   })
   it('caso já decidido (mantido/removido) não oferece formulário', async () => {
     api.getCaseDetail.mockResolvedValueOnce(detail({ status: 'removido' }))

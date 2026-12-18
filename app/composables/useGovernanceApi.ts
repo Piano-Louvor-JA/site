@@ -1,8 +1,9 @@
 /**
  * SPEC F5 F5-4/F5-5 (contrato A4/A5 do PLAN §4) — strikes, recurso e governança.
- * A API desta fatia (feat/f5-moderacao-api @ 5caa678) ainda NÃO publica essas
- * rotas: o cliente propaga o erro tal como veio (404 incluso) e a UI trata 404
- * como "indisponível", nunca como sucesso. Erro da API nunca vira sucesso.
+ * Tipos espelham o payload REAL da API (`seats.total/occupied/vacant`,
+ * `alerts[].code`, `reports_total`); `POST /governance/roles` exige `email`.
+ * O cliente propaga o erro tal como veio (404 incluso) e a UI trata 404 como
+ * "indisponível", nunca como sucesso. Erro da API nunca vira sucesso.
  */
 import { useFirebaseAuth } from './useFirebaseAuth'
 import { COMMUNITY_TENANT, ModerationApiError } from './useModerationApi'
@@ -18,22 +19,30 @@ export interface StrikeItem {
   status: 'active' | 'appealed' | 'revoked' | 'upheld'
   expires_at: string | null
 }
+/** Contrato real da API (`governance.service.ts` → `overview`/`monthlyTransparency`). */
 export interface GmSeat {
   user_id: number
-  email?: string
-  display_name?: string | null
+  display_name: string | null
   status: 'active' | 'paused' | 'revoked'
   term_end: string | null
-  decided?: number
-  overdue?: number
+  granted_via?: string
+  decided: number
+  overdue: number
+  avg_hours?: number | null
+  divergence_rate?: number | null
+}
+export interface GovernanceAlert {
+  code: string
+  detail?: Record<string, unknown>
 }
 export interface GovernanceOverview {
-  seats: { used: number; max: number }
+  seats: { total: number; occupied: number; vacant: number }
   gms: GmSeat[]
-  alerts: { kind: string; n?: number }[]
+  alerts: GovernanceAlert[]
 }
 export interface Transparency {
-  reports: number
+  month: string
+  reports_total: number
   kept: number
   removed: number
   appeals: number
@@ -90,8 +99,7 @@ export function useGovernanceApi() {
   const getTransparency = () => call<Transparency>('/v1/custom/transparency/monthly')
 
   async function changeRole(input: {
-    user_id?: number
-    email?: string
+    email: string
     role: 'gm'
     action: RoleAction
     reason: string
