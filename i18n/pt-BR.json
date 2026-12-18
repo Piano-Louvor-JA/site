@@ -1764,17 +1764,17 @@
       "visibleNow": "Visível no catálogo",
       "correctionsLink": "Abrir fila de correções",
       "coc": {
-        "1.1": "1.1 — Glorificar a Deus",
-        "1.2": "1.2 — O nobre e o melhor",
-        "1.3": "1.3 — Mensagem espiritual genuína",
-        "1.4": "1.4 — Equilíbrio e autenticidade",
-        "1.5": "1.5 — Diversidade cultural",
-        "1.6": "1.6 — Respeito entre membros",
-        "2.doutrina": "2 — Doutrina",
-        "2.improprio": "2 — Conteúdo impróprio",
-        "2.copyright": "2 — Direitos autorais",
-        "2.spam": "2 — Spam",
-        "2.conduta": "2 — Conduta"
+        "c1_1": "1.1 — Glorificar a Deus",
+        "c1_2": "1.2 — O nobre e o melhor",
+        "c1_3": "1.3 — Mensagem espiritual genuína",
+        "c1_4": "1.4 — Equilíbrio e autenticidade",
+        "c1_5": "1.5 — Diversidade cultural",
+        "c1_6": "1.6 — Respeito entre membros",
+        "c2_doutrina": "2 — Doutrina",
+        "c2_improprio": "2 — Conteúdo impróprio",
+        "c2_copyright": "2 — Direitos autorais",
+        "c2_spam": "2 — Spam",
+        "c2_conduta": "2 — Conduta"
       }
     },
     "governance": {

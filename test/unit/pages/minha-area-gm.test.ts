@@ -15,7 +15,10 @@ const api = vi.hoisted(() => ({
   getMine: vi.fn(),
   decide: vi.fn(),
 }))
-const roles = vi.hoisted(() => ({ ensure: vi.fn(async () => undefined), onForbidden: vi.fn(async () => undefined) }))
+const roles = vi.hoisted(() => ({
+  ensure: vi.fn(async () => undefined),
+  onForbidden: vi.fn(async () => undefined),
+}))
 const nav = vi.hoisted(() => vi.fn((to: unknown) => to))
 
 vi.mock('~/composables/useModerationApi', async (orig) => ({
@@ -24,8 +27,16 @@ vi.mock('~/composables/useModerationApi', async (orig) => ({
 }))
 vi.mock('~/composables/useCommunityRoles', () => ({
   useCommunityRoles: () => ({
-    isModerator: { get value() { return state.gm || state.admin } },
-    isAdmin: { get value() { return state.admin } },
+    isModerator: {
+      get value() {
+        return state.gm || state.admin
+      },
+    },
+    isAdmin: {
+      get value() {
+        return state.admin
+      },
+    },
     ensure: roles.ensure,
     onForbidden: roles.onForbidden,
   }),
@@ -45,8 +56,30 @@ import guard from '~/middleware/community-role.client'
 
 const queue = {
   items: [
-    { id: 11, target_type: 'collection', target_id: 5, priority: 'grave', status: 'open', hidden: true, opened_at: '2026-12-01T00:00:00Z', due_at: '2026-12-08T00:00:00Z', overdue: true, reports_count: 1 },
-    { id: 12, target_type: 'music', target_id: 9, priority: 'leve', status: 'aguardando_segundo_parecer', hidden: true, opened_at: '2026-12-16T00:00:00Z', due_at: '2026-12-23T00:00:00Z', overdue: false, reports_count: 1 },
+    {
+      id: 11,
+      target_type: 'collection',
+      target_id: 5,
+      priority: 'grave',
+      status: 'open',
+      hidden: true,
+      opened_at: '2026-12-01T00:00:00Z',
+      due_at: '2026-12-08T00:00:00Z',
+      overdue: true,
+      reports_count: 1,
+    },
+    {
+      id: 12,
+      target_type: 'music',
+      target_id: 9,
+      priority: 'leve',
+      status: 'aguardando_segundo_parecer',
+      hidden: true,
+      opened_at: '2026-12-16T00:00:00Z',
+      due_at: '2026-12-23T00:00:00Z',
+      overdue: false,
+      reports_count: 1,
+    },
   ],
   count: 2,
   oldest_age_days: 16,
@@ -55,9 +88,20 @@ const queue = {
 const detail = (over: Record<string, unknown> = {}) => ({
   id: 11,
   target: { type: 'collection', id: 5, preview: { name: 'Hinos A', description: 'desc' } },
-  priority: 'grave', status: 'open', hidden: true,
-  opened_at: '2026-12-01T00:00:00Z', due_at: '2026-12-08T00:00:00Z',
-  reports: [{ reporter_id: 77, category: 'doutrina', reason: 'texto herético', status: 'open', created_at: '2026-12-01T00:00:00Z' }],
+  priority: 'grave',
+  status: 'open',
+  hidden: true,
+  opened_at: '2026-12-01T00:00:00Z',
+  due_at: '2026-12-08T00:00:00Z',
+  reports: [
+    {
+      reporter_id: 77,
+      category: 'doutrina',
+      reason: 'texto herético',
+      status: 'open',
+      created_at: '2026-12-01T00:00:00Z',
+    },
+  ],
   opinions: [],
   author_history: { user_id: 3, strikes: 0, removed_items: 0 },
   suggested_coc_item: '2.doutrina',
@@ -76,10 +120,12 @@ beforeEach(() => {
 })
 
 describe('guard de rota community-role (RF-0.5)', () => {
-  const run = async (path: string) => (guard as unknown as (to: { path: string }) => Promise<unknown>)({ path })
+  const run = async (path: string) =>
+    (guard as unknown as (to: { path: string }) => Promise<unknown>)({ path })
 
   it('sem papel → redireciona para /minha-area (nega rota direta)', async () => {
-    state.gm = false; state.admin = false
+    state.gm = false
+    state.admin = false
     await run('/minha-area/gm')
     expect(nav).toHaveBeenCalledWith(expect.objectContaining({ path: '/minha-area' }))
   })
@@ -90,7 +136,8 @@ describe('guard de rota community-role (RF-0.5)', () => {
     expect(nav).not.toHaveBeenCalled()
   })
   it('gm NÃO entra em /admin/governanca (admin only)', async () => {
-    state.gm = true; state.admin = false
+    state.gm = true
+    state.admin = false
     await run('/admin/governanca')
     expect(nav).toHaveBeenCalled()
   })
@@ -103,7 +150,8 @@ describe('guard de rota community-role (RF-0.5)', () => {
 
 describe('Painel do GM — fila', () => {
   it('lista casos com prioridade, contador, idade do mais antigo e vencidos (rótulo, não só cor)', async () => {
-    const w = mountPage(); await flushPromises()
+    const w = mountPage()
+    await flushPromises()
     expect(w.find('[data-testid="gm-count"]').text()).toContain('2')
     expect(w.find('[data-testid="gm-oldest"]').text()).toContain('16')
     const r11 = w.find('[data-testid="gm-case-11"]')
@@ -113,27 +161,41 @@ describe('Painel do GM — fila', () => {
     expect(w.find('[data-testid="gm-count"]').attributes('aria-live')).toBe('polite')
   })
   it('filtro por tipo/categoria vai na query da API', async () => {
-    const w = mountPage(); await flushPromises()
+    const w = mountPage()
+    await flushPromises()
     await w.find('[data-testid="gm-filter-type"]').setValue('music')
     await flushPromises()
     expect(api.getQueue).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'music' }))
   })
   it('erro ao carregar fila mostra erro (não lista vazia silenciosa)', async () => {
-    api.getQueue.mockRejectedValueOnce(Object.assign(new Error('x'), { status: 500, code: 'request-failed' }))
-    const w = mountPage(); await flushPromises()
+    api.getQueue.mockRejectedValueOnce(
+      Object.assign(new Error('x'), { status: 500, code: 'request-failed' }),
+    )
+    const w = mountPage()
+    await flushPromises()
     expect(w.find('[data-testid="gm-error"]').exists()).toBe(true)
     expect(w.find('[data-testid="gm-empty"]').exists()).toBe(false)
   })
   it('403 ao carregar revalida papéis (onForbidden)', async () => {
-    api.getQueue.mockRejectedValueOnce(Object.assign(new Error('x'), { status: 403, code: 'Sem permissão' }))
-    mountPage(); await flushPromises()
+    api.getQueue.mockRejectedValueOnce(
+      Object.assign(new Error('x'), { status: 403, code: 'Sem permissão' }),
+    )
+    mountPage()
+    await flushPromises()
     expect(roles.onForbidden).toHaveBeenCalled()
   })
   it('teclado: ↓/↑ move foco entre casos e Enter abre o detalhe', async () => {
-    const w = mountPage(); await flushPromises()
+    const w = mountPage()
+    await flushPromises()
     const list = w.find('[data-testid="gm-list"]')
     await list.trigger('keydown', { key: 'ArrowDown' })
     await list.trigger('keydown', { key: 'Enter' })
+    await flushPromises()
+    expect(api.getCaseDetail).toHaveBeenCalledWith(12)
+    api.getCaseDetail.mockClear()
+    const w2 = mountPage()
+    await flushPromises()
+    await w2.find('[data-testid="gm-list"]').trigger('keydown', { key: 'Enter' })
     await flushPromises()
     expect(api.getCaseDetail).toHaveBeenCalledWith(11)
   })
@@ -141,8 +203,10 @@ describe('Painel do GM — fila', () => {
 
 describe('Painel do GM — detalhe e parecer', () => {
   const open = async () => {
-    const w = mountPage(); await flushPromises()
-    await w.find('[data-testid="gm-open-11"]').trigger('click'); await flushPromises()
+    const w = mountPage()
+    await flushPromises()
+    await w.find('[data-testid="gm-open-11"]').trigger('click')
+    await flushPromises()
     return w
   }
   it('detalhe mostra reportante (só no painel), motivo, histórico e item sugerido', async () => {
@@ -157,14 +221,15 @@ describe('Painel do GM — detalhe e parecer', () => {
     await w.find('[data-testid="gm-decision-removido"]').setValue(true)
     await w.find('[data-testid="gm-coc"]').setValue('2.doutrina')
     await w.find('[data-testid="gm-note"]').setValue('Viola o item citado do Código de Conduta.')
-    await w.find('[data-testid="gm-submit"]').trigger('click'); await flushPromises()
+    await w.find('form.gm__form').trigger('submit')
+    await flushPromises()
     expect(api.decide).toHaveBeenCalledWith(11, {
       decision: 'removido',
       note: 'Viola o item citado do Código de Conduta.',
       coc_item: '2.doutrina',
     })
     expect(w.find('[data-testid="gm-feedback"]').attributes('data-ok')).toBe('true')
-    expect(w.text()).toContain('Aguardando um segundo parecer')
+    expect(w.text()).toContain('Aguardando segundo parecer')
   })
   it('note < 20 chars: enviar desabilitado e API não chamada', async () => {
     const w = await open()
@@ -174,28 +239,38 @@ describe('Painel do GM — detalhe e parecer', () => {
     expect(api.decide).not.toHaveBeenCalled()
   })
   it('403 conflict-of-interest: mostra mensagem e ESCONDE o formulário (RF-2.5)', async () => {
-    api.decide.mockRejectedValueOnce(Object.assign(new Error('x'), { status: 403, code: 'conflict-of-interest' }))
+    api.decide.mockRejectedValueOnce(
+      Object.assign(new Error('x'), { status: 403, code: 'conflict-of-interest' }),
+    )
     const w = await open()
     await w.find('[data-testid="gm-decision-mantido"]').setValue(true)
     await w.find('[data-testid="gm-note"]').setValue('Justificativa com mais de vinte caracteres.')
-    await w.find('[data-testid="gm-submit"]').trigger('click'); await flushPromises()
+    await w.find('form.gm__form').trigger('submit')
+    await flushPromises()
     expect(w.find('[data-testid="gm-feedback"]').attributes('data-ok')).toBe('false')
     expect(w.text()).toContain('Você é parte deste caso')
     expect(w.find('[data-testid="gm-submit"]').exists()).toBe(false)
   })
   it('detalhe 403 conflict-of-interest esconde o formulário já na abertura', async () => {
-    api.getCaseDetail.mockRejectedValueOnce(Object.assign(new Error('x'), { status: 403, code: 'conflict-of-interest' }))
-    const w = mountPage(); await flushPromises()
-    await w.find('[data-testid="gm-open-11"]').trigger('click'); await flushPromises()
+    api.getCaseDetail.mockRejectedValueOnce(
+      Object.assign(new Error('x'), { status: 403, code: 'conflict-of-interest' }),
+    )
+    const w = mountPage()
+    await flushPromises()
+    await w.find('[data-testid="gm-open-11"]').trigger('click')
+    await flushPromises()
     expect(w.find('[data-testid="gm-submit"]').exists()).toBe(false)
     expect(w.find('[data-testid="gm-conflict"]').exists()).toBe(true)
   })
   it('erro 500 no parecer NUNCA vira sucesso', async () => {
-    api.decide.mockRejectedValueOnce(Object.assign(new Error('x'), { status: 500, code: 'request-failed' }))
+    api.decide.mockRejectedValueOnce(
+      Object.assign(new Error('x'), { status: 500, code: 'request-failed' }),
+    )
     const w = await open()
     await w.find('[data-testid="gm-decision-mantido"]').setValue(true)
     await w.find('[data-testid="gm-note"]').setValue('Justificativa com mais de vinte caracteres.')
-    await w.find('[data-testid="gm-submit"]').trigger('click'); await flushPromises()
+    await w.find('form.gm__form').trigger('submit')
+    await flushPromises()
     expect(w.find('[data-testid="gm-feedback"]').attributes('data-ok')).toBe('false')
   })
   it('divergência → mostra "escalado ao admin"', async () => {
@@ -203,7 +278,8 @@ describe('Painel do GM — detalhe e parecer', () => {
     const w = await open()
     await w.find('[data-testid="gm-decision-mantido"]').setValue(true)
     await w.find('[data-testid="gm-note"]').setValue('Justificativa com mais de vinte caracteres.')
-    await w.find('[data-testid="gm-submit"]').trigger('click'); await flushPromises()
+    await w.find('form.gm__form').trigger('submit')
+    await flushPromises()
     expect(w.text()).toContain('escalado ao admin')
   })
   it('caso já decidido (mantido/removido) não oferece formulário', async () => {
@@ -216,20 +292,35 @@ describe('Painel do GM — detalhe e parecer', () => {
 describe('Painel do GM — Meus pareceres e abas', () => {
   it('Meus pareceres lista decisão própria, final e divergência', async () => {
     api.getMine.mockResolvedValueOnce([
-      { case_id: 4, my_decision: 'mantido', coc_item: '1.6', note: 'n', created_at: '2026-12-10T00:00:00Z', final_status: 'removido', target_type: 'collection', target_id: 1, diverged: true },
+      {
+        case_id: 4,
+        my_decision: 'mantido',
+        coc_item: '1.6',
+        note: 'n',
+        created_at: '2026-12-10T00:00:00Z',
+        final_status: 'removido',
+        target_type: 'collection',
+        target_id: 1,
+        diverged: true,
+      },
     ])
-    const w = mountPage(); await flushPromises()
-    await w.find('[data-testid="gm-tab-mine"]').trigger('click'); await flushPromises()
+    const w = mountPage()
+    await flushPromises()
+    await w.find('[data-testid="gm-tab-mine"]').trigger('click')
+    await flushPromises()
     expect(w.find('[data-testid="gm-mine-4"]').text()).toContain('Divergiu')
   })
   it('aba Correções só aparece como link para /admin/correcoes (sem aba vazia)', async () => {
-    const w = mountPage(); await flushPromises()
+    const w = mountPage()
+    await flushPromises()
     const link = w.find('[data-testid="gm-tab-corrections"]')
     expect(link.exists()).toBe(true)
   })
   it('sem papel: nada de dados — mensagem de acesso negado e nenhuma chamada à API', async () => {
-    state.gm = false; state.admin = false
-    const w = mountPage(); await flushPromises()
+    state.gm = false
+    state.admin = false
+    const w = mountPage()
+    await flushPromises()
     expect(w.find('[data-testid="gm-denied"]').exists()).toBe(true)
     expect(api.getQueue).not.toHaveBeenCalled()
     await nextTick()
