@@ -23,6 +23,8 @@ export const ROLES_TTL_MS = 10 * 60_000
 const roles = ref<RoleView[]>([])
 const error = ref<string | null>(null)
 const fetchedAt = ref(0)
+/** Identidade (email) a quem pertencem os papéis em cache — troca de conta invalida (anti-vazamento). */
+let cachedFor: string | null = null
 let inflight: Promise<void> | null = null
 
 function apiBase(): string {
@@ -40,13 +42,31 @@ export function __resetCommunityRolesForTests(): void {
   roles.value = []
   error.value = null
   fetchedAt.value = 0
+  cachedFor = null
   inflight = null
 }
 
 export function useCommunityRoles() {
   const { user } = useFirebaseAuth()
 
+  const identity = (): string | null =>
+    ((user.value as null | { email?: string; uid?: string })?.uid ??
+      (user.value as null | { email?: string })?.email ??
+      null) as string | null
+
+  /** Papéis em cache só valem para o MESMO usuário; outro (ou nenhum) ⇒ zera (fail-closed). */
+  function guardIdentity(): void {
+    const id = identity()
+    if (cachedFor !== id) {
+      roles.value = []
+      error.value = null
+      fetchedAt.value = 0
+      cachedFor = id
+    }
+  }
+
   async function refresh(): Promise<void> {
+    guardIdentity()
     if (inflight) return inflight
     inflight = (async () => {
       const u = user.value as null | { getIdToken?: () => Promise<string> }
@@ -82,6 +102,7 @@ export function useCommunityRoles() {
 
   /** Usa o cache se ainda válido (< 10 min); senão revalida. */
   async function ensure(): Promise<void> {
+    guardIdentity()
     if (fetchedAt.value && Date.now() - fetchedAt.value < ROLES_TTL_MS) return
     await refresh()
   }
@@ -93,6 +114,7 @@ export function useCommunityRoles() {
   }
 
   function hasRole(role: CommunityRole): boolean {
+    guardIdentity()
     return roles.value.some((r) => r.role === role && r.status === 'active')
   }
 

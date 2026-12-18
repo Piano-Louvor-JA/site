@@ -106,6 +106,21 @@ describe('useCommunityRoles', () => {
     expect(r.hasRole('gm')).toBe(false)
   })
 
+  it('troca de conta invalida o cache: roles do usuário anterior NUNCA valem para o novo', async () => {
+    fetchMock
+      .mockResolvedValueOnce(me([{ role: 'gm', status: 'active', term_end: null }]))
+      .mockResolvedValueOnce(me([]))
+    const { useCommunityRoles } = await import('~/composables/useCommunityRoles')
+    const r = useCommunityRoles()
+    await r.ensure()
+    expect(r.hasRole('gm')).toBe(true)
+    userRef.value = { email: 'outro@t.com', getIdToken: vi.fn(async () => 'tok-2') }
+    const r2 = useCommunityRoles()
+    await r2.ensure()
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(r2.hasRole('gm')).toBe(false)
+  })
+
   it('onForbidden força revalidação ignorando o cache', async () => {
     fetchMock
       .mockResolvedValueOnce(me([{ role: 'gm', status: 'active', term_end: null }]))
