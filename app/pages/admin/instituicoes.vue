@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
+  const friendly = useFriendlyError()
   /**
    * Admin de Instituições — SPEC PG-019 §10 (M2).
    * Exibição por public_id/depth apenas (D8/RF-012); hierarquia renderizada
@@ -51,7 +53,7 @@
       institutions.value = res.data ?? []
       meta.value = res.meta ?? null
     } catch (e) {
-      error.value = e instanceof Error ? e.message : 'Erro ao carregar instituições.'
+      error.value = friendly(e, 'errors.generic')
     } finally {
       loading.value = false
     }
@@ -99,7 +101,7 @@
     try {
       tree.value = await api.getTree(publicId, 10)
     } catch (e) {
-      treeError.value = e instanceof Error ? e.message : 'Erro ao carregar a árvore.'
+      treeError.value = friendly(e, 'errors.generic')
     } finally {
       treeLoading.value = false
     }
@@ -140,7 +142,7 @@
       createOpen.value = false
       await load()
     } catch (e) {
-      createError.value = e instanceof Error ? e.message : 'Erro ao criar instituição.'
+      createError.value = friendly(e, 'errors.generic')
     } finally {
       creating.value = false
     }

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
+  const friendly = useFriendlyError()
   import { ref, computed } from 'vue'
   import { updatePassword, signInWithEmailAndPassword } from 'firebase/auth'
   import type { ActivityItem, GeoStats } from '~/types/dashboard'
@@ -86,7 +88,7 @@
       newPassword.value = ''
       confirmPassword.value = ''
     } catch (e) {
-      changePasswordError.value = (e as Error).message || 'Erro ao trocar senha'
+      changePasswordError.value = friendly(e, 'errors.generic')
     } finally {
       changingPassword.value = false
     }

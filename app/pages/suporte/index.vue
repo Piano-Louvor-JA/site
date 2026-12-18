@@ -1,9 +1,11 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
   import { ref } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { useTicketsApi } from '~/composables/useTicketsApi'
 
   const { t } = useI18n()
+  const friendly = useFriendlyError()
   const localePath = useLocalePath()
 
   useAppHead({
@@ -38,7 +40,7 @@
       })
       protocol.value = r.protocol
     } catch (e) {
-      error.value = e instanceof Error ? e.message : t('tickets.error.api')
+      error.value = friendly(e, 'tickets.error.api')
     } finally {
       sending.value = false
     }
