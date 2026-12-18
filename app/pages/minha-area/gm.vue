@@ -119,6 +119,12 @@
     }
   }
 
+  function closeCase() {
+    current.value = null
+    feedback.value = null
+    conflict.value = false
+  }
+
   async function submit() {
     if (!current.value || !canSubmit.value) return
     submitting.value = true
@@ -285,13 +291,7 @@
       </section>
 
       <section v-else-if="tab === 'queue' && current" class="gm__detail" data-testid="gm-detail">
-        <button
-          type="button"
-          @click="
-            current = null
-            feedback = null
-          "
-        >
+        <button type="button" @click="closeCase">
           {{ t('moderation.gm.back') }}
         </button>
 
