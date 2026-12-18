@@ -9,16 +9,12 @@ import { useFirebaseAuth } from './useFirebaseAuth'
 
 export type TargetType = 'collection' | 'music' | 'edit'
 export type Category = 'spam' | 'outro' | 'doutrina' | 'improprio' | 'copyright'
-export type Priority = 'grave' | 'tres' | 'leve'
+export type CasePriority = 'grave' | 'tres' | 'leve'
 export type CaseStatus =
-  | 'open'
-  | 'aguardando_segundo_parecer'
-  | 'escalado_admin'
-  | 'mantido'
-  | 'removido'
+  'open' | 'aguardando_segundo_parecer' | 'escalado_admin' | 'mantido' | 'removido'
 
 export const MIN_NOTE = 20
-export const MIN_REASON = 10
+export const MIN_MODERATION_REASON = 10
 export const MAX_BATCH = 50
 export const GRAVE_CATEGORIES: Category[] = ['doutrina', 'improprio', 'copyright']
 export const COC_ITEMS = [
@@ -39,7 +35,7 @@ export interface QueueItem {
   id: number
   target_type: TargetType
   target_id: number
-  priority: Priority
+  priority: CasePriority
   status: CaseStatus
   hidden: boolean
   opened_at: string
@@ -70,7 +66,7 @@ export interface CaseOpinion {
 export interface CaseDetail {
   id: number
   target: { type: TargetType; id: number; preview: Record<string, unknown> | null }
-  priority: Priority
+  priority: CasePriority
   status: CaseStatus
   hidden: boolean
   opened_at: string
@@ -91,7 +87,7 @@ export interface MineItem {
   target_id: number
   diverged: boolean
 }
-export interface AuditRow {
+export interface ModerationAuditRow {
   id: number
   created_at: string
   actor: string
@@ -205,12 +201,13 @@ export function useModerationApi() {
     if (input.items.length === 0 || input.items.length > MAX_BATCH) {
       throw new ModerationApiError(0, 'invalid-batch')
     }
-    if (input.reason.trim().length < MIN_REASON) throw new ModerationApiError(0, 'reason-too-short')
+    if (input.reason.trim().length < MIN_MODERATION_REASON)
+      throw new ModerationApiError(0, 'reason-too-short')
     return call('/v1/custom/admin/content/moderation-state', { method: 'POST', body: input })
   }
 
-  async function getAudit(): Promise<AuditRow[]> {
-    const r = await call<{ items?: AuditRow[] }>('/v1/custom/admin/content/audit')
+  async function getAudit(): Promise<ModerationAuditRow[]> {
+    const r = await call<{ items?: ModerationAuditRow[] }>('/v1/custom/admin/content/audit')
     return r.items ?? []
   }
 
@@ -223,7 +220,7 @@ export function useModerationApi() {
     category: Category
     reason?: string
   }): Promise<{ ok: boolean; duplicate?: boolean }> {
-    if (input.category === 'outro' && (input.reason ?? '').trim().length < MIN_REASON) {
+    if (input.category === 'outro' && (input.reason ?? '').trim().length < MIN_MODERATION_REASON) {
       throw new ModerationApiError(0, 'reason-too-short')
     }
     return call('/v1/custom/reports', { method: 'POST', body: input })

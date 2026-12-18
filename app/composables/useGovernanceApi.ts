@@ -7,7 +7,7 @@
 import { useFirebaseAuth } from './useFirebaseAuth'
 import { ModerationApiError } from './useModerationApi'
 
-export const MIN_REASON = 10
+export const MIN_GOVERNANCE_REASON = 10
 export const MIN_APPEAL = 10
 
 export interface StrikeItem {
@@ -96,7 +96,8 @@ export function useGovernanceApi() {
     action: RoleAction
     reason: string
   }): Promise<{ ok: boolean }> {
-    if (input.reason.trim().length < MIN_REASON) throw new ModerationApiError(0, 'reason-too-short')
+    if (input.reason.trim().length < MIN_GOVERNANCE_REASON)
+      throw new ModerationApiError(0, 'reason-too-short')
     return call('/v1/custom/governance/roles', { method: 'POST', body: input })
   }
 

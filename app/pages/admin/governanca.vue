@@ -8,7 +8,7 @@
    */
   import { computed, onMounted, ref } from 'vue'
   import {
-    MIN_REASON,
+    MIN_GOVERNANCE_REASON,
     useGovernanceApi,
     type GmSeat,
     type GovernanceOverview,
@@ -43,7 +43,7 @@
     const gms = overview.value?.gms.filter((g) => g.status !== 'revoked') ?? []
     return Array.from({ length: max.value }, (_, i) => gms[i] ?? null)
   })
-  const reasonOk = computed(() => reason.value.trim().length >= MIN_REASON)
+  const reasonOk = computed(() => reason.value.trim().length >= MIN_GOVERNANCE_REASON)
   // R1: aviso diagnóstico — acesso admin do site SEM papel admin na comunidade
   const incoherent = computed(() => !roles.isAdmin.value)
 

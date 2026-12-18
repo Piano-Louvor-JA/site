@@ -6,7 +6,7 @@
    */
   import { computed, ref } from 'vue'
   import {
-    MIN_REASON,
+    MIN_MODERATION_REASON,
     useModerationApi,
     type Category,
     type TargetType,
@@ -26,7 +26,8 @@
 
   const needsReason = computed(() => category.value === 'outro')
   const canSend = computed(
-    () => !sending.value && (!needsReason.value || reason.value.trim().length >= MIN_REASON),
+    () =>
+      !sending.value && (!needsReason.value || reason.value.trim().length >= MIN_MODERATION_REASON),
   )
 
   function errText(e: unknown): string {

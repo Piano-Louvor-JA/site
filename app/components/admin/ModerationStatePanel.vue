@@ -10,9 +10,9 @@
   import { usePianoApi } from '~/composables/usePianoApi'
   import {
     MAX_BATCH,
-    MIN_REASON,
+    MIN_MODERATION_REASON,
     useModerationApi,
-    type AuditRow,
+    type ModerationAuditRow,
   } from '~/composables/useModerationApi'
   import { useCommunityRoles } from '~/composables/useCommunityRoles'
 
@@ -40,13 +40,13 @@
   const reason = ref('')
   const submitting = ref(false)
   const feedback = ref<null | { ok: boolean; text: string }>(null)
-  const audit = ref<AuditRow[]>([])
+  const audit = ref<ModerationAuditRow[]>([])
 
   const key = (r: Pick<Row, 'kind' | 'id'>) => `${r.kind}-${r.id}`
   const isAdmin = computed(() => roles.isAdmin.value)
   const selectedRows = computed(() => rows.value.filter((r) => selected.value.has(key(r))))
   const overBatch = computed(() => selectedRows.value.length > MAX_BATCH)
-  const reasonOk = computed(() => reason.value.trim().length >= MIN_REASON)
+  const reasonOk = computed(() => reason.value.trim().length >= MIN_MODERATION_REASON)
   const canConfirm = computed(
     () =>
       isAdmin.value &&
@@ -168,7 +168,7 @@
   async function exportCsv() {
     try {
       const csv = await mod.exportAuditCsv()
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
+      const blob = new globalThis.Blob([csv], { type: 'text/csv;charset=utf-8' })
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url

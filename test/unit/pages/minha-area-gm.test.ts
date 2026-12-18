@@ -52,7 +52,7 @@ const realI18n = createI18n({ legacy: false, locale: 'pt', messages: { pt: ptJso
 vi.stubGlobal('useI18n', () => realI18n.global)
 
 import GmPage from '~/pages/minha-area/gm.vue'
-import guard from '~/middleware/community-role.client'
+import guard from '~/middleware/community-role'
 
 const queue = {
   items: [
