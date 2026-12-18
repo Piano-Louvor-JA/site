@@ -175,7 +175,7 @@ describe('S2 /perfil (AC10, AC12)', () => {
 
 describe('S3 /minha-area (AC6)', () => {
   it('tester vê card de builds+relato; developer vê repos; comum vê boas-vindas', async () => {
-    const { default: AreaPage } = await import('~/pages/minha-area.vue')
+    const { default: AreaPage } = await import('~/pages/minha-area/index.vue')
 
     getMeMock.mockResolvedValueOnce({ roles: ['tester'], status: 'aprovado' })
     let w = await mountPage(AreaPage)
@@ -200,7 +200,7 @@ describe('saída da área de membro', () => {
   it('Sair encerra a sessão e retorna ao login de membro', async () => {
     getMeMock.mockResolvedValueOnce({ roles: [], status: 'aprovado' })
     userRef.value = { email: 'member@example.test' }
-    const { default: AreaPage } = await import('~/pages/minha-area.vue')
+    const { default: AreaPage } = await import('~/pages/minha-area/index.vue')
     const wrapper = await mountPage(AreaPage)
     await flushPromises()
     await wrapper.find('[data-testid="member-area-logout-link"]').trigger('click')
@@ -212,7 +212,7 @@ describe('S4 não-indexação (AC12)', () => {
   it('/login, /perfil e /minha-area declaram robots noindex no useHead', async () => {
     const { default: LoginPage } = await import('~/pages/login.vue')
     const { default: PerfilPage } = await import('~/pages/perfil.vue')
-    const { default: AreaPage } = await import('~/pages/minha-area.vue')
+    const { default: AreaPage } = await import('~/pages/minha-area/index.vue')
     getMeMock.mockResolvedValue({ roles: [], status: 'aprovado' })
 
     await mountPage(LoginPage)
