@@ -35,6 +35,8 @@ describe('useCommunityRoles', () => {
     const [url, opts] = fetchMock.mock.calls[0]
     expect(url).toContain('/v1/custom/auth/me')
     expect(opts.headers.Authorization).toBe('Bearer tok-1')
+    // community_roles vive no tenant 'piano' (SPEC F5 §4); 'pianolouvorja' devolveria roles vazios
+    expect(opts.headers['X-Tenant']).toBe('piano')
     expect(r.hasRole('gm')).toBe(true)
     expect(r.hasRole('admin')).toBe(false)
     expect(r.isModerator.value).toBe(true)

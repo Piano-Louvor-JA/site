@@ -7,6 +7,9 @@
  */
 import { useFirebaseAuth } from './useFirebaseAuth'
 
+/** community_roles e a moderação vivem no tenant `piano` (SPEC F5 §4); `pianolouvorja` é só do roster/membros. */
+export const COMMUNITY_TENANT = 'piano'
+
 export type TargetType = 'collection' | 'music' | 'edit'
 export type Category = 'spam' | 'outro' | 'doutrina' | 'improprio' | 'copyright'
 export type CasePriority = 'grave' | 'tres' | 'leve'
@@ -148,7 +151,7 @@ export function useModerationApi() {
     const token = await bearer()
     const headers: Record<string, string> = {
       Authorization: `Bearer ${token}`,
-      'X-Tenant': 'pianolouvorja',
+      'X-Tenant': COMMUNITY_TENANT,
     }
     const init: Record<string, unknown> = { method: opts.method ?? 'GET', headers }
     if (opts.body !== undefined) {

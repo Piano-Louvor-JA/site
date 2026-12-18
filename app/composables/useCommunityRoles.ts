@@ -9,6 +9,7 @@
  */
 import { computed, ref } from 'vue'
 import { useFirebaseAuth } from './useFirebaseAuth'
+import { COMMUNITY_TENANT } from './useModerationApi'
 
 export type CommunityRole = 'admin' | 'gm'
 export interface RoleView {
@@ -62,7 +63,7 @@ export function useCommunityRoles() {
           opts?: Record<string, unknown>,
         ) => Promise<R>
         const me = await doFetch<{ roles?: RoleView[] }>(`${apiBase()}/v1/custom/auth/me`, {
-          headers: { Authorization: `Bearer ${token}`, 'X-Tenant': 'pianolouvorja' },
+          headers: { Authorization: `Bearer ${token}`, 'X-Tenant': COMMUNITY_TENANT },
         })
         roles.value = Array.isArray(me?.roles) ? me.roles : []
         error.value = null

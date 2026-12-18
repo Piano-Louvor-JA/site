@@ -35,7 +35,7 @@ describe('useModerationApi', () => {
     expect(url).toContain('cursor=abc')
     expect(url).toContain('limit=25')
     expect(opts.headers.Authorization).toBe('Bearer tok-9')
-    expect(opts.headers['X-Tenant']).toBe('pianolouvorja')
+    expect(opts.headers['X-Tenant']).toBe('piano')
   })
 
   it('decide propaga decision + note + coc_item no corpo', async () => {

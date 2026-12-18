@@ -5,7 +5,7 @@
  * como "indisponível", nunca como sucesso. Erro da API nunca vira sucesso.
  */
 import { useFirebaseAuth } from './useFirebaseAuth'
-import { ModerationApiError } from './useModerationApi'
+import { COMMUNITY_TENANT, ModerationApiError } from './useModerationApi'
 
 export const MIN_GOVERNANCE_REASON = 10
 export const MIN_APPEAL = 10
@@ -60,7 +60,7 @@ export function useGovernanceApi() {
     }
     const headers: Record<string, string> = {
       Authorization: `Bearer ${await u.getIdToken()}`,
-      'X-Tenant': 'pianolouvorja',
+      'X-Tenant': COMMUNITY_TENANT,
     }
     const init: Record<string, unknown> = { method: opts.method ?? 'GET', headers }
     if (opts.body !== undefined) {
