@@ -99,6 +99,16 @@
         {{ $t('comunidade.error') }}
       </div>
 
+      <div
+        v-else-if="anyPending"
+        data-testid="comunidade-loading"
+        class="comunidade__loading"
+        style="min-height: 400px"
+        aria-live="polite"
+      >
+        <span class="sr-only">{{ $t('comunidade.loading') }}</span>
+      </div>
+
       <template v-else>
         <div
           v-for="section in sections"
