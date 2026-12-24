@@ -2,12 +2,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 /**
  * Fatia C — proxy /api/admin/correcoes/* (SPEC editor-catalogo RF-9/RF-11).
- * Gate: sessão Firebase + GM (requireAuthContext) no site; a API revalida is_gm.
+ * Gate: papel de comunidade (gm|admin ATIVO em community_roles) lido de GET /auth/me com o
+ * Bearer do próprio usuário — NÃO depende do Firestore. A API revalida isConcilioMember.
  * O Bearer do próprio GM é repassado (decided_by = GM real, nunca token de serviço).
  */
 
 const state = vi.hoisted(() => ({
-  gate: vi.fn(),
+  me: vi.fn(),
   fetch: vi.fn(),
   header: 'Bearer firebase-id-token',
   body: {} as Record<string, unknown>,
@@ -26,8 +27,11 @@ vi.stubGlobal('getRouterParam', (_e: unknown, n: string) => state.params[n])
 vi.stubGlobal('useRuntimeConfig', () => ({
   public: { pianoApiBase: 'https://api.test/' },
 }))
-vi.stubGlobal('$fetch', state.fetch)
-vi.mock('@@/server/utils/auth', () => ({ requireAuthContext: state.gate }))
+// $fetch único: /auth/me → state.me; demais rotas → state.fetch (assert nas chamadas de negócio).
+vi.stubGlobal('$fetch', (url: string, opts?: Record<string, unknown>) =>
+  String(url).endsWith('/v1/custom/auth/me') ? state.me(url, opts) : state.fetch(url, opts),
+)
+const ROLE = (role: string, status = 'active') => ({ role, status, term_end: null })
 
 import {
   decideCorrecao,
@@ -47,23 +51,74 @@ beforeEach(() => {
   state.body = {}
   state.query = {}
   state.params = { id: '7' }
-  state.gate.mockResolvedValue({ uid: 'u1', email: 'gm@x.org', member: { gm: true } })
+  // padrão: GM ativo só em community_roles (sem Firestore envolvido)
+  state.me.mockResolvedValue({ roles: [ROLE('gm')], user: { id_user: 1 } })
 })
 
-describe('gate (RF-11 fail-closed)', () => {
-  it('403 sem role: gate nega e a API nunca é chamada (lista, detalhe e decisão)', async () => {
-    state.gate.mockRejectedValue(Object.assign(new Error('Forbidden'), { statusCode: 403 }))
+describe('gate (RF-11 fail-closed) — papel de comunidade via /auth/me', () => {
+  const all = async () => {
     state.body = { decision: 'approved' }
-    await expect(listHandler(event)).rejects.toMatchObject({ statusCode: 403 })
-    await expect(detailHandler(event)).rejects.toMatchObject({ statusCode: 403 })
-    await expect(decideHandler(event)).rejects.toMatchObject({ statusCode: 403 })
+    return [() => listHandler(event), () => detailHandler(event), () => decideHandler(event)]
+  }
+
+  it('GM só em community_roles (sem Firestore): lista, detalhe e decisão passam; /me recebe Bearer + X-Tenant', async () => {
+    state.fetch
+      .mockResolvedValueOnce({ edits: [] })
+      .mockResolvedValueOnce({ id: 7, official: [], proposed: [] })
+      .mockResolvedValueOnce({ history: [] })
+      .mockResolvedValueOnce({ ok: true })
+    state.body = { decision: 'approved' }
+    await listHandler(event)
+    await detailHandler(event)
+    await expect(decideHandler(event)).resolves.toEqual({ ok: true })
+    const [url, opts] = state.me.mock.calls[0]!
+    expect(url).toBe('https://api.test/v1/custom/auth/me')
+    expect(opts.headers.Authorization).toBe('Bearer firebase-id-token')
+    expect(opts.headers['X-Tenant']).toBe('piano')
+  })
+
+  it('admin ativo também passa', async () => {
+    state.me.mockResolvedValue({ roles: [ROLE('admin')] })
+    state.fetch.mockResolvedValue({ edits: [] })
+    await expect(listHandler(event)).resolves.toMatchObject({ count: 0 })
+  })
+
+  it.each([
+    ['usuário comum (sem papéis)', { roles: [] }],
+    ['papel pausado', { roles: [ROLE('gm', 'paused')] }],
+    ['papel revogado', { roles: [ROLE('admin', 'revoked')] }],
+    ['resposta sem roles', {}],
+  ])(
+    '403 para %s em lista, detalhe e decisão — a API de negócio nunca é chamada',
+    async (_n, me) => {
+      state.me.mockResolvedValue(me)
+      for (const run of await all()) await expect(run()).rejects.toMatchObject({ statusCode: 403 })
+      expect(state.fetch).not.toHaveBeenCalled()
+    },
+  )
+
+  it('sem token → 401 e nada é chamado', async () => {
+    state.header = ''
+    for (const run of await all()) await expect(run()).rejects.toMatchObject({ statusCode: 401 })
+    expect(state.me).not.toHaveBeenCalled()
     expect(state.fetch).not.toHaveBeenCalled()
   })
 
-  it('401 sem token propaga e não chama a API', async () => {
-    state.gate.mockRejectedValue(Object.assign(new Error('Unauthorized'), { statusCode: 401 }))
-    await expect(listHandler(event)).rejects.toMatchObject({ statusCode: 401 })
+  it('token inválido (401 da API em /me) chega como 401, não 502', async () => {
+    state.me.mockRejectedValue({ status: 401, data: { error: 'unauthorized' } })
+    for (const run of await all()) await expect(run()).rejects.toMatchObject({ statusCode: 401 })
     expect(state.fetch).not.toHaveBeenCalled()
+  })
+
+  it('API fora do ar na checagem de papel → 502 explícito (nunca acesso nem lista vazia)', async () => {
+    state.me.mockRejectedValue(new Error('ECONNREFUSED'))
+    for (const run of await all()) await expect(run()).rejects.toMatchObject({ statusCode: 502 })
+    expect(state.fetch).not.toHaveBeenCalled()
+  })
+
+  it('401 da API de negócio (token expirado entre /me e a chamada) preserva 401', async () => {
+    state.fetch.mockRejectedValue({ status: 401, data: { error: 'unauthorized' } })
+    await expect(listHandler(event)).rejects.toMatchObject({ statusCode: 401 })
   })
 })
 

@@ -5,6 +5,9 @@
  * Identidade: repassa o Bearer (Firebase ID token) do PRÓPRIO GM; a API mapeia
  * para custom_users (firebaseAuth) e grava `decided_by` = GM real. Nunca usa
  * token de serviço. A API revalida is_gm / self-decision (fail-closed).
+ * Autoridade = API (`community_roles` via GET /auth/me), NÃO o Firestore: o GM nomeado
+ * pela governança (F5 grantRole) só existe no banco da API. `/edits/:id/public` e
+ * `/history` são públicos na API, por isso o site exige gm|admin ATIVO antes do detalhe.
  * Falha da API NUNCA vira sucesso: 4xx de negócio preservado, resto → 502.
  */
 
@@ -46,7 +49,7 @@ function toHttpError(err: unknown) {
   const e = err as { status?: number; statusCode?: number; data?: { error?: string } }
   const status = e?.status ?? e?.statusCode ?? 0
   // Erros de negócio da API são preservados; todo o resto é falha do upstream.
-  if ([400, 403, 404, 409, 422, 429].includes(status)) {
+  if ([400, 401, 403, 404, 409, 422, 429].includes(status)) {
     return httpError(status, e?.data?.error ?? 'Erro da API')
   }
   return httpError(502, 'API de correções indisponível')
@@ -68,6 +71,29 @@ async function call<T>(
   } catch (err) {
     throw toHttpError(err)
   }
+}
+
+const COMMUNITY_TENANT = 'piano'
+
+/**
+ * Gate fail-closed: papel `gm`|`admin` com status `active` em /auth/me (community_roles).
+ * Sem token → 401; token inválido (401 da API) → 401; sem papel ativo → 403;
+ * API fora do ar/resposta inesperada → 502 (nunca concede, nunca devolve vazio).
+ */
+export async function requireCommunityStaff(bearer: string, base: string): Promise<void> {
+  if (!bearer) throw httpError(401, 'Token ausente')
+  let me: { roles?: Array<{ role?: string; status?: string }> }
+  try {
+    me = await $fetch(`${base}/v1/custom/auth/me`, {
+      headers: { Authorization: `Bearer ${bearer}`, 'X-Tenant': COMMUNITY_TENANT },
+    })
+  } catch (err) {
+    throw toHttpError(err)
+  }
+  const ok =
+    Array.isArray(me?.roles) &&
+    me.roles.some((r) => (r.role === 'gm' || r.role === 'admin') && r.status === 'active')
+  if (!ok) throw httpError(403, 'Acesso restrito a GM ou admin')
 }
 
 export function bearerOf(event: Parameters<typeof getHeader>[0]): string {

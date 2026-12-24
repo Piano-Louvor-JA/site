@@ -57,6 +57,13 @@ describe('/admin/correcoes', () => {
     vi.clearAllMocks()
   })
 
+  it('usa o guard de papel de comunidade e o layout default (GM sem Firestore abre a página)', async () => {
+    const meta = vi.fn()
+    vi.stubGlobal('definePageMeta', meta)
+    await mountPage()
+    expect(meta).toHaveBeenCalledWith({ layout: 'default', middleware: 'community-role' })
+  })
+
   it('lista com contador, idade da mais antiga e sinal de concorrentes; envia Bearer', async () => {
     const w = await mountPage()
     expect(w.get('[data-testid="correcoes-count"]').attributes('data-count')).toBe('3')

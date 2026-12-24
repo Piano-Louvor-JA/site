@@ -3,13 +3,14 @@
    * /admin/correcoes — fila do Concílio (SPEC editor-catalogo RF-9/RF-11).
    * Lista `published` (mais antigas primeiro), detalhe com diff por estrofe + Δ tempo,
    * Aprovar (com confirmação) / Rejeitar (motivo público >= 10). Autorização é
-   * server-side (GM no handler Nitro + API); o client só envia o token Firebase.
+   * da API (community_roles: gm|admin ativo, checado no handler Nitro via /auth/me + 403 da
+   * API); o guard `community-role` é só conforto. O client só envia o token Firebase.
    * Falha da API NUNCA vira sucesso nem lista vazia.
    */
   import { computed, onMounted, ref } from 'vue'
   import { diffStanzas, type Stanza } from '~/utils/lyric-edit-diff'
 
-  definePageMeta({ layout: 'admin', middleware: 'auth' })
+  definePageMeta({ layout: 'default', middleware: 'community-role' })
 
   const { t } = useI18n()
   useHead({ title: () => `${t('admin.correcoes.title')} · Piano Louvor JA` })
