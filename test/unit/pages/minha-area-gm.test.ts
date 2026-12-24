@@ -50,6 +50,10 @@ vi.stubGlobal('definePageMeta', vi.fn())
 vi.stubGlobal('useHead', vi.fn())
 vi.stubGlobal('navigateTo', nav)
 vi.stubGlobal('defineNuxtRouteMiddleware', (fn: unknown) => fn)
+vi.stubGlobal('useFirebaseAuth', () => ({
+  user: { value: { uid: 'u1' } },
+  loading: { value: false },
+}))
 
 import { createI18n } from 'vue-i18n'
 import ptJson from '../../../i18n/pt-BR.json'

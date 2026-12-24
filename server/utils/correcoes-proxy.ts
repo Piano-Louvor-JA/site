@@ -5,7 +5,7 @@
  * Identidade: repassa o Bearer (Firebase ID token) do PRÓPRIO GM; a API mapeia
  * para custom_users (firebaseAuth) e grava `decided_by` = GM real. Nunca usa
  * token de serviço. A API revalida is_gm / self-decision (fail-closed).
- * Autoridade = API (`community_roles` via GET /auth/me), NÃO o Firestore: o GM nomeado
+ * Autoridade = API (`community_roles`, sondada por GET /edits?status=published), NÃO o Firestore: o GM nomeado
  * pela governança (F5 grantRole) só existe no banco da API. `/edits/:id/public` e
  * `/history` são públicos na API, por isso o site exige gm|admin ATIVO antes do detalhe.
  * Falha da API NUNCA vira sucesso: 4xx de negócio preservado, resto → 502.

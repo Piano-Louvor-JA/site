@@ -13,6 +13,10 @@ vi.mock('~/composables/useCommunityRoles', () => ({
   }),
 }))
 vi.stubGlobal('defineNuxtRouteMiddleware', <T>(h: T) => h)
+vi.stubGlobal('useFirebaseAuth', () => ({
+  user: { value: { uid: 'u1' } },
+  loading: { value: false },
+}))
 const navigateTo = vi.fn((x: unknown) => x)
 vi.stubGlobal('navigateTo', navigateTo)
 
