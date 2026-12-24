@@ -2,13 +2,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 /**
  * Fatia C — proxy /api/admin/correcoes/* (SPEC editor-catalogo RF-9/RF-11).
- * Gate: papel de comunidade (gm|admin ATIVO em community_roles) lido de GET /auth/me com o
- * Bearer do próprio usuário — NÃO depende do Firestore. A API revalida isConcilioMember.
+ * Gate: papel de comunidade (gm|admin ATIVO em community_roles) provado pela API com o Bearer
+ * do próprio usuário (sonda GET /edits = isConcilioMember) — NÃO depende do Firestore.
+ * (/auth/me não serve: só lê custom_sessions e devolve 401 a ID token Firebase.)
  * O Bearer do próprio GM é repassado (decided_by = GM real, nunca token de serviço).
  */
 
 const state = vi.hoisted(() => ({
-  me: vi.fn(),
   fetch: vi.fn(),
   header: 'Bearer firebase-id-token',
   body: {} as Record<string, unknown>,
@@ -27,11 +27,7 @@ vi.stubGlobal('getRouterParam', (_e: unknown, n: string) => state.params[n])
 vi.stubGlobal('useRuntimeConfig', () => ({
   public: { pianoApiBase: 'https://api.test/' },
 }))
-// $fetch único: /auth/me → state.me; demais rotas → state.fetch (assert nas chamadas de negócio).
-vi.stubGlobal('$fetch', (url: string, opts?: Record<string, unknown>) =>
-  String(url).endsWith('/v1/custom/auth/me') ? state.me(url, opts) : state.fetch(url, opts),
-)
-const ROLE = (role: string, status = 'active') => ({ role, status, term_end: null })
+vi.stubGlobal('$fetch', state.fetch)
 
 import {
   decideCorrecao,
@@ -51,74 +47,86 @@ beforeEach(() => {
   state.body = {}
   state.query = {}
   state.params = { id: '7' }
-  // padrão: GM ativo só em community_roles (sem Firestore envolvido)
-  state.me.mockResolvedValue({ roles: [ROLE('gm')], user: { id_user: 1 } })
+  state.fetch.mockReset()
 })
 
-describe('gate (RF-11 fail-closed) — papel de comunidade via /auth/me', () => {
-  const all = async () => {
+const PROBE = 'https://api.test/v1/custom/edits?status=published'
+const urls = () => state.fetch.mock.calls.map((c) => c[0])
+
+describe('gate (RF-11 fail-closed) — papel de comunidade provado pela API', () => {
+  const handlers = () => {
     state.body = { decision: 'approved' }
-    return [() => listHandler(event), () => detailHandler(event), () => decideHandler(event)]
+    return [() => detailHandler(event), () => decideHandler(event)]
   }
 
-  it('GM só em community_roles (sem Firestore): lista, detalhe e decisão passam; /me recebe Bearer + X-Tenant', async () => {
-    state.fetch
-      .mockResolvedValueOnce({ edits: [] })
-      .mockResolvedValueOnce({ id: 7, official: [], proposed: [] })
-      .mockResolvedValueOnce({ history: [] })
-      .mockResolvedValueOnce({ ok: true })
-    state.body = { decision: 'approved' }
+  it('GM só em community_roles (sem Firestore): a lista passa; a chamada leva Bearer + X-Tenant', async () => {
+    state.fetch.mockResolvedValue({ edits: [] })
     await listHandler(event)
-    await detailHandler(event)
-    await expect(decideHandler(event)).resolves.toEqual({ ok: true })
-    const [url, opts] = state.me.mock.calls[0]!
-    expect(url).toBe('https://api.test/v1/custom/auth/me')
+    const [url, opts] = state.fetch.mock.calls[0]!
+    expect(url).toBe(PROBE)
     expect(opts.headers.Authorization).toBe('Bearer firebase-id-token')
     expect(opts.headers['X-Tenant']).toBe('piano')
   })
 
-  it('admin ativo também passa', async () => {
-    state.me.mockResolvedValue({ roles: [ROLE('admin')] })
-    state.fetch.mockResolvedValue({ edits: [] })
-    await expect(listHandler(event)).resolves.toMatchObject({ count: 0 })
+  it('detalhe: sonda de papel ANTES de ler /public e /history (públicos na API)', async () => {
+    state.fetch
+      .mockResolvedValueOnce({ edits: [] })
+      .mockResolvedValueOnce({ id: 7, official: [], proposed: [] })
+      .mockResolvedValueOnce({ history: [] })
+    await detailHandler(event)
+    expect(urls()).toEqual([
+      PROBE,
+      'https://api.test/v1/custom/edits/7/public',
+      'https://api.test/v1/custom/edits/7/history',
+    ])
+  })
+
+  it('decisão: sonda de papel antes do POST /decide', async () => {
+    state.body = { decision: 'approved' }
+    state.fetch.mockResolvedValueOnce({ edits: [] }).mockResolvedValueOnce({ ok: true })
+    await expect(decideHandler(event)).resolves.toEqual({ ok: true })
+    expect(urls()).toEqual([PROBE, 'https://api.test/v1/custom/edits/7/decide'])
   })
 
   it.each([
-    ['usuário comum (sem papéis)', { roles: [] }],
-    ['papel pausado', { roles: [ROLE('gm', 'paused')] }],
-    ['papel revogado', { roles: [ROLE('admin', 'revoked')] }],
-    ['resposta sem roles', {}],
+    [
+      'usuário comum / papel pausado / revogado (403 da API)',
+      { status: 403, data: { error: 'concilio membership required' } },
+    ],
   ])(
-    '403 para %s em lista, detalhe e decisão — a API de negócio nunca é chamada',
-    async (_n, me) => {
-      state.me.mockResolvedValue(me)
-      for (const run of await all()) await expect(run()).rejects.toMatchObject({ statusCode: 403 })
-      expect(state.fetch).not.toHaveBeenCalled()
+    '403 para %s: lista, detalhe e decisão negados; nenhuma leitura pública é feita',
+    async (_n, err) => {
+      state.fetch.mockRejectedValue(err)
+      await expect(listHandler(event)).rejects.toMatchObject({ statusCode: 403 })
+      for (const run of handlers()) await expect(run()).rejects.toMatchObject({ statusCode: 403 })
+      // detalhe e decisão pararam na sonda: só ela foi chamada (1 por handler + 1 da lista)
+      expect(urls().every((u) => u === PROBE)).toBe(true)
+      expect(urls()).toHaveLength(3)
     },
   )
 
   it('sem token → 401 e nada é chamado', async () => {
     state.header = ''
-    for (const run of await all()) await expect(run()).rejects.toMatchObject({ statusCode: 401 })
-    expect(state.me).not.toHaveBeenCalled()
-    expect(state.fetch).not.toHaveBeenCalled()
-  })
-
-  it('token inválido (401 da API em /me) chega como 401, não 502', async () => {
-    state.me.mockRejectedValue({ status: 401, data: { error: 'unauthorized' } })
-    for (const run of await all()) await expect(run()).rejects.toMatchObject({ statusCode: 401 })
-    expect(state.fetch).not.toHaveBeenCalled()
-  })
-
-  it('API fora do ar na checagem de papel → 502 explícito (nunca acesso nem lista vazia)', async () => {
-    state.me.mockRejectedValue(new Error('ECONNREFUSED'))
-    for (const run of await all()) await expect(run()).rejects.toMatchObject({ statusCode: 502 })
-    expect(state.fetch).not.toHaveBeenCalled()
-  })
-
-  it('401 da API de negócio (token expirado entre /me e a chamada) preserva 401', async () => {
-    state.fetch.mockRejectedValue({ status: 401, data: { error: 'unauthorized' } })
     await expect(listHandler(event)).rejects.toMatchObject({ statusCode: 401 })
+    for (const run of handlers()) await expect(run()).rejects.toMatchObject({ statusCode: 401 })
+    expect(state.fetch).not.toHaveBeenCalled()
+  })
+
+  it('token inválido (401 da API) chega como 401, não 502', async () => {
+    state.fetch.mockRejectedValue({ status: 401, data: { error: 'Não autenticado' } })
+    await expect(listHandler(event)).rejects.toMatchObject({ statusCode: 401 })
+    for (const run of handlers()) await expect(run()).rejects.toMatchObject({ statusCode: 401 })
+  })
+
+  it('API fora do ar na sonda → 502 explícito (nunca acesso, nunca lista vazia)', async () => {
+    state.fetch.mockRejectedValue(new Error('ECONNREFUSED'))
+    for (const run of handlers()) await expect(run()).rejects.toMatchObject({ statusCode: 502 })
+    expect(urls().every((u) => u === PROBE)).toBe(true)
+  })
+
+  it('sonda com 200 fora do contrato (sem edits[]) → 502, não concede', async () => {
+    state.fetch.mockResolvedValue({})
+    for (const run of handlers()) await expect(run()).rejects.toMatchObject({ statusCode: 502 })
   })
 })
 
@@ -176,10 +184,12 @@ describe('lista (RF-9)', () => {
 describe('detalhe', () => {
   it('combina /public e /history do mesmo id', async () => {
     state.fetch
+      .mockResolvedValueOnce({ edits: [] })
       .mockResolvedValueOnce({ id: 7, official: [], proposed: [] })
       .mockResolvedValueOnce({ history: [{ status: 'approved' }] })
     const res = await detailHandler(event)
     expect(state.fetch.mock.calls.map((c) => c[0])).toEqual([
+      PROBE,
       'https://api.test/v1/custom/edits/7/public',
       'https://api.test/v1/custom/edits/7/history',
     ])
@@ -204,9 +214,9 @@ describe('detalhe', () => {
 describe('decisão (aprovar/rejeitar)', () => {
   it('aprovar propaga decision + othersReason e devolve ok', async () => {
     state.body = { decision: 'approved', othersReason: 'Outra equivalente foi escolhida' }
-    state.fetch.mockResolvedValue({ ok: true })
+    state.fetch.mockResolvedValueOnce({ edits: [] }).mockResolvedValueOnce({ ok: true })
     const res = await decideHandler(event)
-    const [url, opts] = state.fetch.mock.calls[0]!
+    const [url, opts] = state.fetch.mock.calls[1]!
     expect(url).toBe('https://api.test/v1/custom/edits/7/decide')
     expect(opts.method).toBe('POST')
     expect(opts.headers.Authorization).toBe('Bearer firebase-id-token')
@@ -219,9 +229,9 @@ describe('decisão (aprovar/rejeitar)', () => {
 
   it('rejeitar propaga o motivo público', async () => {
     state.body = { decision: 'rejected', reason: 'Tempo da estrofe 3 está errado' }
-    state.fetch.mockResolvedValue({ ok: true })
+    state.fetch.mockResolvedValueOnce({ edits: [] }).mockResolvedValueOnce({ ok: true })
     await decideHandler(event)
-    expect(state.fetch.mock.calls[0]![1].body).toEqual({
+    expect(state.fetch.mock.calls[1]![1].body).toEqual({
       decision: 'rejected',
       reason: 'Tempo da estrofe 3 está errado',
     })
@@ -243,24 +253,27 @@ describe('decisão (aprovar/rejeitar)', () => {
 
   it('erro da API NÃO vira sucesso: 403 self-decision, 404, 422 preservados; 5xx → 502', async () => {
     state.body = { decision: 'approved' }
-    state.fetch.mockRejectedValueOnce({ status: 403, data: { error: 'self-decision' } })
+    // sonda de papel passa; a decisão é que falha
+    const failDecide = (err: unknown) =>
+      state.fetch.mockResolvedValueOnce({ edits: [] }).mockRejectedValueOnce(err)
+    failDecide({ status: 403, data: { error: 'self-decision' } })
     await expect(decideHandler(event)).rejects.toMatchObject({
       statusCode: 403,
       statusMessage: 'self-decision',
     })
-    state.fetch.mockRejectedValueOnce({ status: 404, data: { error: 'edit not found' } })
+    failDecide({ status: 404, data: { error: 'edit not found' } })
     await expect(decideHandler(event)).rejects.toMatchObject({ statusCode: 404 })
-    state.fetch.mockRejectedValueOnce({ status: 422, data: { error: 'reason too short' } })
+    failDecide({ status: 422, data: { error: 'reason too short' } })
     await expect(decideHandler(event)).rejects.toMatchObject({ statusCode: 422 })
-    state.fetch.mockRejectedValueOnce({ status: 500, data: { error: 'internal error' } })
+    failDecide({ status: 500, data: { error: 'internal error' } })
     await expect(decideHandler(event)).rejects.toMatchObject({ statusCode: 502 })
-    state.fetch.mockRejectedValueOnce(new Error('ECONNREFUSED'))
+    failDecide(new Error('ECONNREFUSED'))
     await expect(decideHandler(event)).rejects.toMatchObject({ statusCode: 502 })
   })
 
   it('resposta 200 sem ok:true da API → 502 (nunca ok:true silencioso)', async () => {
     state.body = { decision: 'approved' }
-    state.fetch.mockResolvedValue({})
+    state.fetch.mockResolvedValueOnce({ edits: [] }).mockResolvedValueOnce({})
     await expect(decideHandler(event)).rejects.toMatchObject({ statusCode: 502 })
   })
 })

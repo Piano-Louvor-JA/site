@@ -12,6 +12,7 @@
  */
 
 export const MIN_REASON = 10
+const COMMUNITY_TENANT = 'piano'
 const DAY_MS = 86_400_000
 
 export interface CorrecaoItem {
@@ -65,7 +66,7 @@ async function call<T>(
   try {
     return await $fetch<T>(`${base}${path}`, {
       method: opts.method ?? 'GET',
-      headers: { Authorization: `Bearer ${bearer}` },
+      headers: { Authorization: `Bearer ${bearer}`, 'X-Tenant': COMMUNITY_TENANT },
       body: opts.body as Record<string, unknown> | undefined,
     })
   } catch (err) {
@@ -73,27 +74,25 @@ async function call<T>(
   }
 }
 
-const COMMUNITY_TENANT = 'piano'
-
 /**
- * Gate fail-closed: papel `gm`|`admin` com status `active` em /auth/me (community_roles).
- * Sem token → 401; token inválido (401 da API) → 401; sem papel ativo → 403;
- * API fora do ar/resposta inesperada → 502 (nunca concede, nunca devolve vazio).
+ * Gate fail-closed do detalhe: `/edits/:id/public` e `/history` são PÚBLICOS na API, então o
+ * site prova o papel antes. A sonda é `GET /edits?status=published` — a mesma rota que a
+ * própria API protege com `isConcilioMember` (community_roles: gm|admin ATIVO, tenant piano):
+ * 200 = concílio; 403 = sem papel (comum/pausado/revogado); 401 = token ausente/inválido;
+ * API fora do ar ou resposta fora do contrato → 502 (nunca concede, nunca devolve vazio).
+ * (`/auth/me` NÃO serve: lê só custom_sessions e responde 401 a ID token Firebase.)
  */
 export async function requireCommunityStaff(bearer: string, base: string): Promise<void> {
   if (!bearer) throw httpError(401, 'Token ausente')
-  let me: { roles?: Array<{ role?: string; status?: string }> }
+  let res: { edits?: unknown }
   try {
-    me = await $fetch(`${base}/v1/custom/auth/me`, {
+    res = await $fetch(`${base}/v1/custom/edits?status=published`, {
       headers: { Authorization: `Bearer ${bearer}`, 'X-Tenant': COMMUNITY_TENANT },
     })
   } catch (err) {
     throw toHttpError(err)
   }
-  const ok =
-    Array.isArray(me?.roles) &&
-    me.roles.some((r) => (r.role === 'gm' || r.role === 'admin') && r.status === 'active')
-  if (!ok) throw httpError(403, 'Acesso restrito a GM ou admin')
+  if (!Array.isArray(res?.edits)) throw httpError(502, 'API de correções indisponível')
 }
 
 export function bearerOf(event: Parameters<typeof getHeader>[0]): string {

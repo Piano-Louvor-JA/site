@@ -12,7 +12,7 @@ import {
 export default defineEventHandler(async (event) => {
   const bearer = bearerOf(event)
   const base = apiBase()
-  await requireCommunityStaff(bearer, base)
   const id = parseId(getRouterParam(event, 'id'))
+  await requireCommunityStaff(bearer, base)
   return await getCorrecao(bearer, id, base)
 })
