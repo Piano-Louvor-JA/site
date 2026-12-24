@@ -29,14 +29,14 @@ translation_review: pending-native
 
 ## 1. Створення збірника або пісні
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="Створення збірника в редакторі PIANO" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="Створення збірника в редакторі PIANO" width="1280" height="800" loading="lazy">
 
 1. Натисніть **Створити збірник**, введіть назву й підтвердьте.
 2. Натисніть **Новий сингл**, введіть назву пісні й підтвердьте.
 
 ## 2. Вставлення або редагування всього тексту
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="Вставлення блока тексту в редактор" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="Вставлення блока тексту в редактор" width="1280" height="800" loading="lazy">
 
 Увесь текст можна вставити або відредагувати за один раз. Кожен рядок — це фраза (один слайд); порожній рядок розділяє строфи.
 
@@ -48,7 +48,7 @@ translation_review: pending-native
 
 ## 3. Редагування строфи
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="Редагування строфи в редакторі" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="Редагування строфи в редакторі" width="1280" height="800" loading="lazy">
 
 Натисніть на будь-яку строфу, щоб відредагувати її:
 
@@ -61,7 +61,7 @@ translation_review: pending-native
 
 ## 4. Позначення часу
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="Позначення часу тексту" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="Позначення часу тексту" width="1280" height="800" loading="lazy">
 
 Позначення синхронізує текст з аудіо.
 
@@ -76,7 +76,7 @@ translation_review: pending-native
 
 ## 5. Тло
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="Налаштування тла тексту" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="Налаштування тла тексту" width="1280" height="800" loading="lazy">
 
 Задайте тло тексту (для проєкції):
 
@@ -87,7 +87,7 @@ translation_review: pending-native
 
 ## 6. Прослуховування / попередній перегляд і керування програвачем
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="Попередній перегляд і програвач" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="Попередній перегляд і програвач" width="1280" height="800" loading="lazy">
 
 Програвач керує попереднім переглядом і позначками:
 
@@ -101,7 +101,7 @@ translation_review: pending-native
 
 ## 7. Зміна макета (Piano / Класичний)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="Зміна макета редактора" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="Зміна макета редактора" width="1280" height="800" loading="lazy">
 
 У заголовку редактора натисніть **Макет** і виберіть **Piano** або **Класичний**. Текст і позначки зберігаються; змінюється лише розташування елементів екрана редактора.
 
@@ -136,4 +136,4 @@ translation_review: pending-native
 
 ---
 
-> Перевірено в PIANO 2.0.0 (коміт 24ffee80; підписи й клавіші звірено з кодом коміту e0bc853f) у Linux, 24.12.2026. Демонстраційні дані без PII.
+> Перевірено в PIANO 2.0.0 (коміт 3afa58f1; підписи й клавіші звірено з кодом коміту 3afa58f1) у Linux, 24.12.2026. Демонстраційні дані без PII.

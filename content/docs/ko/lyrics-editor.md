@@ -29,14 +29,14 @@ PIANO LouvorJA의 가사 편집기(Piano 또는 클래식)로 예배 시간에 �
 
 ## 1. 컬렉션 또는 곡 만들기
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="PIANO 편집기에서 컬렉션 만들기" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="PIANO 편집기에서 컬렉션 만들기" width="1280" height="800" loading="lazy">
 
 1. **컬렉션 만들기**를 클릭하고 이름을 입력한 뒤 확인합니다.
 2. **새 싱글**을 클릭하고 곡 이름을 입력한 뒤 확인합니다.
 
 ## 2. 가사 전체 붙여넣기 또는 편집
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="편집기에 가사 블록 붙여넣기" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="편집기에 가사 블록 붙여넣기" width="1280" height="800" loading="lazy">
 
 가사 전체를 한 번에 붙여넣거나 편집할 수 있습니다. 각 줄은 하나의 구절(슬라이드 한 장)이며, 빈 줄은 절을 구분합니다.
 
@@ -48,7 +48,7 @@ PIANO LouvorJA의 가사 편집기(Piano 또는 클래식)로 예배 시간에 �
 
 ## 3. 절 편집
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="편집기에서 절 편집" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="편집기에서 절 편집" width="1280" height="800" loading="lazy">
 
 편집하려는 절을 클릭합니다.
 
@@ -61,7 +61,7 @@ PIANO LouvorJA의 가사 편집기(Piano 또는 클래식)로 예배 시간에 �
 
 ## 4. 시간 표시
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="가사 시간 표시" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="가사 시간 표시" width="1280" height="800" loading="lazy">
 
 표시 기능은 가사를 오디오와 동기화합니다.
 
@@ -76,7 +76,7 @@ PIANO LouvorJA의 가사 편집기(Piano 또는 클래식)로 예배 시간에 �
 
 ## 5. 배경
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="가사 배경 설정" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="가사 배경 설정" width="1280" height="800" loading="lazy">
 
 가사 배경(투사용)을 설정합니다.
 
@@ -87,7 +87,7 @@ PIANO LouvorJA의 가사 편집기(Piano 또는 클래식)로 예배 시간에 �
 
 ## 6. 듣기 / 미리 보기와 플레이어 컨트롤
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="미리 보기와 플레이어" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="미리 보기와 플레이어" width="1280" height="800" loading="lazy">
 
 플레이어는 미리 보기와 시간 표시를 제어합니다.
 
@@ -101,7 +101,7 @@ PIANO LouvorJA의 가사 편집기(Piano 또는 클래식)로 예배 시간에 �
 
 ## 7. 레이아웃 전환(Piano / 클래식)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="편집기 레이아웃 전환" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="편집기 레이아웃 전환" width="1280" height="800" loading="lazy">
 
 편집기 상단에서 **레이아웃**을 클릭하고 **Piano** 또는 **클래식**을 선택합니다. 가사와 시간 표시는 유지되며 편집기 화면의 배치만 바뀝니다.
 
@@ -136,4 +136,4 @@ PIANO LouvorJA의 가사 편집기(Piano 또는 클래식)로 예배 시간에 �
 
 ---
 
-> PIANO 2.0.0에서 검증됨(커밋 24ffee80, 라벨과 단축키는 커밋 e0bc853f의 코드로 확인), Linux, 2026-12-24. PII가 없는 데모 데이터.
+> PIANO 2.0.0에서 검증됨(커밋 3afa58f1, 라벨과 단축키는 커밋 3afa58f1의 코드로 확인), Linux, 2026-12-24. PII가 없는 데모 데이터.

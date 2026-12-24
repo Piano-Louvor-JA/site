@@ -29,14 +29,14 @@ PIANO LouvorJA के गीत संपादक (Piano या क्लास
 
 ## 1. संग्रह या गीत बनाना
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="PIANO संपादक में संग्रह बनाना" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="PIANO संपादक में संग्रह बनाना" width="1280" height="800" loading="lazy">
 
 1. **संग्रह बनाएँ** पर क्लिक करें, नाम लिखें और पुष्टि करें।
 2. **नया सिंगल** पर क्लिक करें, गीत का नाम लिखें और पुष्टि करें।
 
 ## 2. पूरे बोल चिपकाना या संपादित करना
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="संपादक में बोलों का ब्लॉक चिपकाना" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="संपादक में बोलों का ब्लॉक चिपकाना" width="1280" height="800" loading="lazy">
 
 आप पूरे बोल एक साथ चिपका या संपादित कर सकते हैं। हर पंक्ति एक वाक्यांश (एक स्लाइड) है; खाली पंक्ति पदों को अलग करती है।
 
@@ -48,7 +48,7 @@ PIANO LouvorJA के गीत संपादक (Piano या क्लास
 
 ## 3. पद संपादित करना
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="संपादक में पद संपादित करना" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="संपादक में पद संपादित करना" width="1280" height="800" loading="lazy">
 
 संपादित करने के लिए किसी भी पद पर क्लिक करें:
 
@@ -61,7 +61,7 @@ PIANO LouvorJA के गीत संपादक (Piano या क्लास
 
 ## 4. समय चिह्नित करना
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="बोलों का समय चिह्नित करना" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="बोलों का समय चिह्नित करना" width="1280" height="800" loading="lazy">
 
 चिह्नक बोलों को ऑडियो के साथ समकालिक करता है।
 
@@ -76,7 +76,7 @@ PIANO LouvorJA के गीत संपादक (Piano या क्लास
 
 ## 5. पृष्ठभूमि
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="बोलों की पृष्ठभूमि सेट करना" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="बोलों की पृष्ठभूमि सेट करना" width="1280" height="800" loading="lazy">
 
 बोलों की पृष्ठभूमि (प्रदर्शन के लिए) सेट करें:
 
@@ -87,7 +87,7 @@ PIANO LouvorJA के गीत संपादक (Piano या क्लास
 
 ## 6. सुनना / पूर्वावलोकन और प्लेयर नियंत्रण
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="पूर्वावलोकन और प्लेयर" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="पूर्वावलोकन और प्लेयर" width="1280" height="800" loading="lazy">
 
 प्लेयर पूर्वावलोकन और समय-चिह्नों को नियंत्रित करता है:
 
@@ -101,7 +101,7 @@ PIANO LouvorJA के गीत संपादक (Piano या क्लास
 
 ## 7. लेआउट बदलना (Piano / क्लासिक)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="संपादक का लेआउट बदलना" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="संपादक का लेआउट बदलना" width="1280" height="800" loading="lazy">
 
 संपादक के शीर्ष में **लेआउट** पर क्लिक करें और **Piano** या **क्लासिक** चुनें। बोल और समय-चिह्न बने रहते हैं; केवल संपादक स्क्रीन की व्यवस्था बदलती है।
 
@@ -136,4 +136,4 @@ PIANO LouvorJA के गीत संपादक (Piano या क्लास
 
 ---
 
-> PIANO 2.0.0 (कमिट 24ffee80; लेबल और शॉर्टकट कमिट e0bc853f के कोड से जाँचे गए) पर Linux में 24/12/2026 को सत्यापित। PII रहित डेमो डेटा।
+> PIANO 2.0.0 (कमिट 3afa58f1; लेबल और शॉर्टकट कमिट 3afa58f1 के कोड से जाँचे गए) पर Linux में 24/12/2026 को सत्यापित। PII रहित डेमो डेटा।

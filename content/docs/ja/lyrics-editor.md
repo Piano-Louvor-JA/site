@@ -29,14 +29,14 @@ PIANO LouvorJA の歌詞エディター（Piano またはクラシック）を�
 
 ## 1. コレクションまたは曲を作成する
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="PIANO のエディターでコレクションを作成" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="PIANO のエディターでコレクションを作成" width="1280" height="800" loading="lazy">
 
 1. **コレクションを作成** をクリックし、名前を入力して確定します。
 2. **新しいシングル** をクリックし、曲名を入力して確定します。
 
 ## 2. 歌詞全体を貼り付ける・編集する
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="エディターに歌詞ブロックを貼り付け" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="エディターに歌詞ブロックを貼り付け" width="1280" height="800" loading="lazy">
 
 歌詞全体を一度に貼り付けたり編集したりできます。1 行が 1 フレーズ（スライド 1 枚）で、空行が節を区切ります。
 
@@ -48,7 +48,7 @@ PIANO LouvorJA の歌詞エディター（Piano またはクラシック）を�
 
 ## 3. 節を編集する
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="エディターで節を編集" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="エディターで節を編集" width="1280" height="800" loading="lazy">
 
 編集したい節をクリックします。
 
@@ -61,7 +61,7 @@ PIANO LouvorJA の歌詞エディター（Piano またはクラシック）を�
 
 ## 4. 時間をマークする
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="歌詞の時間をマーク" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="歌詞の時間をマーク" width="1280" height="800" loading="lazy">
 
 マーク機能で歌詞と音声を同期させます。
 
@@ -76,7 +76,7 @@ PIANO LouvorJA の歌詞エディター（Piano またはクラシック）を�
 
 ## 5. 背景
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="歌詞の背景を設定" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="歌詞の背景を設定" width="1280" height="800" loading="lazy">
 
 歌詞の背景（投影用）を設定します。
 
@@ -87,7 +87,7 @@ PIANO LouvorJA の歌詞エディター（Piano またはクラシック）を�
 
 ## 6. 再生・プレビューとプレーヤーの操作
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="プレビューとプレーヤー" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="プレビューとプレーヤー" width="1280" height="800" loading="lazy">
 
 プレーヤーはプレビューとマークを操作します。
 
@@ -101,7 +101,7 @@ PIANO LouvorJA の歌詞エディター（Piano またはクラシック）を�
 
 ## 7. レイアウトを切り替える（Piano / クラシック）
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="エディターのレイアウトを切り替え" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="エディターのレイアウトを切り替え" width="1280" height="800" loading="lazy">
 
 エディターのヘッダーで **レイアウト** をクリックし、**Piano** または **クラシック** を選びます。歌詞とマークは保持され、エディター画面の配置だけが変わります。
 
@@ -136,4 +136,4 @@ PIANO LouvorJA の歌詞エディター（Piano またはクラシック）を�
 
 ---
 
-> PIANO 2.0.0（コミット 24ffee80。ラベルとショートカットはコミット e0bc853f のコードで確認）で Linux 上にて 2026/12/24 に検証。個人情報を含まないデモデータを使用。
+> PIANO 2.0.0（コミット 3afa58f1。ラベルとショートカットはコミット 3afa58f1 のコードで確認）で Linux 上にて 2026/12/24 に検証。個人情報を含まないデモデータを使用。

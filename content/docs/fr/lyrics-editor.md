@@ -29,14 +29,14 @@ L'Éditeur de paroles est l'écran de PIANO qui organise des paroles par strophe
 
 ## 1. Créer une collection ou un chant
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="Créer une collection dans l'éditeur PIANO" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="Créer une collection dans l'éditeur PIANO" width="1280" height="800" loading="lazy">
 
 1. Cliquez sur **Créer une collection**, saisissez le nom et confirmez.
 2. Cliquez sur **Nouveau single**, saisissez le nom du chant et confirmez.
 
 ## 2. Coller ou modifier toutes les paroles
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="Coller le bloc de paroles dans l'éditeur" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="Coller le bloc de paroles dans l'éditeur" width="1280" height="800" loading="lazy">
 
 Vous pouvez coller ou modifier les paroles entières d'un coup. Chaque ligne est une phrase (une diapositive) ; une ligne vide sépare les strophes.
 
@@ -48,7 +48,7 @@ Chaque phrase devient un bloc modifiable de l'éditeur. Les phrases que vous ne 
 
 ## 3. Modifier une strophe
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="Modifier une strophe dans l'éditeur" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="Modifier une strophe dans l'éditeur" width="1280" height="800" loading="lazy">
 
 Cliquez sur n'importe quelle strophe pour la modifier :
 
@@ -61,7 +61,7 @@ Cliquez sur n'importe quelle strophe pour la modifier :
 
 ## 4. Marquer le temps
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="Marquer le temps des paroles" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="Marquer le temps des paroles" width="1280" height="800" loading="lazy">
 
 Le marqueur synchronise les paroles avec l'audio.
 
@@ -76,7 +76,7 @@ Le lecteur affiche le temps courant ; le début et la fin apparaissent dans les 
 
 ## 5. Arrière-plan
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="Définir l'arrière-plan des paroles" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="Définir l'arrière-plan des paroles" width="1280" height="800" loading="lazy">
 
 Définissez l'arrière-plan des paroles (projection) :
 
@@ -87,7 +87,7 @@ Vous pouvez utiliser un arrière-plan différent pour chaque phrase. Pour le ret
 
 ## 6. Écouter / aperçu et commandes du lecteur
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="Aperçu et lecteur" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="Aperçu et lecteur" width="1280" height="800" loading="lazy">
 
 Le lecteur commande l'aperçu et les repères :
 
@@ -101,7 +101,7 @@ Utilisez l'aperçu avant d'enregistrer pour vérifier les repères et l'arrière
 
 ## 7. Changer de disposition (Piano / Classique)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="Changer la disposition de l'éditeur" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="Changer la disposition de l'éditeur" width="1280" height="800" loading="lazy">
 
 Dans l'en-tête de l'éditeur, cliquez sur **Disposition** et choisissez **Piano** ou **Classique**. Les paroles et les repères sont conservés ; seule la disposition de l'écran de l'éditeur change.
 
@@ -136,4 +136,4 @@ Raccourcis lus dans le code de PIANO 2.0.0 (éditeur de paroles et raccourcis de
 
 ---
 
-> Validé sur PIANO 2.0.0 (commit 24ffee80 ; libellés et raccourcis vérifiés dans le code du commit e0bc853f) sous Linux, 24/12/2026. Données de démonstration sans PII.
+> Validé sur PIANO 2.0.0 (commit 3afa58f1 ; libellés et raccourcis vérifiés dans le code du commit 3afa58f1) sous Linux, 24/12/2026. Données de démonstration sans PII.

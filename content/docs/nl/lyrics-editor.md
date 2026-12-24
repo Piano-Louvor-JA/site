@@ -29,14 +29,14 @@ De Teksteditor is het PIANO-scherm dat een tekst per couplet ordent, het begin- 
 
 ## 1. Een collectie of lied aanmaken
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="Een collectie aanmaken in de PIANO-editor" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="Een collectie aanmaken in de PIANO-editor" width="1280" height="800" loading="lazy">
 
 1. Klik op **Collectie aanmaken**, typ de naam en bevestig.
 2. Klik op **Nieuwe single**, typ de naam van het lied en bevestig.
 
 ## 2. De hele tekst plakken of bewerken
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="Het tekstblok in de editor plakken" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="Het tekstblok in de editor plakken" width="1280" height="800" loading="lazy">
 
 Je kunt de volledige tekst in één keer plakken of bewerken. Elke regel is een zin (een dia); een lege regel scheidt de coupletten.
 
@@ -48,7 +48,7 @@ Elke zin wordt een bewerkbaar blok van de editor. Zinnen die je niet aanraakt, b
 
 ## 3. Een couplet bewerken
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="Een couplet bewerken in de editor" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="Een couplet bewerken in de editor" width="1280" height="800" loading="lazy">
 
 Klik op een willekeurig couplet om het te bewerken:
 
@@ -61,7 +61,7 @@ Klik op een willekeurig couplet om het te bewerken:
 
 ## 4. De tijd markeren
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="De tijd van de tekst markeren" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="De tijd van de tekst markeren" width="1280" height="800" loading="lazy">
 
 De markering synchroniseert de tekst met de audio.
 
@@ -76,7 +76,7 @@ De speler toont de huidige tijd; begin en einde verschijnen in de tijdvelden van
 
 ## 5. Achtergrond
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="De achtergrond van de tekst instellen" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="De achtergrond van de tekst instellen" width="1280" height="800" loading="lazy">
 
 Stel de achtergrond van de tekst in (projectie):
 
@@ -87,7 +87,7 @@ Je kunt per zin een andere achtergrond gebruiken. Klik om te verwijderen op **Ac
 
 ## 6. Luisteren / voorbeeld en bediening van de speler
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="Voorbeeld en speler" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="Voorbeeld en speler" width="1280" height="800" loading="lazy">
 
 De speler bedient het voorbeeld en de markeringen:
 
@@ -101,7 +101,7 @@ Gebruik het voorbeeld vóór het opslaan om markeringen en achtergrond te contro
 
 ## 7. De indeling wisselen (Piano / Klassiek)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="De indeling van de editor wisselen" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="De indeling van de editor wisselen" width="1280" height="800" loading="lazy">
 
 Klik in de kop van de editor op **Indeling** en kies **Piano** of **Klassiek**. De tekst en de markeringen blijven behouden; alleen de opstelling van het editorscherm verandert.
 
@@ -136,4 +136,4 @@ Sneltoetsen gelezen uit de code van PIANO 2.0.0 (teksteditor en modulesneltoetse
 
 ---
 
-> Gevalideerd op PIANO 2.0.0 (commit 24ffee80; labels en sneltoetsen gecontroleerd in de code van commit e0bc853f) op Linux, 24/12/2026. Demogegevens zonder PII.
+> Gevalideerd op PIANO 2.0.0 (commit 3afa58f1; labels en sneltoetsen gecontroleerd in de code van commit 3afa58f1) op Linux, 24/12/2026. Demogegevens zonder PII.

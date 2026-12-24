@@ -29,14 +29,14 @@ PIANO LouvorJA'nın Şarkı Sözü Düzenleyicisi (Piano veya Klasik) ile ibadet
 
 ## 1. Koleksiyon veya şarkı oluşturma
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="PIANO düzenleyicisinde koleksiyon oluşturma" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="PIANO düzenleyicisinde koleksiyon oluşturma" width="1280" height="800" loading="lazy">
 
 1. **Koleksiyon oluştur**'a tıklayın, adı yazın ve onaylayın.
 2. **Yeni single**'a tıklayın, şarkının adını yazın ve onaylayın.
 
 ## 2. Tüm sözleri yapıştırma veya düzenleme
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="Söz bloğunu düzenleyiciye yapıştırma" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="Söz bloğunu düzenleyiciye yapıştırma" width="1280" height="800" loading="lazy">
 
 Sözlerin tamamını tek seferde yapıştırabilir veya düzenleyebilirsiniz. Her satır bir cümledir (bir slayt); boş satır kıtaları ayırır.
 
@@ -48,7 +48,7 @@ Her cümle düzenleyicinin düzenlenebilir bir bloğu olur. Dokunmadığınız c
 
 ## 3. Kıta düzenleme
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="Düzenleyicide kıta düzenleme" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="Düzenleyicide kıta düzenleme" width="1280" height="800" loading="lazy">
 
 Düzenlemek için herhangi bir kıtaya tıklayın:
 
@@ -61,7 +61,7 @@ Düzenlemek için herhangi bir kıtaya tıklayın:
 
 ## 4. Zamanı işaretleme
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="Sözlerin zamanını işaretleme" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="Sözlerin zamanını işaretleme" width="1280" height="800" loading="lazy">
 
 İşaretleyici sözleri sesle eşzamanlar.
 
@@ -76,7 +76,7 @@ Oynatıcı geçerli zamanı gösterir; başlangıç ve bitiş cümlenin zaman al
 
 ## 5. Arka plan
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="Sözlerin arka planını ayarlama" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="Sözlerin arka planını ayarlama" width="1280" height="800" loading="lazy">
 
 Sözlerin arka planını ayarlayın (yansıtma):
 
@@ -87,7 +87,7 @@ Sözlerin arka planını ayarlayın (yansıtma):
 
 ## 6. Dinleme / önizleme ve oynatıcı denetimleri
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="Önizleme ve oynatıcı" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="Önizleme ve oynatıcı" width="1280" height="800" loading="lazy">
 
 Oynatıcı önizlemeyi ve işaretleri denetler:
 
@@ -101,7 +101,7 @@ Kaydetmeden önce işaretleri ve arka planı doğrulamak için önizlemeyi kulla
 
 ## 7. Düzeni değiştirme (Piano / Klasik)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="Düzenleyici düzenini değiştirme" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="Düzenleyici düzenini değiştirme" width="1280" height="800" loading="lazy">
 
 Düzenleyicinin üst kısmında **Düzen**'e tıklayın ve **Piano** veya **Klasik**'i seçin. Sözler ve işaretler korunur; yalnızca düzenleyici ekranının yerleşimi değişir.
 
@@ -136,4 +136,4 @@ Kısayollar PIANO 2.0.0 kodundan okunmuştur (şarkı sözü düzenleyici ve mod
 
 ---
 
-> PIANO 2.0.0'da doğrulandı (commit 24ffee80; etiketler ve kısayollar e0bc853f commit'inin koduyla kontrol edildi), Linux, 24/12/2026. PII içermeyen gösterim verileri.
+> PIANO 2.0.0'da doğrulandı (commit 3afa58f1; etiketler ve kısayollar 3afa58f1 commit'inin koduyla kontrol edildi), Linux, 24/12/2026. PII içermeyen gösterim verileri.

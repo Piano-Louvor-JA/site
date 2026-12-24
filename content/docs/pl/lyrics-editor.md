@@ -29,14 +29,14 @@ Edytor tekstu to ekran PIANO, który porządkuje tekst według zwrotek, zaznacza
 
 ## 1. Utworzenie kolekcji lub pieśni
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="Tworzenie kolekcji w edytorze PIANO" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="Tworzenie kolekcji w edytorze PIANO" width="1280" height="800" loading="lazy">
 
 1. Kliknij **Utwórz kolekcję**, wpisz nazwę i potwierdź.
 2. Kliknij **Nowy singiel**, wpisz nazwę pieśni i potwierdź.
 
 ## 2. Wklejanie lub edycja całego tekstu
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="Wklejanie bloku tekstu w edytorze" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="Wklejanie bloku tekstu w edytorze" width="1280" height="800" loading="lazy">
 
 Cały tekst możesz wkleić lub edytować za jednym razem. Każdy wiersz to fraza (jeden slajd); pusty wiersz oddziela zwrotki.
 
@@ -48,7 +48,7 @@ Każda fraza staje się edytowalnym blokiem edytora. Frazy, których nie ruszysz
 
 ## 3. Edycja zwrotki
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="Edycja zwrotki w edytorze" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="Edycja zwrotki w edytorze" width="1280" height="800" loading="lazy">
 
 Kliknij dowolną zwrotkę, aby ją edytować:
 
@@ -61,7 +61,7 @@ Kliknij dowolną zwrotkę, aby ją edytować:
 
 ## 4. Zaznaczanie czasu
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="Zaznaczanie czasu tekstu" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="Zaznaczanie czasu tekstu" width="1280" height="800" loading="lazy">
 
 Znacznik synchronizuje tekst z dźwiękiem.
 
@@ -76,7 +76,7 @@ Odtwarzacz pokazuje bieżący czas; początek i koniec pojawiają się w polach 
 
 ## 5. Tło
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="Ustawianie tła tekstu" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="Ustawianie tła tekstu" width="1280" height="800" loading="lazy">
 
 Ustaw tło tekstu (wyświetlanie):
 
@@ -87,7 +87,7 @@ Możesz użyć innego tła dla każdej frazy. Aby je usunąć, kliknij **Usuń o
 
 ## 6. Odsłuch / podgląd i sterowanie odtwarzaczem
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="Podgląd i odtwarzacz" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="Podgląd i odtwarzacz" width="1280" height="800" loading="lazy">
 
 Odtwarzacz steruje podglądem i znacznikami:
 
@@ -101,7 +101,7 @@ Użyj podglądu przed zapisaniem, aby sprawdzić znaczniki i tło.
 
 ## 7. Zmiana układu (Piano / Klasyczny)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="Zmiana układu edytora" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="Zmiana układu edytora" width="1280" height="800" loading="lazy">
 
 W nagłówku edytora kliknij **Układ** i wybierz **Piano** lub **Klasyczny**. Tekst i znaczniki zostają zachowane; zmienia się tylko rozmieszczenie elementów ekranu edytora.
 
@@ -136,4 +136,4 @@ Skróty odczytane z kodu PIANO 2.0.0 (edytor tekstu i skróty modułów). Klawis
 
 ---
 
-> Zweryfikowano w PIANO 2.0.0 (commit 24ffee80; etykiety i skróty sprawdzone w kodzie commita e0bc853f) na Linuksie, 24.12.2026. Dane demonstracyjne bez PII.
+> Zweryfikowano w PIANO 2.0.0 (commit 3afa58f1; etykiety i skróty sprawdzone w kodzie commita 3afa58f1) na Linuksie, 24.12.2026. Dane demonstracyjne bez PII.

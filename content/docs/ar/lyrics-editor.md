@@ -29,14 +29,14 @@ translation_review: pending-native
 
 ## 1. إنشاء مجموعة أو أغنية
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="إنشاء مجموعة في محرر PIANO" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="إنشاء مجموعة في محرر PIANO" width="1280" height="800" loading="lazy">
 
 1. انقر **إنشاء مجموعة**، واكتب الاسم ثم أكّد.
 2. انقر **أغنية منفردة جديدة**، واكتب اسم الأغنية ثم أكّد.
 
 ## 2. لصق الكلمات كاملة أو تعديلها
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="لصق كتلة الكلمات في المحرر" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="لصق كتلة الكلمات في المحرر" width="1280" height="800" loading="lazy">
 
 يمكنك لصق الكلمات كاملة أو تعديلها دفعة واحدة. كل سطر هو عبارة (شريحة واحدة)؛ ويفصل السطر الفارغ بين المقاطع.
 
@@ -48,7 +48,7 @@ translation_review: pending-native
 
 ## 3. تعديل المقطع
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="تعديل مقطع في المحرر" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="تعديل مقطع في المحرر" width="1280" height="800" loading="lazy">
 
 انقر أي مقطع لتعديله:
 
@@ -61,7 +61,7 @@ translation_review: pending-native
 
 ## 4. تحديد التوقيت
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="تحديد توقيت الكلمات" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="تحديد توقيت الكلمات" width="1280" height="800" loading="lazy">
 
 تُزامن أداة التحديد الكلمات مع الصوت.
 
@@ -76,7 +76,7 @@ translation_review: pending-native
 
 ## 5. الخلفية
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="تعيين خلفية الكلمات" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="تعيين خلفية الكلمات" width="1280" height="800" loading="lazy">
 
 عيّن خلفية الكلمات (للعرض):
 
@@ -87,7 +87,7 @@ translation_review: pending-native
 
 ## 6. الاستماع / المعاينة وأدوات التحكم في المشغّل
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="المعاينة والمشغّل" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="المعاينة والمشغّل" width="1280" height="800" loading="lazy">
 
 يتحكم المشغّل في المعاينة والعلامات:
 
@@ -101,7 +101,7 @@ translation_review: pending-native
 
 ## 7. تبديل التخطيط (Piano / كلاسيكي)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="تبديل تخطيط المحرر" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="تبديل تخطيط المحرر" width="1280" height="800" loading="lazy">
 
 في رأس المحرر، انقر **التخطيط** ثم اختر **Piano** أو **كلاسيكي**. تبقى الكلمات والعلامات كما هي؛ ويتغير فقط ترتيب عناصر شاشة المحرر.
 
@@ -136,4 +136,4 @@ translation_review: pending-native
 
 ---
 
-> تم التحقق في PIANO 2.0.0 (الإيداع 24ffee80؛ التسميات والاختصارات روجعت على كود الإيداع e0bc853f) على Linux بتاريخ 24/12/2026. بيانات عرض توضيحية دون بيانات شخصية.
+> تم التحقق في PIANO 2.0.0 (الإيداع 3afa58f1؛ التسميات والاختصارات روجعت على كود الإيداع 3afa58f1) على Linux بتاريخ 24/12/2026. بيانات عرض توضيحية دون بيانات شخصية.

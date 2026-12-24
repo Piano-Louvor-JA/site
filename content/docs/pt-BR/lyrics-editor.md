@@ -28,14 +28,14 @@ O Editor de Letras é a tela do PIANO que organiza uma letra por estrofes, marca
 
 ## 1. Criar coletânea ou música
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="Criar coletânea no editor do PIANO" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="Criar coletânea no editor do PIANO" width="1280" height="800" loading="lazy">
 
 1. Clique em **Criar coletânea**, escreva o nome e confirme.
 2. Clique em **Novo single**, escreva o nome da música e confirme.
 
 ## 2. Colar ou editar a letra toda
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="Colar bloco de letra no editor" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="Colar bloco de letra no editor" width="1280" height="800" loading="lazy">
 
 A letra inteira pode ser colada ou editada de uma vez. Cada linha é uma frase (um slide); uma linha em branco separa as estrofes.
 
@@ -47,7 +47,7 @@ Cada frase vira um bloco editável do editor. Frases que você não mexer mantê
 
 ## 3. Editar estrofe
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="Editar estrofe no editor" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="Editar estrofe no editor" width="1280" height="800" loading="lazy">
 
 Clique em qualquer estrofe para editar:
 
@@ -60,7 +60,7 @@ Clique em qualquer estrofe para editar:
 
 ## 4. Marcar tempo
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="Marcar tempo da letra" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="Marcar tempo da letra" width="1280" height="800" loading="lazy">
 
 O marcador sincroniza a letra com o áudio.
 
@@ -75,7 +75,7 @@ O player mostra o tempo corrente; início e fim aparecem nos campos de tempo da 
 
 ## 5. Fundo
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="Definir fundo da letra" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="Definir fundo da letra" width="1280" height="800" loading="lazy">
 
 Defina o fundo da letra (projeção):
 
@@ -86,7 +86,7 @@ Use uma imagem de fundo diferente por frase, se quiser. Para remover, clique em 
 
 ## 6. Ouvir / prévia e controles do player
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="Prévia e player" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="Prévia e player" width="1280" height="800" loading="lazy">
 
 O player controla a prévia e as marcações:
 
@@ -100,7 +100,7 @@ Use a prévia antes de salvar para confirmar marcações e fundo.
 
 ## 7. Trocar layout (Piano / Clássico)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="Trocar layout do editor" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="Trocar layout do editor" width="1280" height="800" loading="lazy">
 
 No cabeçalho do editor, clique em **Layout** e escolha **Piano** ou **Clássico**. A letra e as marcações se mantêm; muda apenas a disposição da tela do editor.
 
@@ -135,4 +135,4 @@ Atalhos lidos do código do PIANO 2.0.0 (editor de letras e atalhos de módulo).
 
 ---
 
-> Validado no PIANO 2.0.0 (commit 24ffee80; rótulos e atalhos conferidos no código do commit e0bc853f) em Linux, 24/12/2026. Dados de demonstração sem PII.
+> Validado no PIANO 2.0.0 (commit 3afa58f1; rótulos e atalhos conferidos no código do commit 3afa58f1) em Linux, 24/12/2026. Dados de demonstração sem PII.

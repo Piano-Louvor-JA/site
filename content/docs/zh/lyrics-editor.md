@@ -29,14 +29,14 @@ translation_review: pending-native
 
 ## 1. 创建歌单或歌曲
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="在 PIANO 编辑器中创建歌单" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="在 PIANO 编辑器中创建歌单" width="1280" height="800" loading="lazy">
 
 1. 点击 **创建歌单**，输入名称并确认。
 2. 点击 **新单曲**，输入歌曲名称并确认。
 
 ## 2. 粘贴或编辑整首歌词
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="在编辑器中粘贴歌词块" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="在编辑器中粘贴歌词块" width="1280" height="800" loading="lazy">
 
 可以一次性粘贴或编辑整首歌词。每一行是一个乐句（一张幻灯片）；空行用于分隔段落。
 
@@ -48,7 +48,7 @@ translation_review: pending-native
 
 ## 3. 编辑段落
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="在编辑器中编辑段落" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="在编辑器中编辑段落" width="1280" height="800" loading="lazy">
 
 点击任意段落即可编辑：
 
@@ -61,7 +61,7 @@ translation_review: pending-native
 
 ## 4. 标记时间
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="标记歌词时间" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="标记歌词时间" width="1280" height="800" loading="lazy">
 
 标记功能让歌词与音频同步。
 
@@ -76,7 +76,7 @@ translation_review: pending-native
 
 ## 5. 背景
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="设置歌词背景" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="设置歌词背景" width="1280" height="800" loading="lazy">
 
 设置歌词背景（用于投影）：
 
@@ -87,7 +87,7 @@ translation_review: pending-native
 
 ## 6. 试听 / 预览与播放器控件
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="预览与播放器" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="预览与播放器" width="1280" height="800" loading="lazy">
 
 播放器控制预览和时间标记：
 
@@ -101,7 +101,7 @@ translation_review: pending-native
 
 ## 7. 切换布局（Piano / 经典）
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="切换编辑器布局" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="切换编辑器布局" width="1280" height="800" loading="lazy">
 
 在编辑器顶部点击 **布局**，然后选择 **Piano** 或 **经典**。歌词和标记会保留，只是编辑器界面的排布发生变化。
 
@@ -136,4 +136,4 @@ translation_review: pending-native
 
 ---
 
-> 已在 PIANO 2.0.0（提交 24ffee80；标签和快捷键已对照提交 e0bc853f 的代码核实）于 Linux 上验证，2026 年 12 月 24 日。演示数据不含 PII。
+> 已在 PIANO 2.0.0（提交 3afa58f1；标签和快捷键已对照提交 3afa58f1 的代码核实）于 Linux 上验证，2026 年 12 月 24 日。演示数据不含 PII。

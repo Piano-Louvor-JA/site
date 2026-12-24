@@ -29,14 +29,14 @@ L'Editor dei testi è la schermata di PIANO che organizza un testo per strofe, s
 
 ## 1. Creare una raccolta o un brano
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="Creare una raccolta nell'editor di PIANO" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="Creare una raccolta nell'editor di PIANO" width="1280" height="800" loading="lazy">
 
 1. Fai clic su **Crea raccolta**, scrivi il nome e conferma.
 2. Fai clic su **Nuovo singolo**, scrivi il nome del brano e conferma.
 
 ## 2. Incollare o modificare tutto il testo
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="Incollare il blocco di testo nell'editor" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="Incollare il blocco di testo nell'editor" width="1280" height="800" loading="lazy">
 
 Puoi incollare o modificare l'intero testo in una volta. Ogni riga è una frase (una diapositiva); una riga vuota separa le strofe.
 
@@ -48,7 +48,7 @@ Ogni frase diventa un blocco modificabile dell'editor. Le frasi che non tocchi m
 
 ## 3. Modificare una strofa
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="Modificare una strofa nell'editor" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="Modificare una strofa nell'editor" width="1280" height="800" loading="lazy">
 
 Fai clic su una strofa qualsiasi per modificarla:
 
@@ -61,7 +61,7 @@ Fai clic su una strofa qualsiasi per modificarla:
 
 ## 4. Segnare il tempo
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="Segnare il tempo del testo" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="Segnare il tempo del testo" width="1280" height="800" loading="lazy">
 
 Il segnatempo sincronizza il testo con l'audio.
 
@@ -76,7 +76,7 @@ Il lettore mostra il tempo corrente; inizio e fine compaiono nei campi di tempo 
 
 ## 5. Sfondo
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="Impostare lo sfondo del testo" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="Impostare lo sfondo del testo" width="1280" height="800" loading="lazy">
 
 Imposta lo sfondo del testo (proiezione):
 
@@ -87,7 +87,7 @@ Puoi usare uno sfondo diverso per ogni frase. Per rimuoverlo, fai clic su **Rimu
 
 ## 6. Ascolto / anteprima e controlli del lettore
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="Anteprima e lettore" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="Anteprima e lettore" width="1280" height="800" loading="lazy">
 
 Il lettore controlla l'anteprima e i segni di tempo:
 
@@ -101,7 +101,7 @@ Usa l'anteprima prima di salvare per confermare segni di tempo e sfondo.
 
 ## 7. Cambiare layout (Piano / Classico)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="Cambiare il layout dell'editor" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="Cambiare il layout dell'editor" width="1280" height="800" loading="lazy">
 
 Nell'intestazione dell'editor, fai clic su **Layout** e scegli **Piano** o **Classico**. Il testo e i segni di tempo restano; cambia solo la disposizione della schermata dell'editor.
 
@@ -136,4 +136,4 @@ Scorciatoie lette dal codice di PIANO 2.0.0 (editor dei testi e scorciatoie di m
 
 ---
 
-> Validato su PIANO 2.0.0 (commit 24ffee80; etichette e scorciatoie verificate nel codice del commit e0bc853f) su Linux, 24/12/2026. Dati dimostrativi senza PII.
+> Validato su PIANO 2.0.0 (commit 3afa58f1; etichette e scorciatoie verificate nel codice del commit 3afa58f1) su Linux, 24/12/2026. Dati dimostrativi senza PII.

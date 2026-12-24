@@ -28,14 +28,14 @@ The Lyrics Editor is the PIANO screen that organizes lyrics by stanza, marks the
 
 ## 1. Create collection or song
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="Create collection in PIANO editor" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="Create collection in PIANO editor" width="1280" height="800" loading="lazy">
 
 1. Click **Create collection**, type the name and confirm.
 2. Click **New single**, type the song name and confirm.
 
 ## 2. Paste or edit the whole lyric
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="Paste lyric block into editor" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="Paste lyric block into editor" width="1280" height="800" loading="lazy">
 
 You can paste or edit the entire lyric at once. Each line is a phrase (one slide); a blank line separates stanzas.
 
@@ -47,7 +47,7 @@ Each phrase becomes an editable block of the editor. Phrases you do not touch ke
 
 ## 3. Edit stanza
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="Edit stanza in editor" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="Edit stanza in editor" width="1280" height="800" loading="lazy">
 
 Click any stanza to edit:
 
@@ -60,7 +60,7 @@ Click any stanza to edit:
 
 ## 4. Mark time
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="Mark lyric timing" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="Mark lyric timing" width="1280" height="800" loading="lazy">
 
 The marker syncs lyrics with the audio.
 
@@ -75,7 +75,7 @@ The player shows the current time; start and end appear in the phrase time field
 
 ## 5. Background
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="Set lyric background" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="Set lyric background" width="1280" height="800" loading="lazy">
 
 Set the stanza background (projection):
 
@@ -86,7 +86,7 @@ Use a different background per phrase if you want. To remove, click **Remove bac
 
 ## 6. Listen / preview and player controls
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="Preview and player" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="Preview and player" width="1280" height="800" loading="lazy">
 
 The player controls preview and time marks:
 
@@ -100,7 +100,7 @@ Use preview before saving to confirm marks and background.
 
 ## 7. Switch layout (Piano / Classic)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="Switch editor layout" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="Switch editor layout" width="1280" height="800" loading="lazy">
 
 In the editor header, click **Layout** and choose **Piano** or **Classic**. Lyric and marks are kept; only the editor screen arrangement changes.
 
@@ -135,4 +135,4 @@ Shortcuts read from the PIANO 2.0.0 code (lyrics editor and module shortcuts). K
 
 ---
 
-> Validated on PIANO 2.0.0 (commit 24ffee80; labels and shortcuts checked against the code of commit e0bc853f) on Linux, 24/12/2026. Demo data without PII.
+> Validated on PIANO 2.0.0 (commit 3afa58f1; labels and shortcuts checked against the code of commit 3afa58f1) on Linux, 24/12/2026. Demo data without PII.

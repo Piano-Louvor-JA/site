@@ -29,14 +29,14 @@ translation_review: pending-native
 
 ## 1. Создание сборника или песни
 
-<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="Создание сборника в редакторе PIANO" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao.png" alt="Создание сборника в редакторе PIANO" width="1280" height="800" loading="lazy">
 
 1. Нажмите **Создать сборник**, введите название и подтвердите.
 2. Нажмите **Новый сингл**, введите название песни и подтвердите.
 
 ## 2. Вставка или правка всего текста
 
-<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="Вставка блока текста в редактор" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra.png" alt="Вставка блока текста в редактор" width="1280" height="800" loading="lazy">
 
 Весь текст можно вставить или отредактировать за один раз. Каждая строка — это фраза (один слайд); пустая строка разделяет строфы.
 
@@ -48,7 +48,7 @@ translation_review: pending-native
 
 ## 3. Правка строфы
 
-<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="Правка строфы в редакторе" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe.png" alt="Правка строфы в редакторе" width="1280" height="800" loading="lazy">
 
 Нажмите на любую строфу, чтобы отредактировать её:
 
@@ -61,7 +61,7 @@ translation_review: pending-native
 
 ## 4. Отметка времени
 
-<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="Отметка времени текста" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo.png" alt="Отметка времени текста" width="1280" height="800" loading="lazy">
 
 Отметка синхронизирует текст с аудио.
 
@@ -76,7 +76,7 @@ translation_review: pending-native
 
 ## 5. Фон
 
-<img src="/img/docs-editor/editor-fundo-pt.png" alt="Настройка фона текста" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-fundo.png" alt="Настройка фона текста" width="1280" height="800" loading="lazy">
 
 Задайте фон текста (для проекции):
 
@@ -87,7 +87,7 @@ translation_review: pending-native
 
 ## 6. Прослушивание / предпросмотр и управление плеером
 
-<img src="/img/docs-editor/editor-previa-player-pt.png" alt="Предпросмотр и плеер" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player.png" alt="Предпросмотр и плеер" width="1280" height="800" loading="lazy">
 
 Плеер управляет предпросмотром и отметками:
 
@@ -101,7 +101,7 @@ translation_review: pending-native
 
 ## 7. Смена макета (Piano / Классический)
 
-<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="Смена макета редактора" width="1440" height="900" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout.png" alt="Смена макета редактора" width="1280" height="800" loading="lazy">
 
 В заголовке редактора нажмите **Макет** и выберите **Piano** или **Классический**. Текст и отметки сохраняются; меняется только расположение элементов экрана редактора.
 
@@ -136,4 +136,4 @@ translation_review: pending-native
 
 ---
 
-> Проверено в PIANO 2.0.0 (коммит 24ffee80; подписи и клавиши сверены с кодом коммита e0bc853f) в Linux, 24.12.2026. Демонстрационные данные без PII.
+> Проверено в PIANO 2.0.0 (коммит 3afa58f1; подписи и клавиши сверены с кодом коммита 3afa58f1) в Linux, 24.12.2026. Демонстрационные данные без PII.
