@@ -52,7 +52,7 @@ Each phrase becomes an editable block of the editor. Phrases you do not touch ke
 Click any stanza to edit:
 
 - **Phrase text**: write or paste whatever you want to change.
-- **Start** and **End**: time fields in `MM:SS.mmm` format; type them or mark them while the audio plays (step 4).
+- **Start** and **End**: time fields in `MM:SS.mmm` format; type them or mark them while the audio plays (step 4). These two labels always appear in Portuguese on the app screen, in any language.
 - **Save**: saves the phrase changes.
 - **Delete stanza** (trash icon): removes the phrase.
 
@@ -68,7 +68,7 @@ The marker syncs lyrics with the audio.
 2. Play the audio with the player play button.
 3. When the phrase starts, click **Mark** (or press `Enter`).
 4. When the phrase ends, click **End** (or press `Shift + Enter`).
-5. If you marked at the wrong time, click the back-arrow icon (re-record): it goes back 1 s from the marked start and records again.
+5. If you marked at the wrong time, click the back-arrow icon next to **Mark**: it goes back 1 s from the marked start and records again (the icon tooltip is in Portuguese).
 6. Repeat for each phrase and click **Save**.
 
 The player shows the current time; start and end appear in the phrase time fields.

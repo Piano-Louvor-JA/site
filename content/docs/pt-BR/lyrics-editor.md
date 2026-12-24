@@ -52,7 +52,7 @@ Cada frase vira um bloco editável do editor. Frases que você não mexer mantê
 Clique em qualquer estrofe para editar:
 
 - **Texto da frase**: escreva ou cole o que quiser alterar.
-- **Início** e **Fim**: campos de tempo no formato `MM:SS.mmm`; você pode digitar ou marcar com o áudio tocando (passo 4).
+- **Início** e **Fim**: campos de tempo no formato `MM:SS.mmm`; você pode digitar ou marcar com o áudio tocando (passo 4). Estes dois rótulos aparecem sempre em português na tela do aplicativo, em qualquer idioma.
 - **Salvar**: grava as alterações da frase.
 - **Excluir frase** (ícone de lixeira): remove a frase.
 
@@ -68,7 +68,7 @@ O marcador sincroniza a letra com o áudio.
 2. Toque o áudio no botão de reproduzir do player.
 3. Quando a frase começa, clique em **Marcar** (ou tecle `Enter`).
 4. Quando a frase acaba, clique em **Fim** (ou tecle `Shift + Enter`).
-5. Se marcou fora do tempo, clique no ícone de seta de voltar (**Regravar**): ele recua 1 s do início marcado e grava de novo.
+5. Se marcou fora do tempo, clique no ícone de seta de voltar ao lado de **Marcar**: ele recua 1 s do início marcado e grava de novo (a dica do ícone fala em português).
 6. Repita para cada frase e clique em **Salvar**.
 
 O player mostra o tempo corrente; início e fim aparecem nos campos de tempo da frase.
