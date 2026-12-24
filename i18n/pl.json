@@ -532,6 +532,10 @@
           "title": "Skróty klawiszowe",
           "desc": "Pełna tabela według kontekstu."
         },
+        "editorGuide": {
+          "title": "Lyrics Editor guide",
+          "desc": "Create and edit lyrics step by step (Piano and Classic)."
+        },
         "manual": {
           "title": "Kompletny podręcznik",
           "desc": "Każde narzędzie, sekcja po sekcji."

@@ -520,6 +520,10 @@
           "title": "कीबोर्ड शॉर्टकट",
           "desc": "संदर्भ अनुसार पूरी तालिका।"
         },
+        "editorGuide": {
+          "title": "Lyrics Editor guide",
+          "desc": "Create and edit lyrics step by step (Piano and Classic)."
+        },
         "manual": {
           "title": "पूर्ण मैनुअल",
           "desc": "सभी टूल, खंड दर खंड।"

@@ -520,6 +520,10 @@
           "title": "키보드 단축키",
           "desc": "상황별 전체 표."
         },
+        "editorGuide": {
+          "title": "Lyrics Editor guide",
+          "desc": "Create and edit lyrics step by step (Piano and Classic)."
+        },
         "manual": {
           "title": "전체 매뉴얼",
           "desc": "모든 도구를 항목별로."

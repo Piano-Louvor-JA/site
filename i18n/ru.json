@@ -773,6 +773,10 @@
           "title": "Горячие клавиши",
           "desc": "Полная таблица по контексту."
         },
+        "editorGuide": {
+          "title": "Lyrics Editor guide",
+          "desc": "Create and edit lyrics step by step (Piano and Classic)."
+        },
         "manual": {
           "title": "Полное руководство",
           "desc": "Все инструменты, раздел за разделом."

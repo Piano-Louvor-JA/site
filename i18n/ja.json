@@ -520,6 +520,10 @@
           "title": "キーボードショートカット",
           "desc": "状況別の完全な一覧。"
         },
+        "editorGuide": {
+          "title": "Lyrics Editor guide",
+          "desc": "Create and edit lyrics step by step (Piano and Classic)."
+        },
         "manual": {
           "title": "完全マニュアル",
           "desc": "すべてのツールを項目ごとに。"

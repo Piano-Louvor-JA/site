@@ -528,6 +528,10 @@
           "title": "Keyboard shortcuts",
           "desc": "Full table by context."
         },
+        "editorGuide": {
+          "title": "Lyrics Editor guide",
+          "desc": "Create and edit lyrics step by step (Piano and Classic)."
+        },
         "manual": {
           "title": "Complete manual",
           "desc": "Every tool, section by section."

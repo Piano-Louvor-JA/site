@@ -528,6 +528,10 @@
           "title": "Scorciatoie da tastiera",
           "desc": "Tabella completa per contesto."
         },
+        "editorGuide": {
+          "title": "Lyrics Editor guide",
+          "desc": "Create and edit lyrics step by step (Piano and Classic)."
+        },
         "manual": {
           "title": "Manuale completo",
           "desc": "Ogni strumento, sezione per sezione."

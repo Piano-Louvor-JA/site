@@ -520,6 +520,10 @@
           "title": "اختصارات لوحة المفاتيح",
           "desc": "جدول كامل حسب السياق."
         },
+        "editorGuide": {
+          "title": "Lyrics Editor guide",
+          "desc": "Create and edit lyrics step by step (Piano and Classic)."
+        },
         "manual": {
           "title": "الدليل الكامل",
           "desc": "جميع الأدوات، قسمًا بعد قسم."

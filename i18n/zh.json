@@ -516,6 +516,10 @@
           "title": "键盘快捷键",
           "desc": "按场景的完整列表。"
         },
+        "editorGuide": {
+          "title": "Lyrics Editor guide",
+          "desc": "Create and edit lyrics step by step (Piano and Classic)."
+        },
         "manual": {
           "title": "完整手册",
           "desc": "所有工具，逐节讲解。"

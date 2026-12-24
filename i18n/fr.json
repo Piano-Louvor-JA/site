@@ -571,6 +571,10 @@
           "title": "Raccourcis clavier",
           "desc": "Tableau complet par contexte."
         },
+        "editorGuide": {
+          "title": "Lyrics Editor guide",
+          "desc": "Create and edit lyrics step by step (Piano and Classic)."
+        },
         "manual": {
           "title": "Manuel complet",
           "desc": "Tous les outils, section par section."
