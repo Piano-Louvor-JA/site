@@ -28,14 +28,14 @@ O Editor de Letras é a tela do PIANO que organiza uma letra por estrofes, marca
 
 ## 1. Criar coletânea ou música
 
-<img src="/docs/editor/editor-abrir-colecao-pt.png" alt="Criar coletânea no editor do PIANO" width="1280" height="800" loading="lazy">
+<img src="/img/docs-editor/editor-abrir-colecao-pt.png" alt="Criar coletânea no editor do PIANO" width="1440" height="900" loading="lazy">
 
 1. Clique em **Nova coletânea**, escreva o título e confirme.
 2. Dentro da coletânea, clique em **Novo single**, escreva o título da música e confirme.
 
 ## 2. Colar letra (bloco)
 
-<img src="/docs/editor/editor-colar-letra-pt.png" alt="Colar bloco de letra no editor" width="1280" height="800" loading="lazy">
+<img src="/img/docs-editor/editor-colar-letra-pt.png" alt="Colar bloco de letra no editor" width="1440" height="900" loading="lazy">
 
 O bloco de letra é o texto inteiro da música, com linhas em branco separando as estrofes.
 
@@ -47,7 +47,7 @@ Cada estrofe vira um bloco editável do editor.
 
 ## 3. Editar estrofe
 
-<img src="/docs/editor/editor-editar-estrofe-pt.png" alt="Editar estrofe no editor" width="1280" height="800" loading="lazy">
+<img src="/img/docs-editor/editor-editar-estrofe-pt.png" alt="Editar estrofe no editor" width="1440" height="900" loading="lazy">
 
 Clique em qualquer estrofe para editar:
 
@@ -61,7 +61,7 @@ Clique em qualquer estrofe para editar:
 
 ## 4. Marcar tempo
 
-<img src="/docs/editor/editor-marcar-tempo-pt.png" alt="Marcar tempo da letra" width="1280" height="800" loading="lazy">
+<img src="/img/docs-editor/editor-marcar-tempo-pt.png" alt="Marcar tempo da letra" width="1440" height="900" loading="lazy">
 
 O marcador sincroniza a letra com o áudio.
 
@@ -75,7 +75,7 @@ O player mostra o tempo corrente; início e fim aparecem nos campos de tempo da 
 
 ## 5. Fundo
 
-<img src="/docs/editor/editor-fundo-pt.png" alt="Definir fundo da letra" width="1280" height="800" loading="lazy">
+<img src="/img/docs-editor/editor-fundo-pt.png" alt="Definir fundo da letra" width="1440" height="900" loading="lazy">
 
 Defina o fundo da letra (projeção):
 
@@ -86,7 +86,7 @@ Use uma imagem de fundo diferente por estrofe, se quiser. Para remover, clique e
 
 ## 6. Ouvir / prévia e controles do player
 
-<img src="/docs/editor/editor-previa-player-pt.png" alt="Prévia e player" width="1280" height="800" loading="lazy">
+<img src="/img/docs-editor/editor-previa-player-pt.png" alt="Prévia e player" width="1440" height="900" loading="lazy">
 
 O player controla a prévia e as marcações:
 
@@ -100,7 +100,7 @@ Use a prévia antes de salvar para confirmar marcações e fundo.
 
 ## 7. Trocar layout (Piano / Clássico)
 
-<img src="/docs/editor/editor-trocar-layout-pt.png" alt="Trocar layout do editor" width="1280" height="800" loading="lazy">
+<img src="/img/docs-editor/editor-trocar-layout-pt.png" alt="Trocar layout do editor" width="1440" height="900" loading="lazy">
 
 No cabeçalho do editor, clique no seletor de layout e escolha **Piano** ou **Clássico**. A letra e as marcações se mantêm; muda apenas a disposição da tela de projeção.
 
