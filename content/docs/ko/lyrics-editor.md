@@ -136,4 +136,10 @@ PIANO LouvorJA의 가사 편집기(Piano 또는 클래식)로 예배 시간에 �
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > PIANO 2.0.0에서 검증됨(커밋 3afa58f1, 라벨과 단축키는 커밋 3afa58f1의 코드로 확인), Linux, 2026-12-24. PII가 없는 데모 데이터.
+
+<!-- piano-dev-note-end -->

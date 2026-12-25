@@ -136,4 +136,10 @@ translation_review: pending-native
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > Проверено в PIANO 2.0.0 (коммит 3afa58f1; подписи и клавиши сверены с кодом коммита 3afa58f1) в Linux, 24.12.2026. Демонстрационные данные без PII.
+
+<!-- piano-dev-note-end -->

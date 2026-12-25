@@ -136,4 +136,10 @@ Kısayollar PIANO 2.0.0 kodundan okunmuştur (şarkı sözü düzenleyici ve mod
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > PIANO 2.0.0'da doğrulandı (commit 3afa58f1; etiketler ve kısayollar 3afa58f1 commit'inin koduyla kontrol edildi), Linux, 24/12/2026. PII içermeyen gösterim verileri.
+
+<!-- piano-dev-note-end -->

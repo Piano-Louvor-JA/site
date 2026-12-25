@@ -135,4 +135,10 @@ Atalhos lidos do código do PIANO 2.0.0 (editor de letras e atalhos de módulo).
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > Validado no PIANO 2.0.0 (commit 3afa58f1; rótulos e atalhos conferidos no código do commit 3afa58f1) em Linux, 24/12/2026. Dados de demonstração sem PII.
+
+<!-- piano-dev-note-end -->

@@ -136,4 +136,10 @@ Skróty odczytane z kodu PIANO 2.0.0 (edytor tekstu i skróty modułów). Klawis
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > Zweryfikowano w PIANO 2.0.0 (commit 3afa58f1; etykiety i skróty sprawdzone w kodzie commita 3afa58f1) na Linuksie, 24.12.2026. Dane demonstracyjne bez PII.
+
+<!-- piano-dev-note-end -->

@@ -136,4 +136,10 @@ PIANO LouvorJA の歌詞エディター（Piano またはクラシック）を�
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > PIANO 2.0.0（コミット 3afa58f1。ラベルとショートカットはコミット 3afa58f1 のコードで確認）で Linux 上にて 2026/12/24 に検証。個人情報を含まないデモデータを使用。
+
+<!-- piano-dev-note-end -->

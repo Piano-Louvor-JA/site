@@ -136,4 +136,10 @@ Raccourcis lus dans le code de PIANO 2.0.0 (éditeur de paroles et raccourcis de
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > Validé sur PIANO 2.0.0 (commit 3afa58f1 ; libellés et raccourcis vérifiés dans le code du commit 3afa58f1) sous Linux, 24/12/2026. Données de démonstration sans PII.
+
+<!-- piano-dev-note-end -->

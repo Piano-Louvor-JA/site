@@ -136,4 +136,10 @@ translation_review: pending-native
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > تم التحقق في PIANO 2.0.0 (الإيداع 3afa58f1؛ التسميات والاختصارات روجعت على كود الإيداع 3afa58f1) على Linux بتاريخ 24/12/2026. بيانات عرض توضيحية دون بيانات شخصية.
+
+<!-- piano-dev-note-end -->

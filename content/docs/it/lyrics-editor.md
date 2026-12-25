@@ -136,4 +136,10 @@ Scorciatoie lette dal codice di PIANO 2.0.0 (editor dei testi e scorciatoie di m
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > Validato su PIANO 2.0.0 (commit 3afa58f1; etichette e scorciatoie verificate nel codice del commit 3afa58f1) su Linux, 24/12/2026. Dati dimostrativi senza PII.
+
+<!-- piano-dev-note-end -->

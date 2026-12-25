@@ -136,4 +136,10 @@ Sneltoetsen gelezen uit de code van PIANO 2.0.0 (teksteditor en modulesneltoetse
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > Gevalideerd op PIANO 2.0.0 (commit 3afa58f1; labels en sneltoetsen gecontroleerd in de code van commit 3afa58f1) op Linux, 24/12/2026. Demogegevens zonder PII.
+
+<!-- piano-dev-note-end -->

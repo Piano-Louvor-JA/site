@@ -136,4 +136,10 @@ Atajos leídos del código de PIANO 2.0.0 (editor de letras y atajos de módulo)
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > Validado en PIANO 2.0.0 (commit 3afa58f1; etiquetas y atajos comprobados en el código del commit 3afa58f1) en Linux, 24/12/2026. Datos de demostración sin PII.
+
+<!-- piano-dev-note-end -->

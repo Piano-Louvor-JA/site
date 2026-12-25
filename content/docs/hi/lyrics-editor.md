@@ -136,4 +136,10 @@ PIANO LouvorJA के गीत संपादक (Piano या क्लास
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > PIANO 2.0.0 (कमिट 3afa58f1; लेबल और शॉर्टकट कमिट 3afa58f1 के कोड से जाँचे गए) पर Linux में 24/12/2026 को सत्यापित। PII रहित डेमो डेटा।
+
+<!-- piano-dev-note-end -->

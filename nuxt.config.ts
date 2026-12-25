@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { stripDevNote } from './server/utils/strip-dev-note'
 
 const siteVersion = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
   .version as string
@@ -175,6 +176,10 @@ export default defineNuxtConfig({
 
   // F2.5 — rotas de docs geradas do conteúdo (crawlLinks segue false; enumeramos nós)
   hooks: {
+    // Strip dev note from content before parse (removes before HTML rendering)
+    'content:file:beforeParse': (ctx) => {
+      ctx.file.body = stripDevNote(ctx.file.body, { isDev: process.env.NODE_ENV !== 'production' })
+    },
     'nitro:build:before': async (nitro) => {
       try {
         // ESM-safe imports (nuxt.config é ESM)
@@ -288,7 +293,9 @@ export default defineNuxtConfig({
             const title = raw.match(/^title:\s*(.+)$/m)?.[1]?.trim() ?? p.slug
             const reviewed = raw.match(/^reviewed_at:\s*(.+)$/m)?.[1]?.trim() ?? '—'
             const body = raw.replace(/^---[\s\S]*?---\n/, '')
-            return `\n---\n\n# ${title}\n\nSource: ${siteUrl}/docs/${p.slug}\n\nReviewed: ${reviewed}\n\n${body}\n`
+            // Strip dev note in production (llms-full.txt is always production output)
+            const strippedBody = stripDevNote(body, { isDev: false })
+            return `\n---\n\n# ${title}\n\nSource: ${siteUrl}/docs/${p.slug}\n\nReviewed: ${reviewed}\n\n${strippedBody}\n`
           })
           .sort((a, b) => a.localeCompare(b, 'pt-BR'))
         let manual = ''
@@ -299,7 +306,7 @@ export default defineNuxtConfig({
         }
         writeFileSync(
           resolve(publicDir, 'llms-full.txt'),
-          `# PIANO LouvorJA — Documentação completa\n\n<${siteUrl}/docs>\n${llmsPages.join('')}\n${manual ? `\n---\n\n# Manual do usuário (integral)\n\n${manual}\n` : ''}`,
+          `# PIANO LouvorJA — Documentação completa\n\n<${siteUrl}/docs>\n${llmsPages.join('')}${manual ? `\n---\n\n# Manual do usuário (integral)\n\n${manual}\n` : ''}`,
         )
       } catch {
         // content/docs ausente no primeiro build — nada a injetar

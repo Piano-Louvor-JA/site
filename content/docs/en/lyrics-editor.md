@@ -135,4 +135,10 @@ Shortcuts read from the PIANO 2.0.0 code (lyrics editor and module shortcuts). K
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > Validated on PIANO 2.0.0 (commit 3afa58f1; labels and shortcuts checked against the code of commit 3afa58f1) on Linux, 24/12/2026. Demo data without PII.
+
+<!-- piano-dev-note-end -->

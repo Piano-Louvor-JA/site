@@ -136,4 +136,10 @@ translation_review: pending-native
 
 ---
 
+<!-- piano-dev-note-start -->
+
+---
+
 > 已在 PIANO 2.0.0（提交 3afa58f1；标签和快捷键已对照提交 3afa58f1 的代码核实）于 Linux 上验证，2026 年 12 月 24 日。演示数据不含 PII。
+
+<!-- piano-dev-note-end -->
