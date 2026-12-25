@@ -476,9 +476,11 @@
       margin: 1rem 0;
     }
 
-    :deep(table) {
-      overflow-x: auto;
-      margin: 1rem 0;
+    @media (max-width: 900px) {
+      :deep(table) {
+        display: block;
+        overflow-x: auto;
+      }
     }
   }
 
