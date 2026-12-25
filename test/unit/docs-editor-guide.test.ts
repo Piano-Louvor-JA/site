@@ -114,7 +114,6 @@ describe('guia do Editor — 15 idiomas (RF-13b/19)', () => {
     for (const k of ['nav_order: 7', 'platform: app', 'reviewed_at: 2026-12-24', 'toc: true']) {
       expect(fm, `${l}: ${k}`).toContain(k)
     }
-    expect(/slides/i.test(md), `${l}: citou Slides`).toBe(true)
     const pending = /^translation_review: pending-native$/m.test(fm)
     expect(pending, `${l}: translation_review`).toBe(l !== 'pt-BR' && l !== 'en')
   })
@@ -159,10 +158,54 @@ describe('guia do Editor — glossário travado nas chaves do app (RF-21)', () =
     'classic',
     'slides',
   ]
+  const strip = (v: string) => v.replace(/\s*[({（]\{n\}[)}）]/, '').trim()
+  it.each(LOCALES)('%s: layout Slides aparece com o rótulo do app em todos os pontos', (l) => {
+    const md = read(l)
+    const label = strip(gl.terms[l]!.slides!)
+    const lines = md.split('\n')
+    const fmEnd = lines.indexOf('---', 1)
+    const body = lines.slice(fmEnd + 1)
+    const inFm = (key: string) => lines.slice(0, fmEnd).find((x) => x.startsWith(`${key}:`)) ?? ''
+    // introdução: 1º parágrafo após o H1
+    const h1 = body.findIndex((x) => /^# /.test(x))
+    const intro = body.slice(h1 + 1).find((x) => x.trim() && !x.startsWith('>')) ?? ''
+    // "Antes de começar": 1º bloco-citação
+    const before = body.find((x) => x.startsWith('>')) ?? ''
+    // seção 6 (player): último item de lista antes do H2 seguinte; seção 7: título + corpo
+    const h2 = body.map((x, i) => (/^## /.test(x) ? i : -1)).filter((i) => i >= 0)
+    // seções numeradas ("## 6. …" / "## 7. …"); a última H2 é "Problemas comuns"
+    const num = (n: number) => h2.findIndex((i) => body[i]!.startsWith(`## ${n}.`))
+    const sec = (k: number) =>
+      body.slice(h2[k]!, h2[k + 1] ?? body.length).filter((x) => !x.startsWith('<img'))
+    expect(num(6), `${l}: seção 6`).toBeGreaterThan(-1)
+    expect(num(7), `${l}: seção 7`).toBeGreaterThan(-1)
+    const player = sec(num(6))
+      .filter((x) => /^- /.test(x))
+      .at(-1)!
+    const switchSec = sec(num(7))
+    const switchTitle = switchSec[0]!
+    const switchBody = switchSec.slice(1).join('\n')
+    // "Problemas comuns": última linha da tabela (Layout não muda)
+    const problems = sec(h2.length - 1)
+      .filter((x) => x.startsWith('|'))
+      .at(-1)!
+    const points: Record<string, string> = {
+      descrição: inFm('description'),
+      introdução: intro,
+      'antes de começar': before,
+      'player (K sem efeito)': player,
+      'título Trocar layout': switchTitle,
+      'texto Trocar layout': switchBody,
+      'problemas comuns': problems,
+    }
+    for (const [name, text] of Object.entries(points)) {
+      expect(text, `${l}: ${name} sem o rótulo "${label}"`).toContain(label)
+    }
+  })
+
   it('glossário cobre os 15 idiomas', () => {
     expect(Object.keys(gl.terms).sort()).toEqual([...LOCALES].sort())
   })
-  const strip = (v: string) => v.replace(/\s*[({（]\{n\}[)}）]/, '').trim()
   it.each(LOCALES)('%s: usa o valor literal do app', (l) => {
     const md = read(l)
     for (const k of REQUIRED) {

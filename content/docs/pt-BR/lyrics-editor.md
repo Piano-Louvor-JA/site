@@ -102,6 +102,8 @@ Use a prévia antes de salvar para confirmar marcações e fundo.
 
 <img src="/img/docs-editor/editor-trocar-layout.png" alt="Trocar layout do editor" width="1280" height="800" loading="lazy">
 
+<img src="/img/docs-editor/editor-layout-slides.png" alt="Layout Slides do editor" width="1280" height="800" loading="lazy">
+
 No cabeçalho do editor, clique em **Layout** e escolha **Piano**, **Clássico** ou **Slides**. A letra e as marcações se mantêm; muda apenas a disposição da tela do editor.
 
 ## Atalhos do editor

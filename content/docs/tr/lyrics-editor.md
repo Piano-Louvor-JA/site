@@ -1,6 +1,6 @@
 ---
 title: Şarkı Sözü Düzenleyici kılavuzu
-description: PIANO LouvorJA'nın Şarkı Sözü Düzenleyicisinde (Piano, Klasik ve Slides düzenleri) ilahi sözlerini dış yardım almadan adım adım oluşturmayı öğrenin.
+description: PIANO LouvorJA'nın Şarkı Sözü Düzenleyicisinde (Piano, Klasik ve Slaytlar düzenleri) ilahi sözlerini dış yardım almadan adım adım oluşturmayı öğrenin.
 nav_order: 7
 platform: app
 reviewed_at: 2026-12-24
@@ -10,9 +10,9 @@ translation_review: pending-native
 
 # Şarkı Sözü Düzenleyici kılavuzu
 
-PIANO LouvorJA'nın Şarkı Sözü Düzenleyicisi (Piano, Klasik ve Slides) ile ibadette yansıtılacak ilahi sözlerini oluşturun ve düzenleyin. Bu kılavuz her adımı gerçek uygulamanın ekran görüntüleriyle gösterir.
+PIANO LouvorJA'nın Şarkı Sözü Düzenleyicisi (Piano, Klasik ve Slaytlar) ile ibadette yansıtılacak ilahi sözlerini oluşturun ve düzenleyin. Bu kılavuz her adımı gerçek uygulamanın ekran görüntüleriyle gösterir.
 
-> **Başlamadan önce:** bu kılavuz **Piano**, **Klasik** ve **Slides** düzenleri için geçerlidir. Ekran görüntüleri arayüzü Portekizce gösterir; metindeki düğme adları uygulamanın diline uyar.
+> **Başlamadan önce:** bu kılavuz **Piano**, **Klasik** ve **Slaytlar** düzenleri için geçerlidir. Ekran görüntüleri arayüzü Portekizce gösterir; metindeki düğme adları uygulamanın diline uyar.
 
 ## Nedir
 
@@ -95,15 +95,17 @@ Oynatıcı önizlemeyi ve işaretleri denetler:
 - 🔊: ses düzeyini ayarlar.
 - 🔇: sesi kapatır / açar.
 - Konum çubuğu: geçerli zamanı değiştirmek için sürükleyin.
-- **Piano** düzeninde oynatıcıyı gizle simgesi (veya `K` tuşu) yalnızca yüzen oynatıcıyı bırakır; geri dönmek için yüzen oynatıcının geri yükle düğmesini kullanın veya `K` tuşuna yeniden basın. **Klasik** ve **Slides** düzenlerinde oynatıcı sabittir ve `K` tuşu işlevsizdir.
+- **Piano** düzeninde oynatıcıyı gizle simgesi (veya `K` tuşu) yalnızca yüzen oynatıcıyı bırakır; geri dönmek için yüzen oynatıcının geri yükle düğmesini kullanın veya `K` tuşuna yeniden basın. **Klasik** ve **Slaytlar** düzenlerinde oynatıcı sabittir ve `K` tuşu işlevsizdir.
 
 Kaydetmeden önce işaretleri ve arka planı doğrulamak için önizlemeyi kullanın.
 
-## 7. Düzeni değiştirme (Piano / Klasik / Slides)
+## 7. Düzeni değiştirme (Piano / Klasik / Slaytlar)
 
 <img src="/img/docs-editor/editor-trocar-layout.png" alt="Düzenleyici düzenini değiştirme" width="1280" height="800" loading="lazy">
 
-Düzenleyicinin üst kısmında **Düzen**'e tıklayın ve **Piano**, **Klasik** veya **Slides**'i seçin. Sözler ve işaretler korunur; yalnızca düzenleyici ekranının yerleşimi değişir.
+<img src="/img/docs-editor/editor-layout-slides.png" alt="Düzenleyicinin Slaytlar düzeni" width="1280" height="800" loading="lazy">
+
+Düzenleyicinin üst kısmında **Düzen**'e tıklayın ve **Piano**, **Klasik** veya **Slaytlar**'ı seçin. Sözler ve işaretler korunur; yalnızca düzenleyici ekranının yerleşimi değişir.
 
 ## Düzenleyici kısayolları
 
@@ -132,7 +134,7 @@ Kısayollar PIANO 2.0.0 kodundan okunmuştur (şarkı sözü düzenleyici ve mod
 | İşaretle devre dışı                    | **Ses ekle**'ye tıklayın ve sesi çalın: **İşaretle** ve **Fim** yalnızca ses çalarken çalışır.                  |
 | İşaret kaydedilmiyor                   | **İşaretle**'ye tıkladığınızda sesin çaldığından ve odağın bir metin alanında olmadığından emin olun.           |
 | Arka plan yansıtılmıyor                | Görselin doğrudan adresini veya **Arka plan görseli yükle**'yi kullanın; yüklenmezse kaldırıp yeniden yükleyin. |
-| Düzen değişmiyor                       | Üst kısımdaki **Düzen**'e tıklayın ve **Piano**, **Klasik** veya **Slides**'i seçin.                            |
+| Düzen değişmiyor                       | Üst kısımdaki **Düzen**'e tıklayın ve **Piano**, **Klasik** veya **Slaytlar**'ı seçin.                          |
 
 <!-- piano-dev-note-start -->
 

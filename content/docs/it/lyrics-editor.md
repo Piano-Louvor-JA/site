@@ -1,6 +1,6 @@
 ---
 title: Guida all'Editor dei testi
-description: Impara a creare i testi degli inni nell'Editor dei testi di PIANO LouvorJA (layout Piano, Classico e Slides) passo dopo passo, senza aiuto esterno.
+description: Impara a creare i testi degli inni nell'Editor dei testi di PIANO LouvorJA (layout Piano, Classico e Diapositive) passo dopo passo, senza aiuto esterno.
 nav_order: 7
 platform: app
 reviewed_at: 2026-12-24
@@ -10,9 +10,9 @@ translation_review: pending-native
 
 # Guida all'Editor dei testi
 
-Crea e modifica i testi degli inni da proiettare durante il culto con l'Editor dei testi di PIANO LouvorJA (Piano, Classico ou Slides). Questa guida mostra ogni passaggio con schermate dell'applicazione reale.
+Crea e modifica i testi degli inni da proiettare durante il culto con l'Editor dei testi di PIANO LouvorJA (Piano, Classico o Diapositive). Questa guida mostra ogni passaggio con schermate dell'applicazione reale.
 
-> **Prima di iniziare:** questa guida vale per i layout **Piano** e **Classico**. Le schermate mostrano l'interfaccia in portoghese; i nomi dei pulsanti nel testo seguono la lingua dell'applicazione.
+> **Prima di iniziare:** questa guida vale per i layout **Piano**, **Classico** e **Diapositive**. Le schermate mostrano l'interfaccia in portoghese; i nomi dei pulsanti nel testo seguono la lingua dell'applicazione.
 
 ## Che cos'è
 
@@ -95,15 +95,17 @@ Il lettore controlla l'anteprima e i segni di tempo:
 - 🔊: regola il volume.
 - 🔇: silenzia / riattiva l'audio.
 - Barra di posizione: trascina per cambiare il tempo corrente.
-- Nel layout **Piano**, l'icona per nascondere il lettore (o il tasto `K`) lascia solo il lettore flottante; per tornare indietro, usa il pulsante di ripristino del lettore flottante o premi di nuovo `K`.
+- Nel layout **Piano**, l'icona per nascondere il lettore (o il tasto `K`) lascia solo il lettore flottante; per tornare indietro, usa il pulsante di ripristino del lettore flottante o premi di nuovo `K`. Nei layout **Classico** e **Diapositive** il lettore è fisso e `K` non ha effetto.
 
 Usa l'anteprima prima di salvare per confermare segni di tempo e sfondo.
 
-## 7. Cambiare layout (Piano / Classic / Slides)
+## 7. Cambiare layout (Piano / Classico / Diapositive)
 
 <img src="/img/docs-editor/editor-trocar-layout.png" alt="Cambiare il layout dell'editor" width="1280" height="800" loading="lazy">
 
-Nell'intestazione dell'editor, fai clic su **Layout** e scegli **Piano** o **Classico**. Il testo e i segni di tempo restano; cambia solo la disposizione della schermata dell'editor.
+<img src="/img/docs-editor/editor-layout-slides.png" alt="Layout Diapositive dell'editor" width="1280" height="800" loading="lazy">
+
+Nell'intestazione dell'editor, fai clic su **Layout** e scegli **Piano**, **Classico** o **Diapositive**. Il testo e i segni di tempo restano; cambia solo la disposizione della schermata dell'editor.
 
 ## Scorciatoie dell'editor
 
@@ -132,7 +134,7 @@ Scorciatoie lette dal codice di PIANO 2.0.0 (editor dei testi e scorciatoie di m
 | Segna è disattivato                 | Fai clic su **Aggiungi audio** e avvia l'audio: **Segna** e **Fim** funzionano solo con l'audio in riproduzione.   |
 | Il segno non viene registrato       | Verifica che l'audio sia in riproduzione quando fai clic su **Segna** e che il focus non sia in un campo di testo. |
 | Lo sfondo non viene proiettato      | Usa l'indirizzo diretto dell'immagine o **Carica immagine di sfondo**; rimuovila e ricaricala se non si carica.    |
-| Il layout non cambia                | Fai clic su **Layout** nell'intestazione e scegli **Piano** o **Classico**.                                        |
+| Il layout non cambia                | Fai clic su **Layout** nell'intestazione e scegli **Piano**, **Classico** o **Diapositive**.                       |
 
 <!-- piano-dev-note-start -->
 

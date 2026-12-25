@@ -102,6 +102,8 @@ Use preview before saving to confirm marks and background.
 
 <img src="/img/docs-editor/editor-trocar-layout.png" alt="Switch editor layout" width="1280" height="800" loading="lazy">
 
+<img src="/img/docs-editor/editor-layout-slides.png" alt="Editor Slides layout" width="1280" height="800" loading="lazy">
+
 In the editor header, click **Layout** and choose **Piano**, **Classic**, or **Slides**. Lyric and marks are kept; only the editor screen arrangement changes.
 
 ## Editor shortcuts
