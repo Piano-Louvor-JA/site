@@ -700,6 +700,14 @@
         display: flex;
       }
     }
+
+    /* Nome do idioma varia de tamanho e empurra o menu para fora da tela;
+       o aria-label do botão já traz o nome. */
+    @media (max-width: 480px) {
+      &__lang-code {
+        display: none;
+      }
+    }
   }
 
   // Mobile menu transition
