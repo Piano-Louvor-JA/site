@@ -306,7 +306,7 @@ export default defineNuxtConfig({
         }
         writeFileSync(
           resolve(publicDir, 'llms-full.txt'),
-          `# PIANO LouvorJA — Documentação completa\n\n<${siteUrl}/docs>\n${llmsPages.join('')}${manual ? `\n---\n\n# Manual do usuário (integral)\n\n${manual}\n` : ''}`,
+          `# PIANO LouvorJA — Documentação completa\n\n<${siteUrl}/docs>\n${llmsPages.join('\n')}${manual ? `\n---\n\n# Manual do usuário (integral)\n\n${manual}\n` : ''}`,
         )
       } catch {
         // content/docs ausente no primeiro build — nada a injetar

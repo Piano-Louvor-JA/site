@@ -468,6 +468,18 @@
       padding-left: 1rem;
       color: rgba(255, 255, 255, 0.75);
     }
+
+    :deep(img) {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1rem 0;
+    }
+
+    :deep(table) {
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
   }
 
   .doc-footer {
