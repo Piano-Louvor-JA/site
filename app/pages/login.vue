@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
   /**
    * SPEC piano-site-area-membro v1.0.0 (frozen) — S1: login de membro.
    * NÃO-PÚBLICO (AC12): sem link na nav pública, noindex/nofollow.
@@ -10,6 +11,7 @@
   definePageMeta({ layout: 'default' })
 
   const { t } = useI18n()
+  const friendly = useFriendlyError()
 
   useHead({
     title: t('memberLogin.title') + ' · Piano Louvor JA',
@@ -76,7 +78,8 @@
     if (msg.includes('popup-closed')) {
       return t('memberLogin.errors.googleCancelled')
     }
-    return msg
+    // Não reconhecido: devmode mostra o cru; produção, amigável (cru vai à telemetria).
+    return friendly(new Error(msg))
   }
 
   // Já logado → direto pra área

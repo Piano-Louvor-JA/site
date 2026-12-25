@@ -81,6 +81,9 @@ overrides:
   source-map-js: '>=1.2.2'
   tinypool: '>=2.1.2'
   handlebars: '>=4.7.10'
+  # GHSA-42h4-gpjh-8xhf / GHSA-67qx-9g9r-35qr: domutils <=4.0.2 (via html-to-text).
+  # O 4.0.3 citado no advisory não foi publicado; 4.1.2 é a correção disponível.
+  'htmlparser2>domutils': '4.1.2'
 
 # extract-zip 2.0.2 (correção do GHSA) ainda não foi publicado no npm.
 # Entra só via @lhci/cli > lighthouse > puppeteer, ferramenta de dev.
