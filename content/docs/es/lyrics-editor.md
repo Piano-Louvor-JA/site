@@ -109,20 +109,20 @@ En la cabecera del editor, haz clic en **Diseño** y elige **Piano**, **Clásico
 
 ## Atajos del editor
 
-| Acción                     | Atajo (Windows/Linux) | Observación                   |
-| -------------------------- | --------------------- | ----------------------------- |
-| Nueva estrofa              | `Ctrl + N`            | Botón **Nueva estrofa**       |
-| Mostrar / ocultar letra    | `Ctrl + L`            | Panel **Letra**               |
-| Reproducir / pausar        | `Espacio`             | Solo con audio vinculado      |
-| Marcar inicio de la frase  | `Enter`               | Con el audio en reproducción  |
-| Marcar fin de la frase     | `Shift + Enter`       | Con el audio en reproducción  |
-| Frase anterior / siguiente | `↑` / `↓`             | Mueve la frase activa         |
-| Retroceder / avanzar audio | `←` / `→`             | 2 s; con `Shift`, 100 ms      |
-| Reproductor flotante       | `K`                   | Só no layout Piano, com áudio |
-| Ocultar / mostrar paneles  | `J`                   | Panel lateral del editor      |
-| Volumen − / +              | `-` / `+`             | 10 % por pulsación            |
-| Silencio                   | `M`                   | Con audio vinculado           |
-| Volver                     | `Backspace`           | Botón **Volver**              |
+| Acción                     | Atajo (Windows/Linux) | Observación                         |
+| -------------------------- | --------------------- | ----------------------------------- |
+| Nueva estrofa              | `Ctrl + N`            | Botón **Nueva estrofa**             |
+| Mostrar / ocultar letra    | `Ctrl + L`            | Panel **Letra**                     |
+| Reproducir / pausar        | `Espacio`             | Solo con audio vinculado            |
+| Marcar inicio de la frase  | `Enter`               | Con el audio en reproducción        |
+| Marcar fin de la frase     | `Shift + Enter`       | Con el audio en reproducción        |
+| Frase anterior / siguiente | `↑` / `↓`             | Mueve la frase activa               |
+| Retroceder / avanzar audio | `←` / `→`             | 2 s; con `Shift`, 100 ms            |
+| Reproductor flotante       | `K`                   | Solo en el diseño Piano y con audio |
+| Ocultar / mostrar paneles  | `J`                   | Panel lateral del editor            |
+| Volumen − / +              | `-` / `+`             | 10 % por pulsación                  |
+| Silencio                   | `M`                   | Con audio vinculado                 |
+| Volver                     | `Backspace`           | Botón **Volver**                    |
 
 Atajos leídos del código de PIANO 2.0.0 (editor de letras y atajos de módulo). Las teclas sin `Ctrl` no funcionan mientras el cursor está en un campo de texto; haz clic fuera del campo antes de usarlas.
 
