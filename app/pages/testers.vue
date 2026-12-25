@@ -56,7 +56,14 @@
     return [...fromApi, ...testers.value.filter((tester) => !apiIds.has(tester.id))]
   })
 
-  const { positiveReports, enabled, pending, hasReports } = useTestersReports()
+  const {
+    positiveReports,
+    enabled,
+    pending,
+    error,
+    hasReports,
+    load: reloadReports,
+  } = useTestersReports()
 
   const recentReports = computed<TesterReport[]>(() => (positiveReports.value ?? []).slice(0, 12))
 
@@ -197,6 +204,18 @@
         <p v-else-if="pending" class="testers__empty">
           {{ $t('testers.reports.loading') }}
         </p>
+        <!-- G19: falha de carregamento distinguível de vazio, com retry -->
+        <div
+          v-else-if="error"
+          class="testers__error"
+          role="alert"
+          data-testid="testers-reports-error"
+        >
+          <p>{{ $t('testers.reports.error') }}</p>
+          <button type="button" data-testid="testers-reports-retry" @click="reloadReports">
+            {{ $t('testers.reports.retry') }}
+          </button>
+        </div>
         <p v-else-if="!hasReports" class="testers__empty">
           {{ $t('testers.reports.empty') }}
         </p>
@@ -409,6 +428,37 @@
       padding: 2rem 1rem;
       background: var(--piano-gray-100);
       border-radius: 12px;
+    }
+
+    &__error {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 2rem 1rem;
+      border: 1px solid var(--piano-border);
+      border-radius: 12px;
+      background: var(--piano-bg-solid);
+      text-align: center;
+
+      p {
+        color: var(--piano-text-primary);
+        font-weight: 600;
+      }
+
+      button {
+        padding: 0.5rem 1.25rem;
+        border: none;
+        border-radius: 999px;
+        background: var(--piano-accent);
+        color: var(--piano-text-on-dark);
+        font-weight: 700;
+        cursor: pointer;
+
+        &:hover {
+          background: var(--piano-accent-hover);
+        }
+      }
     }
 
     &__report-list {

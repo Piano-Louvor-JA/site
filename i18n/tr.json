@@ -1335,6 +1335,8 @@
       }
     },
     "reports": {
+      "error": "Raporlar yüklenemedi.",
+      "retry": "Tekrar dene",
       "title": "Son test raporları",
       "loading": "Raporlar yükleniyor…",
       "empty": "Henüz rapor yok.",

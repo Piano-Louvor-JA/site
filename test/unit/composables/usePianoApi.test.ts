@@ -13,7 +13,7 @@ vi.stubGlobal('localStorage', {
 const fetchMock = vi.fn()
 vi.stubGlobal('$fetch', fetchMock)
 
-import { usePianoApi } from '~/composables/usePianoApi'
+import { usePianoApi, describeApiError, sessionExpired } from '~/composables/usePianoApi'
 
 describe('usePianoApi', () => {
   beforeEach(() => {
@@ -647,5 +647,43 @@ describe('usePianoApi', () => {
     )
     expect(list[0]).toMatchObject({ id: 31, hasAudio: true, officialMusicId: 9 })
     expect(list[1]).toMatchObject({ id: 32, hasAudio: false, officialMusicId: null })
+  })
+
+  // G19 / RF-04 (Emenda 5): causa de falha explícita, sem logout silencioso
+  describe('describeApiError — discrimina a causa da falha', () => {
+    it('401 = credenciais, 403 = permissão, 5xx = servidor, sem status = bloqueio', () => {
+      expect(describeApiError({ status: 401 })).toBe('credentials')
+      expect(describeApiError({ statusCode: 403 })).toBe('forbidden')
+      expect(describeApiError({ status: 404 })).toBe('http')
+      expect(describeApiError({ status: 503 })).toBe('server')
+      expect(describeApiError(new TypeError('Failed to fetch'))).toBe('blocked')
+    })
+  })
+
+  it('401 autenticado marca sessionExpired (aviso "sessão expirada")', async () => {
+    sessionExpired.value = false
+    localStorage.setItem('piano_admin_token', 'tok-velho')
+    fetchMock.mockRejectedValueOnce({ status: 401 })
+    const api = usePianoApi()
+    await expect(api.listCollections()).rejects.toBeDefined()
+    expect(sessionExpired.value).toBe(true)
+  })
+
+  it('401 SEM token (login errado) NÃO marca sessionExpired', async () => {
+    sessionExpired.value = false
+    fetchMock.mockRejectedValueOnce({ status: 401 })
+    const api = usePianoApi()
+    await expect(api.login('a@b.c', 'x')).rejects.toBeDefined()
+    expect(sessionExpired.value).toBe(false)
+  })
+
+  it('login bem-sucedido limpa sessionExpired', async () => {
+    sessionExpired.value = true
+    fetchMock.mockResolvedValueOnce({
+      token: 't',
+      user: { id_user: 1, email: 'a@b.c', displayName: 'A' },
+    })
+    await usePianoApi().login('a@b.c', 'ok')
+    expect(sessionExpired.value).toBe(false)
   })
 })

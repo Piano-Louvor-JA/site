@@ -1335,6 +1335,8 @@
       }
     },
     "reports": {
+      "error": "De verslagen konden niet worden geladen.",
+      "retry": "Opnieuw proberen",
       "title": "Recent test reports",
       "loading": "Loading reports…",
       "empty": "No reports yet.",

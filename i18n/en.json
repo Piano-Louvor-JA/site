@@ -1335,6 +1335,8 @@
       }
     },
     "reports": {
+      "error": "Couldn't load the reports.",
+      "retry": "Try again",
       "title": "Recent test reports",
       "loading": "Loading reports…",
       "empty": "No reports yet.",

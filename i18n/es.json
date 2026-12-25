@@ -1335,6 +1335,8 @@
       }
     },
     "reports": {
+      "error": "No se pudieron cargar los informes.",
+      "retry": "Reintentar",
       "title": "Reportes recientes de pruebas",
       "loading": "Cargando reportes…",
       "empty": "Aún no hay reportes.",

@@ -10,6 +10,22 @@
 import { ref, computed } from 'vue'
 
 const TOKEN_KEY = 'piano_admin_token'
+
+/** G19: true quando uma chamada autenticada tomou 401 (mostrar "sessão expirada") */
+export const sessionExpired = ref(false)
+
+export type ApiErrorCause = 'credentials' | 'forbidden' | 'http' | 'server' | 'blocked'
+
+/** Classifica a falha: 401 credenciais ≠ 403 permissão ≠ 4xx ≠ 5xx ≠ bloqueio (CSP/CORS/rede, sem status) */
+export function describeApiError(error: unknown): ApiErrorCause {
+  const e = (error ?? {}) as { status?: number; statusCode?: number }
+  const status = e.status ?? e.statusCode ?? 0
+  if (status === 401) return 'credentials'
+  if (status === 403) return 'forbidden'
+  if (status >= 500) return 'server'
+  if (status > 0) return 'http'
+  return 'blocked'
+}
 const USER_KEY = 'piano_admin_user'
 
 export type PianoUser = {
@@ -153,7 +169,11 @@ export function usePianoApi() {
         (error as { status?: number; statusCode?: number }).status ??
         (error as { statusCode?: number }).statusCode ??
         0
-      if (status === 401) logout()
+      if (status === 401) {
+        // G19: só é "sessão expirada" se havia token (login errado não é expiração)
+        if (current) sessionExpired.value = true
+        logout()
+      }
       throw error
     }
   }
@@ -164,6 +184,7 @@ export function usePianoApi() {
       body: { email, password },
     })
     saveSession(session)
+    sessionExpired.value = false
     return session
   }
 

@@ -1335,6 +1335,8 @@
       }
     },
     "reports": {
+      "error": "Impossibile caricare le segnalazioni.",
+      "retry": "Riprova",
       "title": "Report di test recenti",
       "loading": "Caricamento report…",
       "empty": "Ancora nessun report.",
