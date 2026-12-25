@@ -171,6 +171,36 @@
   --piano-radius-md: 12px;
   --piano-radius-lg: 20px;
   --piano-radius-full: 9999px;
+
+  // ============================================
+  // Tokens legados em uso porém não declarados
+  // (G20 Emenda 5 — contract test travava referência a token inexistente;
+  // 64+ usos de --piano-accent-text etc. estavam quebrando silenciosamente)
+  // ============================================
+
+  // Aliases semânticos faltantes
+  --piano-text: var(--site-text);
+  --piano-surface: var(--site-surface);
+  --piano-accent-text: var(--site-accent-text);
+  --piano-radius: 16px;
+
+  // Escala numérica de cinzas faltante (valores neutros, os dois temas)
+  --piano-gray-50: #f9fafb;
+  --piano-gray-200: #e5e7eb;
+  --piano-gray-400: #9ca3af;
+  --piano-gray-600: #4b5563;
+  --piano-gray-800: #1f2937;
+
+  // Família --color-* (app/error.vue — página de erro legada)
+  --color-primary: #1a56db;
+  --color-primary-hover: #1e63d0;
+  --color-primary-rgb: 26, 86, 219;
+  --color-surface: #ffffff;
+  --color-border: #e5e7eb;
+  --color-bg-hover: #f3f4f6;
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #6b7280;
 }
 
 *,
