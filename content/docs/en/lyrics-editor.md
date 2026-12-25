@@ -1,6 +1,6 @@
 ---
 title: Lyrics Editor Guide
-description: Learn how to create hymn lyrics in the PIANO LouvorJA Lyrics Editor (Piano and Classic layouts) step by step, without external help.
+description: Learn how to create hymn lyrics in the PIANO LouvorJA Lyrics Editor (Piano, Classic, and Slides layouts) step by step, without external help.
 nav_order: 7
 platform: app
 reviewed_at: 2026-12-24
@@ -9,9 +9,9 @@ toc: true
 
 # Lyrics Editor Guide
 
-Create and edit hymn lyrics for service projection using the PIANO LouvorJA Lyrics Editor (Piano or Classic layout). This guide shows each step with real application screenshots.
+Create and edit hymn lyrics for service projection using the PIANO LouvorJA Lyrics Editor (Piano, Classic, or Slides layout). This guide shows each step with real application screenshots.
 
-> **Before starting:** this guide covers the **Piano** and **Classic** layouts. The screenshots show the interface in Portuguese; button names in the text follow the app language.
+> **Before starting:** this guide covers the **Piano**, **Classic**, and **Slides** layouts. The screenshots show the interface in Portuguese; button names in the text follow the app language.
 
 ## What it is
 
@@ -94,15 +94,15 @@ The player controls preview and time marks:
 - 🔊: adjusts volume.
 - 🔇: mutes / unmutes sound.
 - Position bar: drag to change the current time.
-- In the **Piano** layout, the hide-player icon (or the `K` key) leaves only the floating player; to bring it back, use the floating player's restore button or press `K` again.
+- In the **Piano** layout, the hide-player icon (or the `K` key) leaves only the floating player; for **Classic** and **Slides**, the player is fixed and `K` has no effect.
 
 Use preview before saving to confirm marks and background.
 
-## 7. Switch layout (Piano / Classic)
+## 7. Switch layout (Piano / Classic / Slides)
 
 <img src="/img/docs-editor/editor-trocar-layout.png" alt="Switch editor layout" width="1280" height="800" loading="lazy">
 
-In the editor header, click **Layout** and choose **Piano** or **Classic**. Lyric and marks are kept; only the editor screen arrangement changes.
+In the editor header, click **Layout** and choose **Piano**, **Classic**, or **Slides**. Lyric and marks are kept; only the editor screen arrangement changes.
 
 ## Editor shortcuts
 
@@ -131,7 +131,7 @@ Shortcuts read from the PIANO 2.0.0 code (lyrics editor and module shortcuts). K
 | Mark is disabled                    | Click **Add audio** and play the audio: **Mark** and **End** only work while the audio is playing.     |
 | Mark does not record                | Confirm audio is playing when you click **Mark** and focus is not on a text field.                     |
 | Background does not project         | Use a direct image address or **Upload background image**; remove and upload again if it doesn't load. |
-| Layout does not change              | Click **Layout** in the header and choose **Piano** or **Classic**.                                    |
+| Layout does not change              | Click **Layout** in the header and choose **Piano**, **Classic**, or **Slides**.                       |
 
 <!-- piano-dev-note-start -->
 

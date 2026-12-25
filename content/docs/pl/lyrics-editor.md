@@ -10,7 +10,7 @@ translation_review: pending-native
 
 # Przewodnik po Edytorze tekstu
 
-Twórz i edytuj teksty pieśni do wyświetlania podczas nabożeństwa w Edytorze tekstu PIANO LouvorJA (Piano lub Klasyczny). Ten przewodnik pokazuje każdy krok na zrzutach ekranu prawdziwej aplikacji.
+Twórz i edytuj teksty pieśni do wyświetlania podczas nabożeństwa w Edytorze tekstu PIANO LouvorJA (Piano, Klasyczny oraz Slides). Ten przewodnik pokazuje każdy krok na zrzutach ekranu prawdziwej aplikacji.
 
 > **Zanim zaczniesz:** ten przewodnik dotyczy układów **Piano** i **Klasyczny**. Zrzuty ekranu pokazują interfejs po portugalsku; nazwy przycisków w tekście odpowiadają językowi aplikacji.
 

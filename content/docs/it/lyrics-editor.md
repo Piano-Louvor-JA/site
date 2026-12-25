@@ -1,6 +1,6 @@
 ---
 title: Guida all'Editor dei testi
-description: Impara a creare i testi degli inni nell'Editor dei testi di PIANO LouvorJA (layout Piano e Classico) passo dopo passo, senza aiuto esterno.
+description: Impara a creare i testi degli inni nell'Editor dei testi di PIANO LouvorJA (layout Piano, Classico e Slides) passo dopo passo, senza aiuto esterno.
 nav_order: 7
 platform: app
 reviewed_at: 2026-12-24
@@ -10,7 +10,7 @@ translation_review: pending-native
 
 # Guida all'Editor dei testi
 
-Crea e modifica i testi degli inni da proiettare durante il culto con l'Editor dei testi di PIANO LouvorJA (Piano o Classico). Questa guida mostra ogni passaggio con schermate dell'applicazione reale.
+Crea e modifica i testi degli inni da proiettare durante il culto con l'Editor dei testi di PIANO LouvorJA (Piano, Classico ou Slides). Questa guida mostra ogni passaggio con schermate dell'applicazione reale.
 
 > **Prima di iniziare:** questa guida vale per i layout **Piano** e **Classico**. Le schermate mostrano l'interfaccia in portoghese; i nomi dei pulsanti nel testo seguono la lingua dell'applicazione.
 
@@ -99,7 +99,7 @@ Il lettore controlla l'anteprima e i segni di tempo:
 
 Usa l'anteprima prima di salvare per confermare segni di tempo e sfondo.
 
-## 7. Cambiare layout (Piano / Classico)
+## 7. Cambiare layout (Piano / Classic / Slides)
 
 <img src="/img/docs-editor/editor-trocar-layout.png" alt="Cambiare il layout dell'editor" width="1280" height="800" loading="lazy">
 

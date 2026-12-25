@@ -108,13 +108,13 @@ describe('guia do Editor — 15 idiomas (RF-13b/19)', () => {
     },
   )
 
-  it.each(LOCALES)('%s: frontmatter preservado e sem menção a Slides', (l) => {
+  it.each(LOCALES)('%s: frontmatter preservado e com menção a Slides', (l) => {
     const md = read(l)
     const fm = frontmatter(md)
     for (const k of ['nav_order: 7', 'platform: app', 'reviewed_at: 2026-12-24', 'toc: true']) {
       expect(fm, `${l}: ${k}`).toContain(k)
     }
-    expect(/slides/i.test(md), `${l}: citou Slides`).toBe(false)
+    expect(/slides/i.test(md), `${l}: citou Slides`).toBe(true)
     const pending = /^translation_review: pending-native$/m.test(fm)
     expect(pending, `${l}: translation_review`).toBe(l !== 'pt-BR' && l !== 'en')
   })
@@ -157,6 +157,7 @@ describe('guia do Editor — glossário travado nas chaves do app (RF-21)', () =
     'layout',
     'piano',
     'classic',
+    'slides',
   ]
   it('glossário cobre os 15 idiomas', () => {
     expect(Object.keys(gl.terms).sort()).toEqual([...LOCALES].sort())
