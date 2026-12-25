@@ -134,8 +134,6 @@ Skróty odczytane z kodu PIANO 2.0.0 (edytor tekstu i skróty modułów). Klawis
 | Tło nie jest wyświetlane           | Użyj bezpośredniego adresu obrazu lub **Wyślij obraz tła**; usuń i wyślij ponownie, jeśli się nie wczytuje. |
 | Układ się nie zmienia              | Kliknij **Układ** w nagłówku i wybierz **Piano** lub **Klasyczny**.                                         |
 
----
-
 <!-- piano-dev-note-start -->
 
 ---

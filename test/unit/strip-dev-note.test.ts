@@ -1,5 +1,7 @@
 // Test for strip-dev-note utility
 // SPEC: PIANO site #248 — nota "Validado no PIANO" só em dev, fora de produção
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -91,5 +93,37 @@ describe('DEV_NOTE_MARKER_START and DEV_NOTE_MARKER_END', () => {
 
   it('exports the expected end marker', () => {
     expect(DEV_NOTE_MARKER_END).toBe('<!-- piano-dev-note-end -->')
+  })
+})
+
+describe('stripDevNote on real editor-guide files', () => {
+  const docsDir = resolve(__dirname, '../../content/docs')
+  const locales = readdirSync(docsDir).filter((l) =>
+    existsSync(join(docsDir, l, 'lyrics-editor.md')),
+  )
+
+  it('covers all 15 locales', () => {
+    expect(locales).toHaveLength(15)
+  })
+
+  it.each(locales)('%s: production leaves no note, marker or trailing separator', (locale) => {
+    const md = readFileSync(join(docsDir, locale, 'lyrics-editor.md'), 'utf8')
+    const out = stripDevNote(md, { isDev: false }).trimEnd()
+
+    expect(out).not.toContain('3afa58f1')
+    expect(out).not.toContain('piano-dev-note')
+    expect(out.endsWith('---')).toBe(false)
+  })
+
+  it.each(locales)('%s: dev keeps the note preceded by exactly one separator', (locale) => {
+    const md = readFileSync(join(docsDir, locale, 'lyrics-editor.md'), 'utf8')
+    const out = stripDevNote(md, { isDev: true })
+    const before = out.slice(0, out.indexOf(DEV_NOTE_MARKER_START))
+    const afterStart = out.slice(out.indexOf(DEV_NOTE_MARKER_START))
+
+    expect(out).toContain('3afa58f1')
+    expect(before.trimEnd().endsWith('---')).toBe(false)
+    expect(afterStart.match(/^---$/gm)).toHaveLength(1)
+    expect(afterStart.indexOf('---')).toBeLessThan(afterStart.indexOf('3afa58f1'))
   })
 })

@@ -134,8 +134,6 @@ Sneltoetsen gelezen uit de code van PIANO 2.0.0 (teksteditor en modulesneltoetse
 | Achtergrond wordt niet geprojecteerd | Gebruik het directe adres van de afbeelding of **Achtergrondafbeelding uploaden**; verwijder en upload opnieuw als het niet laadt. |
 | Indeling verandert niet              | Klik in de kop op **Indeling** en kies **Piano** of **Klassiek**.                                                                  |
 
----
-
 <!-- piano-dev-note-start -->
 
 ---

@@ -134,8 +134,6 @@ translation_review: pending-native
 | 背景没有投影       | 使用图片的直接地址或 **上传背景图片**；如果无法加载，请移除后重新上传。 |
 | 布局没有变化       | 点击顶部的 **布局**，然后选择 **Piano** 或 **经典**。                   |
 
----
-
 <!-- piano-dev-note-start -->
 
 ---

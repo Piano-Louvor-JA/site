@@ -134,8 +134,6 @@ Atajos leídos del código de PIANO 2.0.0 (editor de letras y atajos de módulo)
 | El fondo no se proyecta          | Usa la dirección directa de la imagen o **Subir imagen de fondo**; quítala y súbela de nuevo si no carga.            |
 | El diseño no cambia              | Haz clic en **Diseño** en la cabecera y elige **Piano** o **Clásico**.                                               |
 
----
-
 <!-- piano-dev-note-start -->
 
 ---

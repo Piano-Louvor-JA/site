@@ -133,8 +133,6 @@ Atalhos lidos do código do PIANO 2.0.0 (editor de letras e atalhos de módulo).
 | Fundo não projeta            | Use o endereço direto da imagem ou **Enviar imagem de fundo**; remova e envie de novo se não carregar.    |
 | Layout não muda              | Clique em **Layout** no cabeçalho e escolha **Piano** ou **Clássico**.                                    |
 
----
-
 <!-- piano-dev-note-start -->
 
 ---

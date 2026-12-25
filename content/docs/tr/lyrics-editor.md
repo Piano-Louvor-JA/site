@@ -134,8 +134,6 @@ Kısayollar PIANO 2.0.0 kodundan okunmuştur (şarkı sözü düzenleyici ve mod
 | Arka plan yansıtılmıyor                | Görselin doğrudan adresini veya **Arka plan görseli yükle**'yi kullanın; yüklenmezse kaldırıp yeniden yükleyin. |
 | Düzen değişmiyor                       | Üst kısımdaki **Düzen**'e tıklayın ve **Piano** veya **Klasik**'i seçin.                                        |
 
----
-
 <!-- piano-dev-note-start -->
 
 ---

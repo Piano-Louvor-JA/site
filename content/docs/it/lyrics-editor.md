@@ -134,8 +134,6 @@ Scorciatoie lette dal codice di PIANO 2.0.0 (editor dei testi e scorciatoie di m
 | Lo sfondo non viene proiettato      | Usa l'indirizzo diretto dell'immagine o **Carica immagine di sfondo**; rimuovila e ricaricala se non si carica.    |
 | Il layout non cambia                | Fai clic su **Layout** nell'intestazione e scegli **Piano** o **Classico**.                                        |
 
----
-
 <!-- piano-dev-note-start -->
 
 ---

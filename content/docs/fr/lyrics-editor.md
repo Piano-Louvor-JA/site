@@ -134,8 +134,6 @@ Raccourcis lus dans le code de PIANO 2.0.0 (éditeur de paroles et raccourcis de
 | L'arrière-plan ne se projette pas            | Utilisez l'adresse directe de l'image ou **Envoyer une image de fond** ; retirez-la et renvoyez-la si elle ne charge pas. |
 | La disposition ne change pas                 | Cliquez sur **Disposition** dans l'en-tête et choisissez **Piano** ou **Classique**.                                      |
 
----
-
 <!-- piano-dev-note-start -->
 
 ---

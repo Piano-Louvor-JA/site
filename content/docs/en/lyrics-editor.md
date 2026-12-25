@@ -133,8 +133,6 @@ Shortcuts read from the PIANO 2.0.0 code (lyrics editor and module shortcuts). K
 | Background does not project         | Use a direct image address or **Upload background image**; remove and upload again if it doesn't load. |
 | Layout does not change              | Click **Layout** in the header and choose **Piano** or **Classic**.                                    |
 
----
-
 <!-- piano-dev-note-start -->
 
 ---
