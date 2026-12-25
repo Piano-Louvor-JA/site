@@ -16,7 +16,7 @@ API = 'https://api.z.ai/api/coding/paas/v4/chat/completions'
 
 LANG_NAME = {
  'es':'Spanish','ru':'Russian','uk':'Ukrainian','fr':'French','ja':'Japanese',
- 'ko':'Korean','zh':'Simplified Chinese (简体中文)','tr':'Turkish','ar':'Modern Standard Arabic (فصحى)','hi':'Hindi',
+ 'ko':'Korean','it':'Italian','nl':'Dutch','pl':'Polish','zh':'Simplified Chinese (简体中文)','tr':'Turkish','ar':'Modern Standard Arabic (فصحى)','hi':'Hindi',
 }
 EXTRA = {
  'ar': 'Use formal Christian Modern Standard Arabic (فصحى) as used in Arabic Bible editions. Deus = الله. RTL language.',
@@ -28,13 +28,28 @@ GLOSSARY = {
  'default': 'Keep "PIANO LouvorJA" and "LouvorJA" exactly in Latin script (never transliterate). Hymnal/hinário Adventista and Sabbath School use the standard Adventist terminology of the target language. Keep product UI feature names consistent within the doc set.',
 }
 
+def editor_glossary(locale):
+    """Termos travados do guia do Editor (valores literais do app, por locale)."""
+    f = ROOT / 'scripts/editor-guide/glossary.json'
+    if not f.exists():
+        return ''
+    terms = json.loads(f.read_text(encoding='utf-8'))['terms'].get(locale)
+    if not terms:
+        return ''
+    lines = '; '.join(f'"{v}"' for v in terms.values())
+    return (
+        ' BINDING UI LABELS (the app shows exactly these strings; when the source text has a bold button/menu name '
+        f'use the matching string below VERBATIM, never paraphrase): {lines}. '
+        'The labels "Início", "Fim" and the re-record icon tooltip are Portuguese-only in the app: keep the pt-BR word as the source says.'
+    )
+
 def sys_prompt(locale):
     return (
         f"You are a professional translator for a Christian worship projection app (PIANO LouvorJA, Seventh-day Adventist context). "
-        f"Translate Brazilian Portuguese markdown documentation to {LANG_NAME[locale]}. {EXTRA.get(locale, '')} {GLOSSARY['default']} "
+        f"Translate Brazilian Portuguese markdown documentation to {LANG_NAME[locale]}. {EXTRA.get(locale, '')} {GLOSSARY['default']}{editor_glossary(locale)} "
         "RULES: (1) Preserve ALL markdown structure exactly: headings levels, numbered/ordered lists, tables (| syntax), code blocks (``` and inline `code`), bold **, links [text](/docs/...) — translate link TEXT but keep link URLs unchanged. "
         "(2) Preserve numbers, version strings, URLs, e-mails, keyboard keys (ESC, Ctrl+Alt+P), file extensions and product codes exactly. "
-        "(3) Preserve the YAML frontmatter block between --- lines: translate ONLY the values of 'title:' and 'description:'; keep 'nav_order', 'platform', 'reviewed_at', 'toc' values untouched. "
+        "(3) Preserve the YAML frontmatter block between --- lines: translate ONLY the values of 'title:' and 'description:'; keep 'nav_order', 'platform', 'reviewed_at', 'toc' and 'translation_review' values untouched. "
         "(4) Natural, fluent register for church media volunteers — not machine-literal. (5) Output ONLY the translated markdown, no explanations."
     )
 

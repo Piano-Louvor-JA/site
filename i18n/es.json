@@ -528,6 +528,10 @@
           "title": "Atajos de teclado",
           "desc": "Tabla completa por contexto."
         },
+        "editorGuide": {
+          "title": "Guía del Editor de letras",
+          "desc": "Crea y edita letras paso a paso (Piano y Clásico)."
+        },
         "manual": {
           "title": "Manual completo",
           "desc": "Todas las herramientas, sección por sección."
