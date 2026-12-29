@@ -3,6 +3,83 @@
 All notable changes to this project are documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.21.0](https://github.com/Piano-Louvor-JA/site/compare/v1.20.1...v1.21.0) (2026-12-29)
+
+### Features
+
+- add Slides layout to editor guide (15 idiomas) ([4cc6690](https://github.com/Piano-Louvor-JA/site/commit/4cc6690e6eeb4e897abc48cb184a3c950d5665fe))
+- **admin:** /admin/correcoes fila e decisao do concilio ([947021f](https://github.com/Piano-Louvor-JA/site/commit/947021f1a2bfb7264fe7d4f49e33a58ac38a2cdb))
+- **docs:** guia do editor traduzido nos 15 idiomas + testes de paridade ([5c0a55d](https://github.com/Piano-Louvor-JA/site/commit/5c0a55db860a63d4c9458313a84a1f80a093abac))
+- **site:** /admin/conteudo ativar-desativar com motivo, lote e auditoria csv ([98a9d0a](https://github.com/Piano-Louvor-JA/site/commit/98a9d0a5bf9a3663a2317378c6d5167c89d4a9be))
+- **site:** /minha-area/gm painel do gm + guard community-role ([dad0dfc](https://github.com/Piano-Louvor-JA/site/commit/dad0dfcaeb9130594f7f9d4a02e261becbd6e292))
+- **site:** erros amigaveis em producao, erro cru em dev e na telemetria ([b41895c](https://github.com/Piano-Louvor-JA/site/commit/b41895c9bb7d7180462acc00982b218dfd07647c))
+- **site:** governanca, banner de strike e api de governanca (contrato a4/a5) ([bcb02e7](https://github.com/Piano-Louvor-JA/site/commit/bcb02e75d8acea41eed5b716f5a30eee35ce8a1a))
+- **site:** guia do Editor de Letras (/docs/lyrics-editor) pt-BR+en ([5a78dc6](https://github.com/Piano-Louvor-JA/site/commit/5a78dc6df85eb4c61a6f96e506afeb1320c499c7))
+- **site:** minha-area com entrada do painel do gm, governanca e banner de strike ([083fcd4](https://github.com/Piano-Louvor-JA/site/commit/083fcd4db549403cf9bc68de16ab8e8295fe0615))
+- **site:** reportdialog (categorias, motivo, tratamento de 403/429) ([540e3f1](https://github.com/Piano-Louvor-JA/site/commit/540e3f18066cd5d47fff9f9a292108551dae649d))
+- **site:** useCommunityRoles e useModerationApi ([0e51925](https://github.com/Piano-Louvor-JA/site/commit/0e5192516772bac0bb30f452b4933e9576eb5414))
+
+### Bug Fixes
+
+- **admin:** causa de falha explicita no login e nas listas de conteudo (G19 RF-04) ([cd136a2](https://github.com/Piano-Louvor-JA/site/commit/cd136a24d24eaec7143acfc7533677ecb74db2ea))
+- **auth:** registra listener do firebase sem depender de componente montado ([fe6fdab](https://github.com/Piano-Louvor-JA/site/commit/fe6fdab500862c6c1915d0ff9b91f43e797ce738))
+- **correcoes:** acesso do gm nomeado pela governanca via community_roles ([9d2387b](https://github.com/Piano-Louvor-JA/site/commit/9d2387bce8c34b743caf004c2b8566b3d7baab49))
+- **correcoes:** gate do gm sonda GET /edits (isConcilioMember); /auth/me nao aceita id token firebase ([95d9a3d](https://github.com/Piano-Louvor-JA/site/commit/95d9a3d0c60ce7a0130e990c69a58523b1c541c9))
+- **correcoes:** guard community-role espera sessao firebase antes de ler papeis ([77be0d8](https://github.com/Piano-Louvor-JA/site/commit/77be0d8fc4a4bf567e91cb27e3a3f2b190c1c1a7))
+- **deps:** domutils 4.1.2 fecha dois advisories high do pnpm audit ([adabc5c](https://github.com/Piano-Louvor-JA/site/commit/adabc5c2b344473696a968e598e48522a80d4ba4))
+- **deps:** pin node-forge to patched 1.6.0 ([461b877](https://github.com/Piano-Louvor-JA/site/commit/461b8775cc9feecc3ea70ed614412f09b95c6217))
+- **deps:** pin node-forge to patched 1.6.0 ([6a19c88](https://github.com/Piano-Louvor-JA/site/commit/6a19c887be306c9b945d84c1fba8a6daf4e2173a))
+- **deps:** pin node-forge to patched 1.6.0 ([1cbc985](https://github.com/Piano-Louvor-JA/site/commit/1cbc9852474ec59d47034867f6521a097651f290))
+- **deps:** pin node-forge to patched 1.6.0 ([703b1a1](https://github.com/Piano-Louvor-JA/site/commit/703b1a13194b020e25ee688611b512eea0794806))
+- **docs:** corrige rotulos e atalhos do guia do editor contra o codigo do app (pt-BR, en) ([7a52341](https://github.com/Piano-Louvor-JA/site/commit/7a523414680ed5298dde164f1ce4c904f129f294))
+- **docs:** corrige textos em espanhol e árabe no guia do editor ([aac02b9](https://github.com/Piano-Louvor-JA/site/commit/aac02b91d1a057a51ac41b06dab630acd0801b2f))
+- **docs:** guia do editor cobre o layout Slides com o rótulo do app ([0aed9b9](https://github.com/Piano-Louvor-JA/site/commit/0aed9b9154a67a73be159e5e5f5c2d02e4655aa9))
+- **docs:** imagens de guia respeitam a viewport mobile ([a4bea3d](https://github.com/Piano-Louvor-JA/site/commit/a4bea3dbf1ca102035e15bb48fce4c478e492011))
+- **docs:** recaptura das 7 telas do guia do editor (build 3afa58f1, [#698](https://github.com/Piano-Louvor-JA/site/issues/698) + tour) ([18f5320](https://github.com/Piano-Louvor-JA/site/commit/18f53209a4ca72661cafe670230d3a32cae2f622))
+- **docs:** remove separador solto antes da nota dev no guia do editor ([23c4bdb](https://github.com/Piano-Louvor-JA/site/commit/23c4bdb9c5b30c42d9c2f08ef5b4ec652eeea12c))
+- **docs:** strip dev note in production build ([1d3143c](https://github.com/Piano-Louvor-JA/site/commit/1d3143cad7dee7951f0b364c129400dbda080796)), references [#248](https://github.com/Piano-Louvor-JA/site/issues/248)
+- **docs:** tabela do guia rola dentro do bloco no celular ([ec5e942](https://github.com/Piano-Louvor-JA/site/commit/ec5e94259a0cb09718a3ca8a3a05a95b4062d79a))
+- **header:** esconder nome do idioma no celular para o menu caber na tela ([7a434f4](https://github.com/Piano-Louvor-JA/site/commit/7a434f44a5b32bdeeb2cf3091bd3b8d14678a3bc))
+- **i18n:** chave editorGuide nos 13 locales (fallback en; traducao em t_25abc3b5) ([dcc0b37](https://github.com/Piano-Louvor-JA/site/commit/dcc0b377e336588adca9389626cc6397f8653406))
+- **member:** minha-area e perfil no design system de tokens (G20 RF-05) ([7555a69](https://github.com/Piano-Louvor-JA/site/commit/7555a695ad7f1aa1610eba87ab74e820fa8b04cc))
+- **security:** csp connect-src permite gviz da sheet de testers (G18) ([5b4bdd6](https://github.com/Piano-Louvor-JA/site/commit/5b4bdd66d347d36c96128d7bc5389b35ed857a1f))
+- **site:** add min-height placeholder for comunidade roster loading (BD-B14) ([a785196](https://github.com/Piano-Louvor-JA/site/commit/a78519671a260fbc4d8e3fc4b8c1ca83375e299d))
+- **site:** cache de papeis invalida na troca de conta (achado na prova no navegador) ([3acc662](https://github.com/Piano-Louvor-JA/site/commit/3acc6623c8dae13a4b77b130ca8dd835d6e44684))
+- **site:** community_roles e moderacao usam tenant piano (achado na prova no navegador) ([705e85d](https://github.com/Piano-Louvor-JA/site/commit/705e85d672fb7d2bf9015b7061e08f1769ff3f65))
+- **site:** entrada de moderacao em minha-area independe do perfil (members/me) ([b59102f](https://github.com/Piano-Louvor-JA/site/commit/b59102fb3e74150eb79fcf47b3f8c2bc7a49994f))
+- **site:** gm.vue handler de fechar caso valido apos prettier ([b069943](https://github.com/Piano-Louvor-JA/site/commit/b069943e5b0b3d2bd89d62f985f2dd434784d621))
+- **site:** governanca no contrato real da API; parecer/preview do GM (D3 D8 D9) ([1dd7630](https://github.com/Piano-Louvor-JA/site/commit/1dd7630663527ce5eafa8b4314db3c7d5f60b86c))
+- **site:** renomeia exports duplicados e middleware community-role para o typecheck ([f9f6f52](https://github.com/Piano-Louvor-JA/site/commit/f9f6f5267bd82150fed8404993427dc9c1f0c239))
+- **site:** telas e composables deixam de vazar [GET] url: 500 ao usuario ([a507fe3](https://github.com/Piano-Louvor-JA/site/commit/a507fe3e1fc6aff6ccc922aa2eddd86c08235bd4))
+- **site:** versiona imagens do guia do Editor + chaves i18n editorGuide ([f6caa87](https://github.com/Piano-Louvor-JA/site/commit/f6caa876d6916aea4dee4e7110c9905177823e48))
+- **testers:** erro de carregamento distinguivel de vazio (G19) ([3c5b982](https://github.com/Piano-Louvor-JA/site/commit/3c5b982e0a0434b293a2c9dc28f18f5012bf146f))
+
+### Tests
+
+- **admin:** red diff por estrofe e pagina correcoes ([cbdb5d0](https://github.com/Piano-Louvor-JA/site/commit/cbdb5d0a70dd6d964b68b75fb1ec201c5fb0667d))
+- **admin:** red proxy correcoes ([a7e70fa](https://github.com/Piano-Louvor-JA/site/commit/a7e70fa5b12cb2c868bc7aa34767d46d0ad53d24))
+- **cls:** add empiric Playwright test REG-EVIDENCE-CLS-001 (CLS 0.0004 <= 0.02) ([805b744](https://github.com/Piano-Louvor-JA/site/commit/805b744594cf10b20618cd7583d8e39bc2553531))
+- complete moderation and governance promotion coverage ([7f896b8](https://github.com/Piano-Louvor-JA/site/commit/7f896b85ea1c5b0dd588973dd149b1f1233abb3a))
+- follow renamed member area page in token contract ([230ec45](https://github.com/Piano-Louvor-JA/site/commit/230ec4593c519b4efef307656d7e911e531c215b))
+- **security:** csp deve permitir gviz docs.google.com (RED G18) ([2e2e0f1](https://github.com/Piano-Louvor-JA/site/commit/2e2e0f11cb9554891fc41d68e08adc190ae8c685))
+- **site:** red banner de strike e governanca ([ae7e40f](https://github.com/Piano-Louvor-JA/site/commit/ae7e40f5429d69bd2dae2d57e7b5adfa5fb56252))
+- **site:** red painel de moderacao do conteudo + i18n moderation ([8c1045e](https://github.com/Piano-Louvor-JA/site/commit/8c1045e171ff6f1ade9bedae394a9bebe0cc4fae))
+- **site:** red painel do gm + guard de papel; move minha-area para index ([2fdd40b](https://github.com/Piano-Louvor-JA/site/commit/2fdd40b6dcc842417200d15fba82795b06bb0a45))
+- **site:** red papeis e cliente de moderacao (f5) ([c9e0a26](https://github.com/Piano-Louvor-JA/site/commit/c9e0a2659ad39cc55eda50908617f4394ad0fc1f))
+- **testers:** fetch falho expoe erro distinguivel (RED G19) ([d08cd3a](https://github.com/Piano-Louvor-JA/site/commit/d08cd3a5dcf7627c186c6ae6611597039fa07f47))
+- **tokens:** contrato de tokens usados x definidos + tokens faltantes (G20) ([8131bb7](https://github.com/Piano-Louvor-JA/site/commit/8131bb7c185ce18c78e1db9ebff386958ab47351))
+
+### Styles
+
+- **site:** prettier nos testes novos ([af91d0f](https://github.com/Piano-Louvor-JA/site/commit/af91d0ff52bcc82e014bc394e2cb7ff8be6941fd))
+
+### Miscellaneous Chores
+
+- **deps:** bump actions/setup-node from 6 to 7 ([a67771e](https://github.com/Piano-Louvor-JA/site/commit/a67771e5fed5725b2ecb597370fbc7e802d8ea24))
+- **deps:** bump SonarSource/sonarqube-scan-action from 8.5.1 to 9.0.0 ([908df4a](https://github.com/Piano-Louvor-JA/site/commit/908df4a37eed1fd991096b3ac64fa4b185f93072))
+- **deps:** bump the npm-dependencies group across 1 directory with 34 updates ([267c139](https://github.com/Piano-Louvor-JA/site/commit/267c1391278ffa4d73f4279740797e8ed257a89b))
+- sync main v1.20.1 into staging ([49534e8](https://github.com/Piano-Louvor-JA/site/commit/49534e82821289021a262a66f69edcce4a8866d1))
+
 ## [1.20.1](https://github.com/Piano-Louvor-JA/site/compare/v1.20.0...v1.20.1) (2026-12-14)
 
 ### Features
