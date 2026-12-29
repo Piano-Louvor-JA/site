@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs'
 const style = (file: string) =>
   readFileSync(file, 'utf8').match(/<style[^>]*>([\s\S]*?)<\/style>/)?.[1] ?? ''
 
-describe.each(['app/pages/minha-area.vue', 'app/pages/perfil.vue'])('%s', (file) => {
+describe.each(['app/pages/minha-area/index.vue', 'app/pages/perfil.vue'])('%s', (file) => {
   const css = style(file)
 
   it('não usa cor hex hardcoded', () => {

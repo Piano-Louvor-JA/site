@@ -35,6 +35,8 @@ describe('friendlyError — produção (padrão)', () => {
   })
 
   it.each([
+    [200, 'errors.generic'],
+    [399, 'errors.generic'],
     [500, 'errors.server'],
     [502, 'errors.server'],
     [503, 'errors.server'],

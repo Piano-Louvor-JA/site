@@ -196,6 +196,73 @@ describe('ModerationStatePanel — sem papel admin (AC-8)', () => {
 })
 
 describe('ModerationStatePanel — auditoria (RF-3.6)', () => {
+  it('shows audit failures and safe messages for unknown errors', async () => {
+    api.getAudit.mockRejectedValueOnce(new Error('offline'))
+    const w = await mountPanel()
+    expect(w.find('[data-testid="mod-feedback"]').attributes('data-ok')).toBe('false')
+    api.exportAuditCsv.mockRejectedValueOnce({ code: 'unrecognized' })
+    await w.find('[data-testid="mod-audit-csv"]').trigger('click')
+    await flushPromises()
+    expect(w.find('[data-testid="mod-feedback"]').text()).not.toContain('unrecognized')
+  })
+
+  it('loads music independently and handles missing optional metadata', async () => {
+    pianoApi.listAdminCollections.mockResolvedValueOnce([{ id: 1, name: 'Collection' }])
+    pianoApi.listAdminMusics.mockResolvedValueOnce([
+      {
+        id: 3,
+        name: 'Active music',
+        moderation_state: 'ativo',
+        collectionVisibility: 'public',
+        moderation_reason: 'reviewed',
+        ownerName: 'Ana',
+      },
+      { id: 4, name: 'Disabled music', moderation_state: 'desativado' },
+    ])
+    const w = await mountPanel()
+    expect(w.find('[data-testid="mod-row-collection-1"]').text()).toContain('—')
+    await w.findAll('nav button')[1].trigger('click')
+    await flushPromises()
+    expect(pianoApi.listAdminMusics).toHaveBeenCalledTimes(1)
+    expect(w.find('[data-testid="mod-row-music-3"]').text()).toContain('Ana')
+    expect(w.find('[data-testid="mod-row-music-4"]').text()).toContain('—')
+    await w.findAll('nav button')[0].trigger('click')
+    await flushPromises()
+    expect(pianoApi.listAdminCollections).toHaveBeenCalledTimes(2)
+  })
+
+  it('reports list failures and supports clearing individual and all selections', async () => {
+    pianoApi.listAdminMusics.mockRejectedValueOnce(new Error('offline'))
+    const w = await mountPanel()
+    await w.find('[data-testid="mod-check-collection-1"]').setValue(true)
+    await w.find('[data-testid="mod-check-collection-1"]').setValue(false)
+    await w.find('[data-testid="mod-select-all"]').setValue(true)
+    await w.find('[data-testid="mod-select-all"]').setValue(false)
+    expect((w.find('[data-testid="mod-open-disable"]').element as HTMLButtonElement).disabled).toBe(
+      true,
+    )
+    const vm = w.vm as unknown as {
+      openDialog: (kind: string) => void
+      confirm: () => Promise<void>
+    }
+    vm.openDialog('disable')
+    await vm.confirm()
+    expect(api.setModerationState).not.toHaveBeenCalled()
+    await w.findAll('nav button')[1].trigger('click')
+    await flushPromises()
+    expect(w.find('[data-testid="mod-feedback"]').attributes('data-ok')).toBe('false')
+  })
+
+  it('cancels a dialog by Escape and by the cancel control', async () => {
+    const w = await mountPanel()
+    await w.find('[data-testid="mod-check-collection-1"]').setValue(true)
+    await w.find('[data-testid="mod-open-disable"]').trigger('click')
+    await w.find('[role="dialog"]').trigger('keydown', { key: 'Escape' })
+    expect(w.find('[role="dialog"]').exists()).toBe(false)
+    await w.find('[data-testid="mod-open-disable"]').trigger('click')
+    await w.findAll('[role="dialog"] button')[1].trigger('click')
+    expect(w.find('[role="dialog"]').exists()).toBe(false)
+  })
   it('lista auditoria e exporta CSV', async () => {
     api.getAudit.mockResolvedValue([
       {

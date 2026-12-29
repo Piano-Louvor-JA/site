@@ -29,6 +29,31 @@ const err = (status: number, code: string) => Object.assign(new Error(code), { s
 beforeEach(() => vi.clearAllMocks())
 
 describe('ReportDialog', () => {
+  it('emits cancel from Escape and from the cancel button', async () => {
+    const w = mnt()
+    await w.find('form').trigger('keydown', { key: 'Escape' })
+    await w.find('button[type="button"]').trigger('click')
+    expect(w.emitted('cancel')).toHaveLength(2)
+  })
+
+  it('blocks invalid form submissions even when submitted without the button', async () => {
+    const w = mnt()
+    await w.find('[data-testid="report-category"]').setValue('outro')
+    await w.find('form').trigger('submit')
+    expect(api.reportContent).not.toHaveBeenCalled()
+  })
+
+  it.each([new Error('offline'), { code: 'unknown-error' }])(
+    'shows a safe fallback for unrecognized API errors',
+    async (failure) => {
+      api.reportContent.mockRejectedValueOnce(failure)
+      const w = mnt()
+      await w.find('form').trigger('submit')
+      await flushPromises()
+      expect(w.find('[data-testid="report-feedback"]').attributes('data-ok')).toBe('false')
+      expect(w.text()).not.toContain('unknown-error')
+    },
+  )
   it('lista as 5 categorias e mostra o resumo do CoC', () => {
     const w = mnt()
     const opts = w
