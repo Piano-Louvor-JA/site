@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
+  const friendly = useFriendlyError()
   import { ref, computed, onMounted, onUnmounted } from 'vue'
   import { usePianoApi, type SyncRun } from '~/composables/usePianoApi'
 
@@ -26,7 +28,7 @@
       await login(loginEmail.value, loginPassword.value)
       await loadStatus()
     } catch (e: unknown) {
-      loginError.value = e instanceof Error ? e.message : 'Falha no login'
+      loginError.value = friendly(e, 'errors.generic')
     } finally {
       loginLoading.value = false
     }
@@ -81,7 +83,7 @@
         // o próximo trigger explícito (handleSync limpa no início).
       }
     } catch (e: unknown) {
-      errorMsg.value = e instanceof Error ? e.message : 'Erro ao consultar status'
+      errorMsg.value = friendly(e, 'errors.generic')
     } finally {
       loadingStatus.value = false
     }
@@ -108,7 +110,7 @@
         conflictMsg.value = `Sync já em andamento, iniciado por ${by}${at ? ` às ${at}` : ''}.`
         await loadStatus()
       } else {
-        errorMsg.value = err?.message ?? 'Falha ao iniciar sincronização'
+        errorMsg.value = friendly(err, 'errors.generic')
       }
     } finally {
       triggering.value = false

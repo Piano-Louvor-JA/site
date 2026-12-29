@@ -1,4 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
+import ptJson from '../../../i18n/pt-BR.json'
 
 vi.stubGlobal('$fetch', vi.fn())
 vi.stubGlobal('useNuxtApp', () => ({
@@ -51,7 +52,7 @@ describe('useCommunityAdmin', () => {
     const { useCommunityAdmin } = await import('@/composables/useCommunityAdmin')
     const api = useCommunityAdmin()
     await api.loadMembers({ q: '' })
-    expect(api.error.value).toBe('Erro ao carregar membros')
+    expect(api.error.value).toBe(ptJson.errors.generic)
   })
 
   it('loadMembers lanca quando nao ha token', async () => {
@@ -112,6 +113,6 @@ describe('useCommunityAdmin', () => {
     const { useCommunityAdmin } = await import('@/composables/useCommunityAdmin')
     const api = useCommunityAdmin()
     const r = await api.mutate('u1', 'reactivate')
-    expect(r).toEqual({ ok: false, error: 'Erro na ação' })
+    expect(r).toEqual({ ok: false, error: ptJson.errors.generic })
   })
 })
