@@ -11,7 +11,9 @@ import {
  * useTesters — fetch dos relatos da planilha do Form de testadores.
  * Fonte: gviz CSV público (Sheet "qualquer pessoa com o link - leitor").
  * URL vem de NUXT_PUBLIC_TESTERS_SHEET_URL (runtimeConfig.public).
- * Env ausente ou fetch falho → null (página mostra empty-state, sem erro).
+ * Env ausente → null sem erro (vazio legítimo).
+ * Fetch falho → null + error=true (G19 Emenda 5: erro distinguível de
+ * vazio — nunca colapsa falha em empty-state silencioso).
  */
 export function useTestersReports() {
   const config = useRuntimeConfig()
@@ -20,6 +22,7 @@ export function useTestersReports() {
 
   const reports = ref<TesterReport[] | null>(null)
   const pending = ref(enabled)
+  const error = ref(false)
   const positiveReports = ref<TesterReport[] | null>(null) // só status 'ok'
 
   async function load(): Promise<void> {
@@ -28,6 +31,8 @@ export function useTestersReports() {
       positiveReports.value = null
       return
     }
+    pending.value = true
+    error.value = false
     try {
       const csv: unknown = await $fetch(sheetUrl, { responseType: 'text' })
       if (typeof csv !== 'string') throw new Error('testers: non-string csv payload')
@@ -37,6 +42,7 @@ export function useTestersReports() {
     } catch {
       reports.value = null
       positiveReports.value = null
+      error.value = true
     } finally {
       pending.value = false
     }
@@ -49,7 +55,7 @@ export function useTestersReports() {
   const hasReports = computed(() => (reports.value?.length ?? 0) > 0)
   const hasPositiveReports = computed(() => (positiveReports.value?.length ?? 0) > 0)
 
-  return { reports, positiveReports, pending, hasReports, hasPositiveReports, enabled }
+  return { reports, positiveReports, pending, error, hasReports, hasPositiveReports, enabled, load }
 }
 
 /**
@@ -65,12 +71,15 @@ export function useTestersRoster() {
 
   const sheetTesters = ref<SheetTester[] | null>(null)
   const pending = ref(enabled)
+  const error = ref(false)
 
   async function load(): Promise<void> {
     if (!enabled) {
       pending.value = false
       return
     }
+    pending.value = true
+    error.value = false
     try {
       const sep = sheetUrl.includes('?') ? '&' : '?'
       const csv: unknown = await $fetch(`${sheetUrl}${sep}sheet=testadores`, {
@@ -81,6 +90,7 @@ export function useTestersRoster() {
       sheetTesters.value = parsed.length > 0 ? parsed : null
     } catch {
       sheetTesters.value = null
+      error.value = true
     } finally {
       pending.value = false
     }
@@ -122,5 +132,5 @@ export function useTestersRoster() {
     return map
   })
 
-  return { testers, sheetBios, sinceById, pending, enabled }
+  return { testers, sheetBios, sinceById, pending, error, enabled, load }
 }

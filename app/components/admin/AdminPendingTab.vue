@@ -242,12 +242,19 @@
       testers.value = res.testers
       devs.value = res.devs
       relatos.value = res.relatos
-    } catch {
+    } catch (err) {
       erroCarregar.value = true
       testers.value = []
       devs.value = []
       relatos.value = []
-      feedback.value = { ok: false, msg: 'Erro ao carregar pendentes' }
+      // G19: mensagem com causa quando houver status (erro de rede = sem status)
+      const status = (err as { status?: number; statusCode?: number }).status
+      const statusCode = (err as { statusCode?: number }).statusCode
+      const http = status ?? statusCode ?? 0
+      feedback.value = {
+        ok: false,
+        msg: http ? `Erro ao carregar pendentes (HTTP ${http})` : 'Erro ao carregar pendentes',
+      }
     } finally {
       loading.value = false
     }
