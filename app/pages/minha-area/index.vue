@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
   /**
    * SPEC piano-site-area-membro v1.0.0 (frozen) — S3: home por papel.
    * Cards por role (tester/developer/comum) — SEM acesso admin (F4).
@@ -7,6 +8,8 @@
    */
   import { onMounted, ref } from 'vue'
   import { useMemberApi } from '~/composables/useMemberApi'
+  import { useCommunityRoles } from '~/composables/useCommunityRoles'
+  import StrikeBanner from '~/components/moderation/StrikeBanner.vue'
 
   definePageMeta({ layout: 'default' })
 
@@ -18,6 +21,13 @@
   })
 
   const { getMe } = useMemberApi()
+  const friendly = useFriendlyError()
+  const communityRoles = useCommunityRoles()
+  const route = useRoute()
+  // F5 RF-0.5: entradas só com papel de comunidade (a barreira real é o 403 da API)
+  const canGm = computed(() => communityRoles.isModerator.value)
+  const canGovernance = computed(() => communityRoles.isAdmin.value)
+  const accessDenied = computed(() => route?.query?.acesso === 'negado')
   const { logout } = useFirebaseAuth()
 
   const roles = ref<string[]>([])
@@ -27,11 +37,12 @@
 
   onMounted(async () => {
     try {
+      void communityRoles.ensure()
       const me = await getMe()
       roles.value = Array.isArray(me.roles) ? (me.roles as string[]) : []
       status.value = String(me.status ?? '')
     } catch (e) {
-      errorMsg.value = (e as Error).message
+      errorMsg.value = friendly(e)
     } finally {
       loading.value = false
     }
@@ -55,6 +66,9 @@
 <template>
   <div class="member-area" data-testid="member-area">
     <h1>{{ t('memberArea.title') }}</h1>
+    <p v-if="accessDenied" role="alert" data-testid="member-area-denied">
+      {{ t('moderation.nav.denied') }}
+    </p>
     <p v-if="loading">
       {{ t('memberArea.loading') }}
     </p>
@@ -116,6 +130,22 @@
         </button>
       </nav>
     </template>
+
+    <StrikeBanner />
+
+    <section
+      v-if="canGm || canGovernance"
+      class="member-area__card"
+      data-testid="member-area-moderation"
+    >
+      <h2>{{ t('moderation.nav.gm') }}</h2>
+      <NuxtLink v-if="canGm" to="/minha-area/gm" data-testid="member-area-gm">
+        {{ t('moderation.nav.gm') }}
+      </NuxtLink>
+      <NuxtLink v-if="canGovernance" to="/admin/governanca" data-testid="member-area-governance">
+        {{ t('moderation.nav.governance') }}
+      </NuxtLink>
+    </section>
   </div>
 </template>
 
@@ -127,15 +157,54 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    color: var(--site-text);
   }
   .member-area__card {
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    padding: 1rem;
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: 12px;
+    padding: 1.25rem;
   }
-  .member-area__cta {
+  .member-area__card ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .member-area a {
+    color: var(--site-accent-text);
+  }
+  .member-area a.member-area__cta {
     display: inline-block;
-    margin-top: 0.5rem;
-    font-weight: 600;
+    margin-top: 0.75rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    background: var(--site-accent);
+    color: var(--site-bg);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .member-area__nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+  .member-area__nav button {
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--site-border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--site-text);
+    cursor: pointer;
+  }
+  @media (max-width: 640px) {
+    .member-area {
+      padding: 1rem 0.75rem;
+    }
+    .member-area__nav {
+      flex-direction: column;
+      align-items: stretch;
+    }
   }
 </style>

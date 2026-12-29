@@ -5,7 +5,14 @@
    * Fase 1: CRUD completo das três entidades. Moderação/auditoria = fase 2.
    */
   import { ref, computed, onMounted } from 'vue'
-  import { usePianoApi, type Collection, type Music } from '~/composables/usePianoApi'
+  import {
+    usePianoApi,
+    describeApiError,
+    sessionExpired,
+    type Collection,
+    type Music,
+  } from '~/composables/usePianoApi'
+  import ModerationStatePanel from '~/components/admin/ModerationStatePanel.vue'
 
   definePageMeta({
     layout: 'admin',
@@ -28,15 +35,23 @@
     apiLoggingIn.value = true
     try {
       await api.login(apiEmail.value, apiPassword.value)
-    } catch {
-      apiLoginError.value = 'E-mail ou senha inválidos'
+    } catch (err) {
+      // G19: causa específica (401 ≠ 403 ≠ 5xx ≠ bloqueio CSP/CORS/rede)
+      const causes = {
+        credentials: 'E-mail ou senha inválidos',
+        forbidden: 'Sem permissão para acessar o painel de conteúdo',
+        http: 'Requisição recusada pela API',
+        server: 'Servidor da API indisponível — tente novamente em instantes',
+        blocked: 'Conexão com a API bloqueada (rede, CORS ou CSP) — verifique o console',
+      } as const
+      apiLoginError.value = causes[describeApiError(err)]
     } finally {
       apiLoggingIn.value = false
     }
   }
 
   // ---- Estado geral ----
-  type Section = 'collections' | 'musics' | 'lyrics'
+  type Section = 'collections' | 'musics' | 'lyrics' | 'moderation'
   const section = ref<Section>('collections')
   const loading = ref(false)
   const message = ref<{ ok: boolean; text: string } | null>(null)
@@ -56,12 +71,16 @@
     return collections.value.filter((c) => c.name.toLowerCase().includes(q))
   })
 
+  const listError = ref(false)
+
   async function loadCollections() {
     loading.value = true
+    listError.value = false
     try {
       // Visão total (admin): todas as coletâneas, qualquer dono (SPEC admin-conteudo-global RF-06)
       collections.value = await api.listAdminCollections()
     } catch {
+      listError.value = true
       notify(false, 'Falha ao carregar coletâneas')
     } finally {
       loading.value = false
@@ -307,6 +326,13 @@
           >
         </button>
         <button
+          :class="{ active: section === 'moderation' }"
+          data-testid="conteudo-tab-moderation"
+          @click="section = 'moderation'"
+        >
+          <i class="ti ti-shield-check" /> Moderação
+        </button>
+        <button
           :disabled="!selectedMusic"
           :class="{ active: section === 'lyrics' }"
           @click="section = 'lyrics'"
@@ -323,7 +349,10 @@
     </header>
 
     <!-- LOGIN NA API CUSTOM -->
-    <section v-if="!api.isAuthenticated" class="admin-content__login">
+    <section v-if="!api.isAuthenticated.value" class="admin-content__login">
+      <p v-if="sessionExpired" class="error" role="alert" data-testid="conteudo-session-expired">
+        <i class="ti ti-alert-circle" /> Sessão expirada — entre novamente.
+      </p>
       <h2><i class="ti ti-plug-connected" /> Conectar à API do PIANO</h2>
       <p class="hint">Use a conta de administrador de conteúdo da API (mesmo login do app).</p>
       <form @submit.prevent="loginApi">
@@ -340,6 +369,11 @@
     </section>
 
     <!-- COLETÂNEAS -->
+    <!-- MODERAÇÃO (F5-3): ativar/desativar, distinto da visibilidade do autor -->
+    <section v-else-if="section === 'moderation'" class="admin-content__body">
+      <ModerationStatePanel />
+    </section>
+
     <section v-else-if="section === 'collections'" class="admin-content__body">
       <div class="toolbar">
         <input v-model="collectionQuery" type="search" placeholder="Buscar coletânea…" />
@@ -420,6 +454,15 @@
             <tr v-if="loading">
               <td colspan="6" class="loading-row">
                 <i class="ti ti-loader-2 spinning" />
+              </td>
+            </tr>
+            <tr v-else-if="listError">
+              <td colspan="6" class="empty" role="alert" data-testid="conteudo-list-error">
+                <i class="ti ti-alert-circle" />
+                Falha ao carregar coletâneas.
+                <button type="button" data-testid="conteudo-list-retry" @click="loadCollections">
+                  <i class="ti ti-refresh" /> Tentar novamente
+                </button>
               </td>
             </tr>
             <tr v-else-if="filteredCollections.length === 0">

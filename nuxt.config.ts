@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { stripDevNote } from './server/utils/strip-dev-note'
 
 const siteVersion = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
   .version as string
@@ -79,7 +80,7 @@ export default defineNuxtConfig({
         'Cross-Origin-Resource-Policy': 'same-origin',
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
         'Content-Security-Policy':
-          "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://apis.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com wss://*.firebaseio.com https://api.pianolouvorja.com.br https://traducao2.vlibras.gov.br; frame-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
+          "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://apis.google.com https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://docs.google.com https://*.googleapis.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com wss://*.firebaseio.com https://api.pianolouvorja.com.br https://traducao2.vlibras.gov.br; frame-src 'self' https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
       },
     },
     // Admin pages are client-only (Firebase Auth)
@@ -175,6 +176,10 @@ export default defineNuxtConfig({
 
   // F2.5 — rotas de docs geradas do conteúdo (crawlLinks segue false; enumeramos nós)
   hooks: {
+    // Strip dev note from content before parse (removes before HTML rendering)
+    'content:file:beforeParse': (ctx) => {
+      ctx.file.body = stripDevNote(ctx.file.body, { isDev: process.env.NODE_ENV !== 'production' })
+    },
     'nitro:build:before': async (nitro) => {
       try {
         // ESM-safe imports (nuxt.config é ESM)
@@ -288,7 +293,9 @@ export default defineNuxtConfig({
             const title = raw.match(/^title:\s*(.+)$/m)?.[1]?.trim() ?? p.slug
             const reviewed = raw.match(/^reviewed_at:\s*(.+)$/m)?.[1]?.trim() ?? '—'
             const body = raw.replace(/^---[\s\S]*?---\n/, '')
-            return `\n---\n\n# ${title}\n\nSource: ${siteUrl}/docs/${p.slug}\n\nReviewed: ${reviewed}\n\n${body}\n`
+            // Strip dev note in production (llms-full.txt is always production output)
+            const strippedBody = stripDevNote(body, { isDev: false })
+            return `\n---\n\n# ${title}\n\nSource: ${siteUrl}/docs/${p.slug}\n\nReviewed: ${reviewed}\n\n${strippedBody}\n`
           })
           .sort((a, b) => a.localeCompare(b, 'pt-BR'))
         let manual = ''
@@ -299,7 +306,7 @@ export default defineNuxtConfig({
         }
         writeFileSync(
           resolve(publicDir, 'llms-full.txt'),
-          `# PIANO LouvorJA — Documentação completa\n\n<${siteUrl}/docs>\n${llmsPages.join('')}\n${manual ? `\n---\n\n# Manual do usuário (integral)\n\n${manual}\n` : ''}`,
+          `# PIANO LouvorJA — Documentação completa\n\n<${siteUrl}/docs>\n${llmsPages.join('\n')}${manual ? `\n---\n\n# Manual do usuário (integral)\n\n${manual}\n` : ''}`,
         )
       } catch {
         // content/docs ausente no primeiro build — nada a injetar

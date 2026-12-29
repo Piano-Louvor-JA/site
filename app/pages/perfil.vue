@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
   /**
    * SPEC piano-site-area-membro v1.0.0 (frozen) — S2: perfil editável.
    * noindex (AC12). Edita whitelist (name/bio/github/instagram), avatar
@@ -19,6 +20,7 @@
   })
 
   const { getMe, patchMe, uploadAvatar, getAvatar, requestReset } = useMemberApi()
+  const friendly = useFriendlyError()
   const { user } = useFirebaseAuth()
 
   const profile = ref<Record<string, unknown> | null>(null)
@@ -45,7 +47,7 @@
       github.value = String(me.github ?? '')
       instagram.value = String(me.instagram ?? '')
     } catch (e) {
-      errorMsg.value = (e as Error).message
+      errorMsg.value = friendly(e)
     } finally {
       loading.value = false
     }
@@ -65,7 +67,7 @@
       profile.value = me as Record<string, unknown>
       savedMsg.value = t('memberProfile.saved')
     } catch (e) {
-      errorMsg.value = (e as Error).message
+      errorMsg.value = friendly(e)
     } finally {
       saving.value = false
     }
@@ -81,7 +83,7 @@
       if (profile.value) profile.value.avatar_url = avatar_url
       savedMsg.value = t('memberProfile.avatarSaved')
     } catch (e) {
-      errorMsg.value = (e as Error).message
+      errorMsg.value = friendly(e)
     } finally {
       saving.value = false
     }
@@ -224,24 +226,78 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    color: var(--site-text);
   }
   .member-profile__form {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: 12px;
+    padding: 1.25rem;
   }
-  .member-profile__status[data-status='revisao'] {
-    background: #fef3c7;
-    padding: 0.5rem;
-    border-radius: 6px;
+  .member-profile input,
+  .member-profile textarea {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--site-border);
+    border-radius: 8px;
+    background: var(--site-bg);
+    color: var(--site-text);
+    font: inherit;
+  }
+  .member-profile input:focus-visible,
+  .member-profile textarea:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 1px;
+  }
+  .member-profile button {
+    align-self: flex-start;
+    padding: 0.5rem 1.25rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--site-accent);
+    color: var(--site-bg);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .member-profile button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .member-profile__security {
+    background: var(--site-surface);
+    border: 1px solid var(--site-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .member-profile__status {
+    align-self: flex-start;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--site-accent-soft);
+    color: var(--site-accent-text);
+    font-weight: 600;
   }
   .member-profile__note {
-    color: #92400e;
+    color: var(--site-text-secondary);
   }
   .member-profile__avatar {
     width: 96px;
     height: 96px;
     border-radius: 50%;
     object-fit: cover;
+    border: 2px solid var(--site-border);
+  }
+  @media (max-width: 640px) {
+    .member-profile {
+      padding: 1rem 0.75rem;
+    }
+    .member-profile button {
+      align-self: stretch;
+    }
   }
 </style>

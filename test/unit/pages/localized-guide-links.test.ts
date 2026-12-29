@@ -45,7 +45,7 @@ describe('localized guide cards and navigation', () => {
   it('renders fourteen translated cards and exactly one locale prefix', () => {
     const ctx = context()
     const wrapper = mount(DocsPage, ctx.options)
-    expect(wrapper.findAll('.doc-guide-card')).toHaveLength(14)
+    expect(wrapper.findAll('.doc-guide-card')).toHaveLength(15)
     const windows = wrapper.find('[data-testid="docs-guide-windows"]')
     expect(windows.text()).toContain(uk.docs.guides.cards.windows.title)
     expect(windows.attributes('href')).toBe('/uk/docs/install/windows')

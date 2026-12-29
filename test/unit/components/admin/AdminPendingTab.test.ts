@@ -54,6 +54,18 @@ async function open() {
 }
 
 describe('Pending moderation', () => {
+  it.each([{ status: 503 }, { statusCode: 403 }])(
+    'reports the HTTP status when loading fails: %j',
+    async (failure) => {
+      fetch.mockRejectedValueOnce(failure)
+      const w = await open()
+      expect(w.text()).toContain(
+        `Erro ao carregar pendentes (HTTP ${'status' in failure ? failure.status : failure.statusCode})`,
+      )
+      expect(w.find('.pendentes-tab__lista').exists()).toBe(false)
+      w.unmount()
+    },
+  )
   it.each([false, true])('shows all three inboxes and their data (filled=%s)', async (filled) => {
     mocks.parse.mockReturnValue(lists(filled))
     const w = await open()

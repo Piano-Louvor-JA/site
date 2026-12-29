@@ -10,6 +10,22 @@
 import { ref, computed } from 'vue'
 
 const TOKEN_KEY = 'piano_admin_token'
+
+/** G19: true quando uma chamada autenticada tomou 401 (mostrar "sessão expirada") */
+export const sessionExpired = ref(false)
+
+export type ApiErrorCause = 'credentials' | 'forbidden' | 'http' | 'server' | 'blocked'
+
+/** Classifica a falha: 401 credenciais ≠ 403 permissão ≠ 4xx ≠ 5xx ≠ bloqueio (CSP/CORS/rede, sem status) */
+export function describeApiError(error: unknown): ApiErrorCause {
+  const e = (error ?? {}) as { status?: number; statusCode?: number }
+  const status = e.status ?? e.statusCode ?? 0
+  if (status === 401) return 'credentials'
+  if (status === 403) return 'forbidden'
+  if (status >= 500) return 'server'
+  if (status > 0) return 'http'
+  return 'blocked'
+}
 const USER_KEY = 'piano_admin_user'
 
 export type PianoUser = {
@@ -30,6 +46,9 @@ export type Collection = {
   musicsCount: number
   visibility?: 'public' | 'private' | string
   is_owner?: number | boolean
+  /** F5-3: estado da MODERAÇÃO (distinto de `visibility`, que é do autor) */
+  moderation_state?: 'ativo' | 'desativado' | null
+  moderation_reason?: string | null
 }
 
 export type Music = {
@@ -43,6 +62,8 @@ export type Music = {
   collectionName?: string | null
   collectionVisibility?: string | null
   ownerName?: string | null
+  moderation_state?: 'ativo' | 'desativado' | null
+  moderation_reason?: string | null
 }
 
 export type Lyric = {
@@ -153,7 +174,11 @@ export function usePianoApi() {
         (error as { status?: number; statusCode?: number }).status ??
         (error as { statusCode?: number }).statusCode ??
         0
-      if (status === 401) logout()
+      if (status === 401) {
+        // G19: só é "sessão expirada" se havia token (login errado não é expiração)
+        if (current) sessionExpired.value = true
+        logout()
+      }
       throw error
     }
   }
@@ -164,6 +189,7 @@ export function usePianoApi() {
       body: { email, password },
     })
     saveSession(session)
+    sessionExpired.value = false
     return session
   }
 
@@ -184,6 +210,8 @@ export function usePianoApi() {
     author_name?: string | null
     musics_count?: number
     is_owner?: number | boolean
+    moderation_state?: 'ativo' | 'desativado' | null
+    moderation_reason?: string | null
   }
 
   function mapCollection(r: RawCollection): Collection {
@@ -197,6 +225,8 @@ export function usePianoApi() {
       musicsCount: r.musics_count ?? 0,
       visibility: r.visibility,
       is_owner: r.is_owner,
+      moderation_state: r.moderation_state ?? null,
+      moderation_reason: r.moderation_reason ?? null,
     }
   }
 
@@ -210,6 +240,8 @@ export function usePianoApi() {
     collection_name?: string | null
     collection_visibility?: string | null
     owner_name?: string | null
+    moderation_state?: 'ativo' | 'desativado' | null
+    moderation_reason?: string | null
   }
 
   function mapMusic(r: RawMusic): Music {
@@ -223,6 +255,8 @@ export function usePianoApi() {
       collectionName: r.collection_name ?? null,
       collectionVisibility: r.collection_visibility ?? null,
       ownerName: r.owner_name ?? null,
+      moderation_state: r.moderation_state ?? null,
+      moderation_reason: r.moderation_reason ?? null,
     }
   }
 

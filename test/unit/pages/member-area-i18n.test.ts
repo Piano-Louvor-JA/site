@@ -165,7 +165,7 @@ describe('S2 /perfil traduzido (QA t_8692d917)', () => {
 describe('S3 /minha-area traduzido (QA t_8692d917)', () => {
   it.for(['en', 'es', 'ar', 'ru', 'uk', 'ja'])('h1 e cards fora de PT em %s', async (loc) => {
     mocks.getMe.mockResolvedValueOnce({ roles: ['tester'], status: 'aprovado' })
-    const { default: AreaPage } = await import('~/pages/minha-area.vue')
+    const { default: AreaPage } = await import('~/pages/minha-area/index.vue')
     const w = await mountIn(AreaPage, loc)
     await flushPromises()
     expect(w.find('h1').text()).not.toBe('Minha Área')
