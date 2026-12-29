@@ -20,8 +20,59 @@ const apiErr = (status: number, error: string) =>
 
 describe('useModerationApi', () => {
   beforeEach(() => {
+    vi.stubGlobal('useRuntimeConfig', () => ({ public: { pianoApiBase: 'https://api.test/' } }))
     fetchMock.mockReset()
     userRef.value = { getIdToken: vi.fn(async () => 'tok-9') }
+  })
+
+  it('reads details, own decisions and audit including empty responses', async () => {
+    const api = await load()
+    fetchMock.mockResolvedValueOnce({ id: 12 })
+    expect(await api.getCaseDetail(12)).toEqual({ id: 12 })
+    expect(fetchMock.mock.calls[0][0]).toContain('/moderation/12')
+    for (const read of [api.getMine, api.getAudit]) {
+      fetchMock.mockResolvedValueOnce({ items: [{ id: 1 }] })
+      expect(await read()).toEqual([{ id: 1 }])
+      fetchMock.mockResolvedValueOnce({})
+      expect(await read()).toEqual([])
+    }
+  })
+
+  it.each([
+    [{ statusCode: 422, response: { _data: { error: 'invalid' } } }, 422, 'invalid'],
+    [{ response: { status: 502 } }, 502, 'request-failed'],
+    [new Error('offline'), 0, 'request-failed'],
+  ])('preserves errors from alternate fetch response shapes', async (failure, status, code) => {
+    fetchMock.mockRejectedValueOnce(failure)
+    await expect((await load()).getMine()).rejects.toMatchObject({ status, code })
+  })
+
+  it('uses the production base without runtime configuration', async () => {
+    const runtime = vi.fn(() => ({ public: { pianoApiBase: '' } }))
+    vi.stubGlobal('useRuntimeConfig', runtime)
+    fetchMock.mockResolvedValue({ items: [] })
+    const api = await load()
+    await api.getQueue()
+    expect(fetchMock.mock.calls[0][0]).toContain('https://api.pianolouvorja.com.br/')
+    runtime.mockImplementation(() => {
+      throw new Error('outside Nuxt')
+    })
+    await api.getQueue()
+    expect(fetchMock.mock.calls[1][0]).toContain('https://api.pianolouvorja.com.br/')
+  })
+
+  it('rejects a missing token method and reports without a reason', async () => {
+    const api = await load()
+    userRef.value = {}
+    await expect(api.getQueue()).rejects.toThrow(/logado/)
+    userRef.value = { getIdToken: async () => 'tok-9' }
+    await expect(
+      api.reportContent({ target_type: 'music', target_id: 1, category: 'outro' }),
+    ).rejects.toMatchObject({ code: 'reason-too-short' })
+    fetchMock.mockResolvedValueOnce({ ok: true })
+    await expect(
+      api.reportContent({ target_type: 'music', target_id: 1, category: 'spam' }),
+    ).resolves.toEqual({ ok: true })
   })
 
   it('getQueue chama GET /moderation/queue com filtros e Bearer', async () => {

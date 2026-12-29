@@ -652,6 +652,7 @@ describe('usePianoApi', () => {
   // G19 / RF-04 (Emenda 5): causa de falha explícita, sem logout silencioso
   describe('describeApiError — discrimina a causa da falha', () => {
     it('401 = credenciais, 403 = permissão, 5xx = servidor, sem status = bloqueio', () => {
+      expect(describeApiError(null)).toBe('blocked')
       expect(describeApiError({ status: 401 })).toBe('credentials')
       expect(describeApiError({ statusCode: 403 })).toBe('forbidden')
       expect(describeApiError({ status: 404 })).toBe('http')

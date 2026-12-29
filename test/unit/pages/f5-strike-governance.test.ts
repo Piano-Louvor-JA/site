@@ -52,6 +52,61 @@ beforeEach(() => {
 })
 
 describe('StrikeBanner (RF-4.5)', () => {
+  it('tolerates an empty response and ignores inactive strikes', async () => {
+    gov.getStrikes.mockResolvedValueOnce({})
+    const empty = mnt(StrikeBanner)
+    await flushPromises()
+    expect(empty.find('[data-testid="strike-banner"]').exists()).toBe(false)
+    gov.getStrikes.mockResolvedValueOnce({
+      items: [
+        { id: 1, level: 1, reason: 'r', coc_item: 'unknown', status: 'revoked' },
+        { id: 2, level: 1, reason: 'r', coc_item: 'unknown', status: 'appealed' },
+      ],
+    })
+    const w = mnt(StrikeBanner)
+    await flushPromises()
+    expect(w.find('[data-testid="strike-1"]').exists()).toBe(false)
+    expect(w.find('[data-testid="strike-2"]').text()).toContain('unknown')
+    expect(w.find('[data-testid="strike-appeal-2"]').exists()).toBe(false)
+  })
+
+  it.each([
+    [{ code: 'rate-limited' }, 'Limite diário'],
+    [{ code: 'request-failed' }, ''],
+    [{ code: 'unrecognized' }, ''],
+    [new Error('offline'), ''],
+  ])('keeps failed appeals visible without reporting success', async (failure, text) => {
+    gov.getStrikes.mockResolvedValueOnce({
+      items: [{ id: 3, level: 1, reason: 'r', coc_item: '1.6', status: 'active' }],
+    })
+    gov.appeal.mockRejectedValueOnce(failure)
+    const w = mnt(StrikeBanner)
+    await flushPromises()
+    await w.find('[data-testid="strike-appeal-3"]').trigger('click')
+    await w.find('[data-testid="strike-appeal-text"]').setValue('Please review this decision')
+    await w.find('form').trigger('submit')
+    await flushPromises()
+    const feedback = w.find('[data-testid="strike-feedback"]')
+    expect(feedback.attributes('data-ok')).toBe('false')
+    if (text) expect(feedback.text()).toContain(text)
+    expect(w.find('[data-testid="strike-appeal-text"]').exists()).toBe(true)
+  })
+
+  it('ignores an appeal submitted again after the active form has closed', async () => {
+    gov.getStrikes.mockResolvedValue({
+      items: [{ id: 3, level: 1, reason: 'r', coc_item: '1.6', status: 'active' }],
+    })
+    gov.appeal.mockResolvedValueOnce({ ok: true })
+    const w = mnt(StrikeBanner)
+    await flushPromises()
+    await w.find('[data-testid="strike-appeal-3"]').trigger('click')
+    await w.find('[data-testid="strike-appeal-text"]').setValue('Please review this decision')
+    await w.find('form').trigger('submit')
+    await flushPromises()
+    // A late submit event from the old form must not send a second appeal.
+    await (w.vm as unknown as { sendAppeal: () => Promise<void> }).sendAppeal()
+    expect(gov.appeal).toHaveBeenCalledTimes(1)
+  })
   it('mostra nível, motivo, item do Código e botão Recorrer', async () => {
     gov.getStrikes.mockResolvedValueOnce({
       items: [

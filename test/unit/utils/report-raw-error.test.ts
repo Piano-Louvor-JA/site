@@ -24,6 +24,13 @@ beforeEach(() => {
 })
 
 describe('reportRawError — o erro cru vai para o relatório', () => {
+  it('reports a circular error value without breaking the page', async () => {
+    const circular: Record<string, unknown> = {}
+    circular.self = circular
+    await reportRawError(circular, { where: 'test', dsn: 'https://k@g/1' })
+    expect(captured).toHaveLength(1)
+    expect((captured[0] as { e: Error }).e.message).toBe('[object Object]')
+  })
   it('com DSN: captura o erro ORIGINAL (mensagem com URL e status) e a origem', async () => {
     await reportRawError(err(), { where: 'minha-area', dsn: 'https://k@glitchtip/1' })
     expect(captured).toHaveLength(1)

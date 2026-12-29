@@ -17,6 +17,9 @@ const me = (roles: unknown[]) => ({ user: { id_user: 7, email: 'gm@t.com' }, rol
 
 describe('useCommunityRoles', () => {
   beforeEach(() => {
+    vi.stubGlobal('useRuntimeConfig', () => ({
+      public: { pianoApiBase: 'https://api.test/', telemetriaDsn: '' },
+    }))
     vi.useFakeTimers({ shouldAdvanceTime: true })
     fetchMock.mockReset()
     userRef.value = { email: 'gm@t.com', getIdToken: vi.fn(async () => 'tok-1') }
@@ -25,6 +28,54 @@ describe('useCommunityRoles', () => {
     const { __resetCommunityRolesForTests } = await import('~/composables/useCommunityRoles')
     __resetCommunityRolesForTests()
     vi.useRealTimers()
+  })
+
+  it('shares an inflight request and rejects malformed role data', async () => {
+    let resolve!: (value: unknown) => void
+    fetchMock.mockImplementationOnce(
+      () =>
+        new Promise((done) => {
+          resolve = done
+        }),
+    )
+    const { useCommunityRoles } = await import('~/composables/useCommunityRoles')
+    const r = useCommunityRoles()
+    const first = r.refresh()
+    const second = r.refresh()
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1))
+    resolve({ roles: null })
+    await Promise.all([first, second])
+    expect(r.roles.value).toEqual([])
+    expect(r.userId.value).toBeNull()
+    expect(r.isAdmin.value).toBe(false)
+  })
+
+  it('uses the production fallback when the configured API base is empty', async () => {
+    vi.stubGlobal('useRuntimeConfig', () => ({ public: { pianoApiBase: '' } }))
+    fetchMock.mockResolvedValueOnce(me([]))
+    const { useCommunityRoles } = await import('~/composables/useCommunityRoles')
+    await useCommunityRoles().refresh()
+    expect(fetchMock.mock.calls[0][0]).toBe('https://api.pianolouvorja.com.br/v1/custom/auth/me')
+  })
+
+  it('fails closed without a telemetry DSN when the request fails', async () => {
+    vi.stubGlobal('useRuntimeConfig', () => ({ public: {} }))
+    fetchMock.mockRejectedValueOnce(new Error('offline'))
+    const { useCommunityRoles } = await import('~/composables/useCommunityRoles')
+    const r = useCommunityRoles()
+    await r.refresh()
+    expect(r.roles.value).toEqual([])
+    expect(r.error.value).toBe('roles-unavailable')
+  })
+
+  it('still uses the production fallback if Nuxt context is unavailable', async () => {
+    vi.stubGlobal('useRuntimeConfig', () => {
+      throw new Error('outside Nuxt')
+    })
+    fetchMock.mockResolvedValueOnce(me([]))
+    const { useCommunityRoles } = await import('~/composables/useCommunityRoles')
+    await useCommunityRoles().refresh()
+    expect(fetchMock.mock.calls[0][0]).toBe('https://api.pianolouvorja.com.br/v1/custom/auth/me')
   })
 
   it('refresh lê roles de GET /v1/custom/auth/me com Bearer', async () => {
