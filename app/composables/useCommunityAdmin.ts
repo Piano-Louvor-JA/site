@@ -1,3 +1,4 @@
+import { useFriendlyError } from '~/composables/useFriendlyError'
 /**
  * TASK-006 — RF-001/002/003/004/007: cliente dos endpoints admin de comunidade.
  * Token Firebase do usuário logado (mesma sessão do painel admin).
@@ -26,6 +27,7 @@ export interface AuditRow {
 }
 
 export function useCommunityAdmin() {
+  const friendly = useFriendlyError('community-admin')
   console.log('[useCommunityAdmin] SSR:', import.meta.server)
   const members = ref<CommunityMember[]>([])
   const nextCursor = ref<string | null>(null)
@@ -60,7 +62,7 @@ export function useCommunityAdmin() {
       members.value = res.members
       nextCursor.value = res.nextCursor
     } catch (e) {
-      error.value = e instanceof Error ? e.message : 'Erro ao carregar membros'
+      error.value = friendly(e, 'errors.generic')
     } finally {
       loading.value = false
     }
@@ -89,7 +91,7 @@ export function useCommunityAdmin() {
     } catch (e) {
       return {
         ok: false,
-        error: e instanceof Error ? e.message : 'Erro na ação',
+        error: friendly(e, 'errors.generic'),
       }
     }
   }

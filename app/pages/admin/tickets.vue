@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
   import { ref, onMounted } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { useTicketsApi, type Ticket, type IntakeItem } from '~/composables/useTicketsApi'
@@ -6,6 +7,7 @@
   definePageMeta({ middleware: 'auth' })
 
   const { t } = useI18n()
+  const friendly = useFriendlyError()
   const api = useTicketsApi()
 
   useAppHead({ title: t('tickets.admin.title'), path: '/admin/tickets' })
@@ -31,7 +33,7 @@
       const d = await api.getTriageDetail(id)
       selectedDetail.value = { id: d.id, message: d.message, diagnostics: d.diagnostics }
     } catch (e) {
-      error.value = e instanceof Error ? e.message : t('tickets.error.api')
+      error.value = friendly(e, 'tickets.error.api')
     }
   }
 
@@ -43,7 +45,7 @@
       intake.value = i.data ?? []
       tickets.value = tk.data ?? []
     } catch (e) {
-      error.value = e instanceof Error ? e.message : t('tickets.error.api')
+      error.value = friendly(e, 'tickets.error.api')
     } finally {
       loading.value = false
     }
@@ -55,7 +57,7 @@
       await api.triageIntake(id, { tenant_id: triageTenant.value[id]?.trim() ?? '' })
       await load()
     } catch (e) {
-      error.value = e instanceof Error ? e.message : t('tickets.error.api')
+      error.value = friendly(e, 'tickets.error.api')
     }
   }
 

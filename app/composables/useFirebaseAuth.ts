@@ -17,6 +17,9 @@ export function __setIsClientForTesting(val: boolean) {
   _isClient = val
 }
 
+// Um listener por instância de Auth (singleton no cliente).
+const listening = new WeakSet<object>()
+
 export function useFirebaseAuth() {
   const user = useState<User | null>('firebase_user', () => null)
   const loading = useState<boolean>('firebase_loading', () => true)
@@ -28,12 +31,14 @@ export function useFirebaseAuth() {
   if (_isClient) {
     try {
       auth = useFirebaseClient()
-      onMounted(() => {
-        onAuthStateChanged(auth!, (u) => {
+      // Sem onMounted: middlewares chamam fora de componente (URL direta/reload).
+      if (!import.meta.server && !listening.has(auth)) {
+        onAuthStateChanged(auth, (u) => {
           user.value = u
           loading.value = false
         })
-      })
+        listening.add(auth)
+      }
     } catch {
       // Firebase not configured — leave loading=false so middleware allows through
       loading.value = false

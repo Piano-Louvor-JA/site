@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
   /**
    * SPEC piano-site-area-membro v1.0.0 (frozen) — S2: perfil editável.
    * noindex (AC12). Edita whitelist (name/bio/github/instagram), avatar
@@ -19,6 +20,7 @@
   })
 
   const { getMe, patchMe, uploadAvatar, getAvatar, requestReset } = useMemberApi()
+  const friendly = useFriendlyError()
   const { user } = useFirebaseAuth()
 
   const profile = ref<Record<string, unknown> | null>(null)
@@ -45,7 +47,7 @@
       github.value = String(me.github ?? '')
       instagram.value = String(me.instagram ?? '')
     } catch (e) {
-      errorMsg.value = (e as Error).message
+      errorMsg.value = friendly(e)
     } finally {
       loading.value = false
     }
@@ -65,7 +67,7 @@
       profile.value = me as Record<string, unknown>
       savedMsg.value = t('memberProfile.saved')
     } catch (e) {
-      errorMsg.value = (e as Error).message
+      errorMsg.value = friendly(e)
     } finally {
       saving.value = false
     }
@@ -81,7 +83,7 @@
       if (profile.value) profile.value.avatar_url = avatar_url
       savedMsg.value = t('memberProfile.avatarSaved')
     } catch (e) {
-      errorMsg.value = (e as Error).message
+      errorMsg.value = friendly(e)
     } finally {
       saving.value = false
     }
