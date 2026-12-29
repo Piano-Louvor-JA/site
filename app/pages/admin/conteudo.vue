@@ -12,6 +12,7 @@
     type Collection,
     type Music,
   } from '~/composables/usePianoApi'
+  import ModerationStatePanel from '~/components/admin/ModerationStatePanel.vue'
 
   definePageMeta({
     layout: 'admin',
@@ -50,7 +51,7 @@
   }
 
   // ---- Estado geral ----
-  type Section = 'collections' | 'musics' | 'lyrics'
+  type Section = 'collections' | 'musics' | 'lyrics' | 'moderation'
   const section = ref<Section>('collections')
   const loading = ref(false)
   const message = ref<{ ok: boolean; text: string } | null>(null)
@@ -325,6 +326,13 @@
           >
         </button>
         <button
+          :class="{ active: section === 'moderation' }"
+          data-testid="conteudo-tab-moderation"
+          @click="section = 'moderation'"
+        >
+          <i class="ti ti-shield-check" /> Moderação
+        </button>
+        <button
           :disabled="!selectedMusic"
           :class="{ active: section === 'lyrics' }"
           @click="section = 'lyrics'"
@@ -361,6 +369,11 @@
     </section>
 
     <!-- COLETÂNEAS -->
+    <!-- MODERAÇÃO (F5-3): ativar/desativar, distinto da visibilidade do autor -->
+    <section v-else-if="section === 'moderation'" class="admin-content__body">
+      <ModerationStatePanel />
+    </section>
+
     <section v-else-if="section === 'collections'" class="admin-content__body">
       <div class="toolbar">
         <input v-model="collectionQuery" type="search" placeholder="Buscar coletânea…" />

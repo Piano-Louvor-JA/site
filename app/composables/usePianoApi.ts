@@ -46,6 +46,9 @@ export type Collection = {
   musicsCount: number
   visibility?: 'public' | 'private' | string
   is_owner?: number | boolean
+  /** F5-3: estado da MODERAÇÃO (distinto de `visibility`, que é do autor) */
+  moderation_state?: 'ativo' | 'desativado' | null
+  moderation_reason?: string | null
 }
 
 export type Music = {
@@ -59,6 +62,8 @@ export type Music = {
   collectionName?: string | null
   collectionVisibility?: string | null
   ownerName?: string | null
+  moderation_state?: 'ativo' | 'desativado' | null
+  moderation_reason?: string | null
 }
 
 export type Lyric = {
@@ -205,6 +210,8 @@ export function usePianoApi() {
     author_name?: string | null
     musics_count?: number
     is_owner?: number | boolean
+    moderation_state?: 'ativo' | 'desativado' | null
+    moderation_reason?: string | null
   }
 
   function mapCollection(r: RawCollection): Collection {
@@ -218,6 +225,8 @@ export function usePianoApi() {
       musicsCount: r.musics_count ?? 0,
       visibility: r.visibility,
       is_owner: r.is_owner,
+      moderation_state: r.moderation_state ?? null,
+      moderation_reason: r.moderation_reason ?? null,
     }
   }
 
@@ -231,6 +240,8 @@ export function usePianoApi() {
     collection_name?: string | null
     collection_visibility?: string | null
     owner_name?: string | null
+    moderation_state?: 'ativo' | 'desativado' | null
+    moderation_reason?: string | null
   }
 
   function mapMusic(r: RawMusic): Music {
@@ -244,6 +255,8 @@ export function usePianoApi() {
       collectionName: r.collection_name ?? null,
       collectionVisibility: r.collection_visibility ?? null,
       ownerName: r.owner_name ?? null,
+      moderation_state: r.moderation_state ?? null,
+      moderation_reason: r.moderation_reason ?? null,
     }
   }
 
