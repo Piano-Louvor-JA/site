@@ -528,6 +528,10 @@
           "title": "Klavye kısayolları",
           "desc": "Bağlama göre tam tablo."
         },
+        "editorGuide": {
+          "title": "Şarkı Sözü Düzenleyici kılavuzu",
+          "desc": "Şarkı sözlerini adım adım oluşturun ve düzenleyin (Piano ve Klasik)."
+        },
         "manual": {
           "title": "Eksiksiz kılavuz",
           "desc": "Tüm araçlar, bölüm bölüm."

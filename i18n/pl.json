@@ -532,6 +532,10 @@
           "title": "Skróty klawiszowe",
           "desc": "Pełna tabela według kontekstu."
         },
+        "editorGuide": {
+          "title": "Przewodnik po Edytorze tekstu",
+          "desc": "Twórz i edytuj teksty krok po kroku (Piano i Klasyczny)."
+        },
         "manual": {
           "title": "Kompletny podręcznik",
           "desc": "Każde narzędzie, sekcja po sekcji."

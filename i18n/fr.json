@@ -571,6 +571,10 @@
           "title": "Raccourcis clavier",
           "desc": "Tableau complet par contexte."
         },
+        "editorGuide": {
+          "title": "Guide de l'Éditeur de paroles",
+          "desc": "Créez et modifiez les paroles pas à pas (Piano et Classique)."
+        },
         "manual": {
           "title": "Manuel complet",
           "desc": "Tous les outils, section par section."

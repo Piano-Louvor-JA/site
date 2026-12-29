@@ -528,6 +528,10 @@
           "title": "Keyboard shortcuts",
           "desc": "Full table by context."
         },
+        "editorGuide": {
+          "title": "Gids voor de Teksteditor",
+          "desc": "Maak en bewerk teksten stap voor stap (Piano en Klassiek)."
+        },
         "manual": {
           "title": "Complete manual",
           "desc": "Every tool, section by section."
