@@ -1,3 +1,4 @@
+import { useFriendlyError } from '~/composables/useFriendlyError'
 import { ref, onMounted, onUnmounted } from 'vue'
 import type { DashboardStats } from '~/types/dashboard'
 
@@ -10,6 +11,7 @@ const POLL_INTERVAL_MS = 5 * 60 * 1000 // 5 minutos
  * - Envio de Firebase ID token no header Authorization
  */
 export function useDashboardStats() {
+  const friendly = useFriendlyError('dashboard-stats')
   const stats = ref<DashboardStats | null>(null)
   const loading = ref(true)
   const error = ref<string | null>(null)
@@ -40,7 +42,7 @@ export function useDashboardStats() {
       stats.value = data
       lastUpdated.value = new Date(data.updatedAt)
     } catch (e) {
-      error.value = (e as Error).message || 'Erro ao buscar dados'
+      error.value = friendly(e, 'errors.generic')
     } finally {
       loading.value = false
     }

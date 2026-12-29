@@ -142,6 +142,13 @@
       desc: t('docs.guides.cards.shortcuts.desc'),
     },
     {
+      to: localePath('/docs/lyrics-editor'),
+      testid: 'editor-guide',
+      icon: 'ti-file-edit',
+      title: t('docs.guides.cards.editorGuide.title'),
+      desc: t('docs.guides.cards.editorGuide.desc'),
+    },
+    {
       to: '/docs/manual',
       testid: 'manual',
       icon: 'ti-book-2',

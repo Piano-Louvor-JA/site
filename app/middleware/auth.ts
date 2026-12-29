@@ -3,6 +3,8 @@
  * Redirects to /admin/login if not authenticated.
  * Waits for Firebase auth state to resolve before checking.
  */
+import { waitAuthReady } from '~/utils/wait-auth-ready'
+
 export default defineNuxtRouteMiddleware(async (to) => {
   // Skip on server — Firebase auth is client-only
   // Skip on server — Firebase auth is client-only
@@ -15,11 +17,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const { user, loading } = useFirebaseAuth()
 
   // Wait for auth state to resolve (max 3s)
-  let attempts = 0
-  while (loading.value && attempts < 30) {
-    await new Promise((r) => setTimeout(r, 100))
-    attempts++
-  }
+  await waitAuthReady(loading)
 
   if (!user.value) {
     return navigateTo({ path: '/admin/login', query: { redirect: to.fullPath } })

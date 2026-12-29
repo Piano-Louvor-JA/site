@@ -1,4 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
+import ptJson from '../../../i18n/pt-BR.json'
 
 /**
  * PLAN §2.3 — cliente dos endpoints admin do domínio Membro.
@@ -159,7 +160,7 @@ it('trata erros não Error e atualização de registro fora da página', async (
   const { useMembersAdmin } = await import('~/composables/useMembersAdmin')
   const api = useMembersAdmin()
   await api.listMembers({ status: '', role: '' })
-  expect(api.error.value).toBe('Erro ao carregar membros')
+  expect(api.error.value).toBe(ptJson.errors.generic)
   await expect(api.updateMember('a/b', {})).resolves.toEqual(adminMember)
   expect(fetch.mock.calls[1]![0]).toBe('/v1/custom/admin/members/a%2Fb')
   expect(api.members.value).toEqual([])

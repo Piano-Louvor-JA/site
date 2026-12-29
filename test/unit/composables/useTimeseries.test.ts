@@ -6,6 +6,7 @@ vi.stubGlobal('onMounted', (fn: () => void) => fn())
 vi.stubGlobal('onUnmounted', vi.fn())
 
 import { useTimeseries } from '~/composables/useTimeseries'
+import ptJson from '../../../i18n/pt-BR.json'
 
 const sample = {
   period: '30d' as const,
@@ -88,7 +89,7 @@ describe('useTimeseries', () => {
     mockFetch.mockRejectedValueOnce({})
     const { error, refresh } = useTimeseries()
     await refresh()
-    expect(error.value).toBe('Erro ao buscar séries temporais')
+    expect(error.value).toBe(ptJson.errors.generic)
   })
 
   it.each([undefined, ''])('usa API de produção sem base configurada (%s)', async (base) => {

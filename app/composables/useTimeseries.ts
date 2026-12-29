@@ -1,3 +1,4 @@
+import { useFriendlyError } from '~/composables/useFriendlyError'
 import { ref, onMounted, onUnmounted } from 'vue'
 
 export type TimeseriesPeriod = '7d' | '30d' | '12m'
@@ -16,6 +17,7 @@ export interface TimeseriesResponse {
 const POLL_INTERVAL_MS = 5 * 60 * 1000
 
 export function useTimeseries(initialPeriod: TimeseriesPeriod = '30d') {
+  const friendly = useFriendlyError('timeseries')
   const period = ref<TimeseriesPeriod>(initialPeriod)
   const data = ref<TimeseriesResponse | null>(null)
   const loading = ref(true)
@@ -44,7 +46,7 @@ export function useTimeseries(initialPeriod: TimeseriesPeriod = '30d') {
         headers,
       })
     } catch (e) {
-      error.value = (e as Error).message || 'Erro ao buscar séries temporais'
+      error.value = friendly(e, 'errors.generic')
     } finally {
       loading.value = false
     }

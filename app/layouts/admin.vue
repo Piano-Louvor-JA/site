@@ -13,11 +13,13 @@
     { to: '/admin/conteudo', label: 'Conteúdo', icon: 'ti-music' },
     { to: '/admin/documentacao', label: 'Documentação', icon: 'ti-book' },
     { to: '/admin/comunidade', label: 'Comunidade', icon: 'ti-users-group' },
+    { to: '/admin/correcoes', label: 'Correções', icon: 'ti-edit' },
     { to: '/admin/gestao', label: 'Gestão', icon: 'ti-settings' },
     { to: '/admin/sync', label: 'Sync', icon: 'ti-refresh' },
     { to: '/admin/newsletter', label: 'Newsletter', icon: 'ti-mail' },
     { to: '/admin/tickets', label: 'Tickets', icon: 'ti-ticket' },
     { to: '/admin/instituicoes', label: 'Instituições', icon: 'ti-building-community' },
+    { to: '/admin/governanca', label: 'Governança', icon: 'ti-scale' },
   ] as const
 </script>
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { useFriendlyError } from '~/composables/useFriendlyError'
   import { ref, onMounted } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { useTicketsApi, type Ticket, type TicketMessage } from '~/composables/useTicketsApi'
@@ -6,6 +7,7 @@
   definePageMeta({ middleware: 'auth' })
 
   const { t } = useI18n()
+  const friendly = useFriendlyError()
   const api = useTicketsApi()
 
   useAppHead({ title: t('tickets.portal.title'), path: '/suporte/meus-tickets' })
@@ -35,7 +37,7 @@
       const r = await api.listTickets()
       tickets.value = r.data ?? []
     } catch (e) {
-      error.value = e instanceof Error ? e.message : t('tickets.error.api')
+      error.value = friendly(e, 'tickets.error.api')
     } finally {
       loading.value = false
     }
@@ -54,7 +56,7 @@
       detail.value = ticket
       messages.value = r.data.filter((message) => message.visibility === 'public')
     } catch (e) {
-      error.value = e instanceof Error ? e.message : t('tickets.error.api')
+      error.value = friendly(e, 'tickets.error.api')
       messages.value = []
     }
   }
@@ -68,7 +70,7 @@
       const r = await api.listMessages(openDetail.value)
       messages.value = r.data.filter((message) => message.visibility === 'public')
     } catch (e) {
-      error.value = e instanceof Error ? e.message : t('tickets.error.api')
+      error.value = friendly(e, 'tickets.error.api')
     } finally {
       sending.value = false
     }
@@ -87,7 +89,7 @@
       newTicket.value = { subject: '', priority: 'P3', message: '' }
       await load()
     } catch (e) {
-      error.value = e instanceof Error ? e.message : t('tickets.error.api')
+      error.value = friendly(e, 'tickets.error.api')
     } finally {
       creating.value = false
     }
