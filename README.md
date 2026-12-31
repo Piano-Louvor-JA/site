@@ -9,8 +9,8 @@ Site oficial do **PIANO LouvorJA**, sistema de gerenciamento de cultos da Igreja
 - **[Nuxt 4](https://nuxt.com)** + **[Vue 3](https://vuejs.org)** — SSG (Static Site Generation) com prerender
 - **[@nuxtjs/i18n](https://i18n.nuxtjs.org)** — 3 idiomas: pt-BR (padrão), en, es
 - **[Tabler Icons](https://tabler-icons.io)** — iconografia
-- **[Vitest](https://vitest.dev)** + **Istanbul** — testes unitários com 100% coverage
-- **[Stryker](https://stryker-mutator.io)** — mutation testing com 100% score
+- **[Vitest](https://vitest.dev)** + **Istanbul** — suíte essencial de testes
+- **[Stryker](https://stryker-mutator.io)** — mutation testing, uso manual
 - **[Playwright](https://playwright.dev)** — testes E2E
 - **[Storybook](https://storybook.js.org)** — catálogo de componentes
 - **[Semantic Release](https://semantic-release.gitbook.io)** — versionamento automatizado
@@ -42,9 +42,9 @@ pnpm dev       # servidor de desenvolvimento em http://localhost:3000
 | `pnpm generate`      | SSG — gera arquivos estáticos em `.output/public` |
 | `pnpm preview`       | Pré-visualiza o build de produção                 |
 | `pnpm test`          | Testes unitários (watch mode)                     |
-| `pnpm test:coverage` | Testes + relatório de coverage (threshold 100%)   |
+| `pnpm test:coverage` | Relatório de coverage, só para consulta           |
 | `pnpm test:e2e`      | Testes E2E com Playwright                         |
-| `pnpm test:mutation` | Mutation testing com Stryker                      |
+| `pnpm test:mutation` | Mutation testing com Stryker (manual)             |
 | `pnpm typecheck`     | Verificação de tipos TypeScript                   |
 | `pnpm lint`          | Lint com ESLint                                   |
 | `pnpm format`        | Formatação com Biome (write)                      |
@@ -118,24 +118,28 @@ O composable `useAppHead()` centraliza toda a configuração SEO:
 
 Este projeto mantém padrões rigorosos de qualidade:
 
-- **100% code coverage** — todas as linhas, branches, funções e statements
-- **100% mutation score** — Stryker verifica que os testes realmente detectam mutações
+- **Suíte essencial** — testes para o que protege quem usa o site, sem meta de cobertura
 - **TypeScript strict mode**
 - **Conventional Commits** — commits seguem o padrão [Angular Convention](https://www.conventionalcommits.org/)
 - **lint-staged + husky** — pre-commit hooks garantem código limpo
 
 ## CI/CD
 
-A esteira de CI/CD é composta por 3 workflows:
+Principais workflows:
 
 ### ci.yml
 
-Roda em todo push e PR. 4 jobs paralelos (após `quality`):
+Roda em push e PR para `staging`, com os jobs em paralelo:
 
-1. **quality** — lint, format check, typecheck, testes + coverage artifact
-2. **sonar** — análise SonarQube (precisa `SONAR_TOKEN` + `SONAR_HOST_URL`)
-3. **build** — `pnpm generate` valida o SSG
-4. **mutation** — Stryker (apenas em PRs, precisa `STRYKER_DASHBOARD_API_KEY`)
+1. **quality** — lint, format check e typecheck
+2. **tests** — testes unitários, em 2 partes
+3. **integration** — testes com o Nuxt no ar
+4. **build** — `pnpm generate` valida o SSG
+5. **Quality Gate** — exige sucesso em todos
+
+### ci-main.yml
+
+Roda no PR `staging` → `main`: lint, tipos, build, testes, gitleaks, E2E, Storybook e Lighthouse. Em push na `main`, só lint, tipos e build.
 
 ### release.yml
 
@@ -155,7 +159,7 @@ feature/xxx → staging (prerelease beta) → main (release estável + deploy)
 ```
 
 1. Criar branch a partir de `staging`: `feat/descricao`, `fix/descricao`, etc.
-2. Abrir PR para `staging` — CI roda completo (quality + sonar + mutation)
+2. Abrir PR para `staging` — CI roda lint, tipos, testes e build
 3. Após aprovação e CI verde, merge para `staging` — gera prerelease beta
 4. PR de `staging` → `main` para promover para produção
 5. Merge em `main` dispara release estável + deploy

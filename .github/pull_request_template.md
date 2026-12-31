@@ -19,7 +19,7 @@
 
 - [ ] Code follows project style (ESLint + Prettier pass)
 - [ ] Commits follow [Conventional Commits](https://conventionalcommits.org)
-- [ ] Tests added/updated for changes (100% coverage maintained)
+- [ ] Tests added/updated only for real bugs or essential behavior (no coverage target)
 - [ ] `pnpm typecheck` passes
 - [ ] `pnpm lint` passes (0 errors)
 - [ ] `pnpm test` passes

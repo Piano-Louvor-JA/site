@@ -5,7 +5,7 @@
 - **Framework**: Nuxt 4 SSG (Vue 3 + Vue Router)
 - **Language**: TypeScript strict
 - **Testing**: Vitest (unit/integration) + Playwright (E2E)
-- **Coverage**: 100% em todos os thresholds (lines, functions, branches, statements)
+- **Testes**: só a suíte essencial, sem meta de cobertura (ver "Suíte essencial")
 - **Pre-commit**: Husky + lint-staged
 - **Package Manager**: pnpm
 
@@ -66,17 +66,24 @@ Este projeto usa dois pares complementares para responsividade:
 ```bash
 pnpm test           # Roda testes unitários uma vez
 pnpm test:watch     # Modo watch
-pnpm test:coverage  # Gera relatório de cobertura
+pnpm test:coverage  # Relatório de cobertura, só para consulta
 pnpm test:e2e       # Roda testes E2E (Playwright)
 pnpm test:all       # Tudo: unit + coverage + e2e
 pnpm typecheck      # Verificação de tipos
 pnpm build          # Build de produção (SSG)
 ```
 
-### Cobertura
+### Suíte essencial
 
-A cobertura mínima é **100%** em todos os thresholds. O CI vai falhar se qualquer
-metrica cair abaixo. Testes sem coverage de uma linha, branch ou função = bloqueado.
+Não há meta de cobertura nem de mutação. Não crie teste para subir percentual.
+Escreva teste para bug real ou para o que protege quem usa o site: login e papéis,
+dados pessoais e consentimento, newsletter, tickets, moderação, downloads,
+idiomas, rotas da documentação e cabeçalhos de segurança.
+
+Não crie teste que só confere se um texto ou card aparece na tela.
+
+Os testes de integração que sobem o Nuxt ficam em `test/integration/site.spec.ts`:
+cada arquivo com `setup()` faz um build completo.
 
 ## Estrutura de Pastas
 
