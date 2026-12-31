@@ -3,6 +3,16 @@
 All notable changes to this project are documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.21.2](https://github.com/Piano-Louvor-JA/site/compare/v1.21.1...v1.21.2) (2026-12-31)
+
+### Bug Fixes
+
+- **download:** exibir a versão atual do app quando a API do GitHub falha ([6628269](https://github.com/Piano-Louvor-JA/site/commit/6628269eccd1386314a27db737d75cd49f457a80))
+
+### Miscellaneous Chores
+
+- sync main v1.21.1 into staging ([031c428](https://github.com/Piano-Louvor-JA/site/commit/031c4286e0b3cbca0c7905f7c840f2aefb7b1f69))
+
 ## [1.21.1](https://github.com/Piano-Louvor-JA/site/compare/v1.21.0...v1.21.1) (2026-12-31)
 
 ### Bug Fixes
