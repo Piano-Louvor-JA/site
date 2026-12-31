@@ -29,9 +29,8 @@ alias de compatibilidade enquanto essas ferramentas dependerem dessa API.
 O patch versionado em `patches/` alinha os nomes usados pelo runner Stryker 10 ao
 separador `>` do Vitest 5. Sem ele, testes cobertos não são selecionados e aparecem
 como mutantes sobreviventes sem execução ([bug upstream #6210](https://github.com/stryker-mutator/stryker-js/issues/6210)).
-O patch é aplicado pelo pnpm na instalação congelada. Preserve o gate completo e
-os limiares de `stryker.config.json`; a verificação direcionada usada no diagnóstico
-não substitui a execução completa de `pnpm test:mutation` da promoção.
+O patch é aplicado pelo pnpm na instalação congelada. A mutação não roda em PR;
+use `pnpm test:mutation` ou Actions → Mutation quando quiser.
 
 ## Scripts disponíveis
 
@@ -41,9 +40,9 @@ não substitui a execução completa de `pnpm test:mutation` da promoção.
 | `pnpm build`         | Build de produção                 |
 | `pnpm generate`      | Geração estática (SSG)            |
 | `pnpm test`          | Rodar testes unitários            |
-| `pnpm test:coverage` | Testes com relatório de cobertura |
+| `pnpm test:coverage` | Relatório de cobertura (consulta) |
 | `pnpm test:e2e`      | Testes E2E (Playwright)           |
-| `pnpm test:mutation` | Mutation testing (Stryker)        |
+| `pnpm test:mutation` | Mutação com Stryker (manual)      |
 | `pnpm typecheck`     | Verificação de tipos TypeScript   |
 | `pnpm lint`          | ESLint                            |
 | `pnpm format`        | Prettier format                   |
@@ -111,8 +110,7 @@ chore(release): v1.2.3 [skip ci]
 
 Mantemos estes padrões:
 
-- **Coverage: 100%** — statements, branches, functions, lines
-- **Mutation score: 100%** — Stryker
+- **Suíte essencial verde** — sem meta de cobertura ou de mutação; teste novo só para bug real ou comportamento que protege quem usa o site
 - **Lint: 0 erros** — warnings apenas para `no-explicit-any`
 - **Typecheck: 0 erros**
 

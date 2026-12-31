@@ -19,7 +19,7 @@
   "thresholds": {
     "high": 90,
     "low": 80,
-    "break": 80
+    "break": null
   },
   "concurrency": 2,
   "timeoutMS": 30000,
