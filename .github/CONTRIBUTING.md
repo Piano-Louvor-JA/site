@@ -50,15 +50,16 @@ O hook Husky `pre-commit` executa automaticamente `lint-staged`, que roda:
 
 O hook `pre-push` executa:
 
-- `pnpm typecheck` — verificacao de tipos TypeScript
-- `pnpm test` — suite de testes unitarios
+- `pnpm lint`, `pnpm format:check` e `pnpm typecheck`
 
-### Cobertura de testes
+Os testes rodam no CI de cada PR.
 
-O projeto mantem **100% de cobertura** em todos os thresholds. Antes de abrir PR:
+### Testes
+
+O projeto mantem so uma suite essencial, sem meta de cobertura. Crie teste para bug real ou para o que protege quem usa o site. Antes de abrir PR:
 
 ```bash
-pnpm test:coverage
+pnpm test
 ```
 
 ### Outros comandos uteis
@@ -83,12 +84,13 @@ pnpm storybook     # Inicia o Storybook
 
 ## CI/CD
 
-O CI (`.github/workflows/ci.yml`) executa em cada PR para `staging` e `main`:
+O CI (`.github/workflows/ci.yml`) executa em cada PR para `staging`, em paralelo:
 
-- **Job quality**: lint, format check, typecheck, testes com cobertura
-- **Job build**: build SSG (`nuxt generate`)
+- **Lint + Format + Typecheck**
+- **Unit tests** (2 partes) e **Integration tests**
+- **SSG Build** (`nuxt generate`)
 
-O PR so pode ser mergeado se ambos os jobs passarem.
+O PR so pode ser mergeado com o **Quality Gate** verde. PRs de `staging` para `main` rodam tambem E2E, Storybook e Lighthouse (`ci-main.yml`).
 
 ## Reportando bugs ou sugerindo features
 

@@ -1,3 +1,5 @@
+# Confere a origem do PR e mostra a próxima versão.
+# Lint, testes e build rodam uma vez só, no workflow CI (Main).
 name: Homologation
 
 env:
@@ -39,17 +41,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint + Typecheck
-        run: pnpm run lint
-
-      - name: Test + Coverage (100% required)
-        run: pnpm run test:coverage
-
-      - name: SSG Build
-        run: pnpm generate
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Verify source branch is staging
         run: |
           SOURCE_BRANCH="${{ github.head_ref }}"
@@ -80,13 +71,11 @@ jobs:
               '| Check | Status |',
               '|-------|--------|',
               '| Source branch is `staging` | ✅ |',
-              '| Lint + Typecheck | ✅ |',
-              '| Test + Coverage (100%) | ✅ |',
-              '| SSG Build | ✅ |',
+              '| Lint, testes e build | ver o `Quality Gate` do workflow CI (Main) |',
               '',
               `**Next release version:** \`${version}\``,
               '',
-              'Este PR está pronto para review e merge para `main` (produção).',
+              'Só faça o merge para `main` (produção) com o `Quality Gate` verde.',
               '',
               '> Merge automático não está habilitado. Revise o diff e aprove manualmente.'
             ].join('\n');

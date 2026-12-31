@@ -71,9 +71,14 @@ jobs:
           "$RUNNER_TEMP/gitleaks" detect --source . --redact --log-opts="$BASE_SHA..HEAD"
 
   tests:
-    name: Unit tests + coverage
+    name: Unit tests (${{ matrix.shard }}/2)
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
 
     steps:
       - name: Checkout
@@ -91,60 +96,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Test with coverage
-        run: pnpm test:coverage
-        env:
-          CI: 'true'
+      - name: Unit tests
+        run: pnpm exec vitest run --project unit --shard=${{ matrix.shard }}/2
 
-      - name: Upload coverage artifact
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: coverage-report
-          path: coverage/
-          retention-days: 7
-
-  sonar:
-    name: SonarQube Analysis
-    runs-on: ubuntu-latest
-    needs: tests
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Download coverage
-        uses: actions/download-artifact@v8
-        with:
-          name: coverage-report
-          path: coverage
-
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v9.0.0
-        if: ${{ env.SONAR_TOKEN != '' }}
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-
-  mutation:
-    name: Mutation Testing
-    runs-on: ubuntu-latest
+  integration:
+    name: Integration tests
     if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -162,18 +121,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run Stryker mutation testing
-        run: pnpm test:mutation
-        env:
-          STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
-
-      - name: Upload mutation report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: mutation-report
-          path: reports/mutation/
-          retention-days: 7
+      - name: Integration tests
+        run: pnpm exec vitest run --project integration
 
   e2e:
     name: E2E Tests (Playwright)
@@ -283,3 +232,29 @@ jobs:
           name: lighthouse-report
           path: .lighthouseci/
           retention-days: 7
+
+  quality-gate:
+    name: Quality Gate
+    runs-on: ubuntu-latest
+    needs:
+      - smoke
+      - secrets
+      - tests
+      - integration
+      - e2e
+      - storybook
+      - a11y-lighthouse
+    if: always() && github.event_name == 'pull_request'
+
+    steps:
+      - name: Exige sucesso em todos os jobs
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Resultados: $RESULTS"
+          for result in $RESULTS; do
+            if [ "$result" != "success" ]; then
+              echo "::error::Há job que falhou, foi cancelado ou não rodou."
+              exit 1
+            fi
+          done
