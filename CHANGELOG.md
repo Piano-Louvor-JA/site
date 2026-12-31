@@ -3,6 +3,28 @@
 All notable changes to this project are documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.21.1](https://github.com/Piano-Louvor-JA/site/compare/v1.21.0...v1.21.1) (2026-12-31)
+
+### Bug Fixes
+
+- **deps:** corrige alertas graves de ws, tar e js-yaml ([2d41a24](https://github.com/Piano-Louvor-JA/site/commit/2d41a24936801f03a8df193480450aeaadcf8e6d))
+
+### Documentation
+
+- descreve a suíte essencial e o CI atual ([33de325](https://github.com/Piano-Louvor-JA/site/commit/33de325bfa7b1ddea92eecb560f971f4955536fc))
+
+### Tests
+
+- mantém só a suíte essencial ([e8e891a](https://github.com/Piano-Louvor-JA/site/commit/e8e891a41ec7120cb36b604610fb86738df79356))
+
+### Continuous Integration
+
+- roda testes em staging e tira mutação das PRs ([9d8afb8](https://github.com/Piano-Louvor-JA/site/commit/9d8afb832480b17f14482587cc0515ddcc6df8f5))
+
+### Miscellaneous Chores
+
+- sync main v1.21.0 into staging ([b1fc544](https://github.com/Piano-Louvor-JA/site/commit/b1fc544ecaa02badfdb4e5b7f57e4fe4c8f47eac))
+
 ## [1.21.0](https://github.com/Piano-Louvor-JA/site/compare/v1.20.1...v1.21.0) (2026-12-29)
 
 ### Features
