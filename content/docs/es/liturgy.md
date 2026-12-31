@@ -1,0 +1,82 @@
+---
+title: 'Orden del culto (Liturgia)'
+description: 'Arma el orden del culto en la Liturgia de PIANO LouvorJA: categorías, elementos, horarios, notas, proyección, programados, importación y recuperación.'
+nav_order: 15
+platform: windows
+reviewed_at: 2026-12-31
+toc: true
+translation_review: pending-native
+---
+
+# Orden del culto (Liturgia)
+
+La pantalla **Liturgia** organiza el orden del culto y ejecuta cada momento a su hora. Todo se guarda automáticamente en la computadora.
+
+## ¿Cómo armar el orden del culto?
+
+1. Elige el día en las pestañas, o **Personalizada** para un culto especial (créalo con **Nueva liturgia personalizada**).
+2. Haz clic en **Añadir Categoría/Separador** para crear los bloques del culto, en el orden en que ocurren.
+3. Dentro de cada bloque, usa **Añadir sub-elemento**.
+4. Arrastra por el asa para reordenar.
+
+Si el día está vacío y otro día tiene elementos, **Clonar Liturgia** copia esa programación.
+
+## ¿Qué elementos puedo agregar?
+
+| Grupo           | Tipos                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| Básicos         | **Categoría/Separador**, **Música**, **Playlist**, **Elementos Programados**, **Anotaciones** |
+| Medios internos | **Audio**, **Videos**, **Imágenes**, **PDFs**, **Presentaciones PPT**, **Otros**              |
+| Enlaces         | **YouTube/Vimeo/Otros**, **Sitios/Redes Sociales**                                            |
+
+En un elemento de música, **Importar .slja** importa un archivo `.slja`. En la app de escritorio también puedes arrastrar archivos de la computadora a la pantalla.
+
+## ¿Cómo controlar los horarios?
+
+- Cada categoría puede tener **Hora de Inicio** y **Hora de finalización**.
+- En el panel **Resumen del Evento**, define **Inicio Real** y **Hora Final**; la app muestra **Fin Estimado**.
+- Usa **Iniciar cuenta regresiva** y **Detener cuenta** para la cuenta regresiva.
+
+## ¿Dónde escribir notas?
+
+- En el elemento: el campo **Anotaciones y Detalles**.
+- En el día: **Notas Generales del Día**, en el panel lateral, para el equipo.
+
+## ¿Cómo ejecutar y proyectar?
+
+1. Usa los botones del elemento. En músicas: **Cantado**, **Pista**, **Sin audio** y **Letra**.
+2. Para enviar medios a las pantallas extendidas, usa el botón de proyección del elemento (**Play en pantallas extendidas**).
+3. Al terminar, el elemento se puede señalar con **Marcar como completado**; **Marcar como pendiente** lo deshace.
+
+Prueba pantallas, audio y archivos antes del culto. Los videos y sitios en línea necesitan internet, salvo videos ya descargados.
+
+## ¿Cómo usar elementos programados?
+
+1. Abre **Elementos agendados** y crea una **Nueva programación**.
+2. Registra el contenido de cada fecha, o usa **Pegar trimestre**. **Provad y Ved (descargar trimestre)** descarga los videos de Probad y Ved (requiere internet).
+3. En la liturgia, agrega un elemento **Elementos Programados**: el contenido de la fecha se elige automáticamente.
+
+## ¿Cómo importar y exportar?
+
+- **Exportar liturgia** guarda la semana (días, liturgias sueltas y notas) en un archivo `.json`. Los archivos multimedia de la computadora no se incluyen.
+- **Importar liturgia** abre ese `.json`. Si ya hay elementos, elige **Reemplazar** o **Agregar**.
+- **Importar .ja** trae la liturgia del LouvorJA antiguo (archivo `.ja`). Con elementos repetidos, elige **Sobrescribir días** o **Mantener y agregar nuevos**.
+- **Importar ítems agendados** lee los archivos XML de elementos programados del LouvorJA antiguo: primero el de categorías y luego el de elementos.
+
+## ¿Cómo ganar espacio y usar atajos?
+
+El botón **Contraer panel** oculta el panel lateral y **Expandir panel** lo muestra otra vez.
+
+| Tecla | Acción                               |
+| ----- | ------------------------------------ |
+| `J`   | Contraer o expandir el panel lateral |
+| `N`   | **Añadir Categoría/Separador**       |
+
+Las teclas no funcionan mientras escribes, con una ventana abierta o con **Habilitar atajos** desactivado.
+
+## ¿Y si algo sale mal?
+
+- Pantalla con **Liturgia vacía**: revisa el día elegido y agrega primero una **Categoría/Separador**.
+- Para evitar cambios durante el culto, usa **Bloquear edición y eliminaciones**; **Desbloquear edición y eliminaciones** lo libera.
+- Quitar un elemento y **Borrar liturgia** piden confirmación y no se pueden deshacer. Exporta una copia antes de grandes cambios.
+- Archivo no encontrado (liturgia de otra computadora): edita el elemento y selecciona el archivo de nuevo.
