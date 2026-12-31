@@ -18,11 +18,14 @@ overrides:
   node-forge: '1.6.0'
   # GHSA-25mm-r35j-6hgm / GHSA-ph3c-p786-j4rp (e demais advisories tar <8):
   # tar transitivo via @vercel/nft>@mapbox/node-pre-gyp e node-gyp (re2).
-  tar: ^8.0.5
+  # GHSA-q6pp-gp3x-fc7h / GHSA-qxp6-2fh7-hvwj: corrigidos em 8.1.5.
+  tar: ^8.1.5
   # GHSA-7487-9gcw-9w8w / GHSA-v674-7268-hvqh: limites de memória WebSocket.
   'websocket-driver@<0.8.1': '0.8.3'
   # GHSA-37g9-w4hg-h9qr: limite de memória nas respostas pong de WebSocket.
-  'ws@>=8.0.0 <8.23.0': '8.23.0'
+  # GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w e
+  # GHSA-25qv-j4h4-x525: corrigidos em 8.23.4.
+  'ws@>=8.0.0 <8.23.4': '8.23.4'
   'vue-i18n@11': '11.4.19'
   '@intlify/core@11': '11.4.19'
   '@intlify/core-base@11': '11.4.19'
@@ -47,7 +50,8 @@ overrides:
   # 3.1.8 fecha o moderate novo de normalização de host; 3.1.7 já era override.
   'ajv>fast-uri': '3.1.8'
   'happy-dom': '>=20.8.9'
-  js-yaml: '4.3.2'
+  # GHSA-2xrw-5p2q-h55j: corrigido em 4.3.3.
+  js-yaml: '4.3.3'
   'nanoid@3': '3.3.18'
   nodemailer: '>=10.0.6'
   svgo: '4.1.0'
