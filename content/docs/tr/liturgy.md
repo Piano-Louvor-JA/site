@@ -46,8 +46,8 @@ Gün boşsa ve başka bir günde öğe varsa, **Liturjiyi kopyala** o programı 
 ## Nasıl çalıştırılır ve yansıtılır?
 
 1. Öğenin düğmelerini kullanın. Müzikte: **Sözlü**, **Playback**, **Sessiz** ve **Sözler**.
-2. Video, görsel, PDF, sunum veya siteleri ek ekranlara göndermek için öğenin düğmesine tıklayıp kontrol penceresini açın, ardından oradaki turuncu ok düğmesine tıklayın.
-3. Bitince **Tamamlandı işaretle** kullanılabilir; **Beklemede işaretle** geri alır.
+2. Video, görsel, PDF veya siteleri ek ekranlarda göstermek için öğenin düğmesine tıklayın; kontrol penceresi yansıtmadan açılırsa oradaki turuncu ok düğmesine tıklayın. Sunumlar doğrudan yansıtılarak açılır; başka bir sunum programı seçiliyse o programda açılır. Harici bir video oynatıcı seçiliyse bilgisayardaki videolar, kontrol penceresi olmadan o oynatıcıda açılır.
+3. Tamamlanan öğenin (genellikle açılır açılmaz) açma düğmeleri devre dışı kalır. Yeniden kullanmak için **Beklemede işaretle** seçeneğini kullanın.
 
 İbadetten önce ekranları, sesi ve dosyaları deneyin. Çevrimiçi video ve siteler, indirilmiş videolar dışında internet gerektirir.
 

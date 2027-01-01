@@ -45,8 +45,8 @@ When you add or edit a **Music** item, the **Import .slja** button in the item w
 ## How do I run and project?
 
 1. Use the item buttons. For music: **Sung**, **Playback**, **No audio** and **Lyrics**.
-2. To send videos, images, PDFs, presentations or websites to the extended screens, click the item's button to open its control window, then click the orange arrow button there.
-3. When finished, the item can be flagged with **Mark as done**; **Mark as pending** undoes it.
+2. To show videos, images, PDFs or websites on the extended screens, click the item's button; if the control window opens without projecting, click the orange arrow button there. Presentations open already projected or, if another presentation program is selected, in that program. If an external video player is selected, videos from the computer open in it, without the control window.
+3. A completed item (usually as soon as it is opened) has its open buttons disabled. To use it again, choose **Mark as pending**.
 
 Test screens, audio and files before the service. Online videos and sites need internet, except videos already downloaded.
 

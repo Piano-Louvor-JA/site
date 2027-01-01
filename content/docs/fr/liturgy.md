@@ -46,8 +46,8 @@ Lorsque vous ajoutez ou modifiez un élément **Musique**, le bouton **Importer 
 ## Comment lancer et projeter ?
 
 1. Utilisez les boutons de l’élément. Pour la musique : **Chanté**, **Playback**, **Sans audio** et **Paroles**.
-2. Pour envoyer des vidéos, images, PDF, présentations ou sites vers les écrans étendus, cliquez sur le bouton de l’élément pour ouvrir la fenêtre de contrôle, puis sur le bouton orange avec une flèche.
-3. Une fois terminé, marquez-le avec **Marquer comme terminé** ; **Marquer comme à faire** annule.
+2. Pour afficher des vidéos, images, PDF ou sites sur les écrans étendus, cliquez sur le bouton de l’élément ; si la fenêtre de contrôle s’ouvre sans projeter, cliquez sur le bouton orange avec une flèche. Les présentations s’ouvrent déjà projetées ou, si un autre programme de présentation est choisi, dans ce programme. Avec un lecteur vidéo externe, les vidéos de l’ordinateur s’ouvrent dans ce lecteur, sans la fenêtre de contrôle.
+3. Un élément terminé (en général dès son ouverture) a ses boutons d’ouverture désactivés. Pour le réutiliser, choisissez **Marquer comme à faire**.
 
 Testez écrans, son et fichiers avant le culte. Les vidéos et sites en ligne exigent Internet, sauf les vidéos déjà téléchargées.
 

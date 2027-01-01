@@ -46,8 +46,8 @@ Przy dodawaniu lub edycji elementu **Muzyka** przycisk **Importuj .slja** w okni
 ## Jak uruchamiać i wyświetlać?
 
 1. Użyj przycisków elementu. Dla muzyki: **Śpiewane**, **Podkład**, **Bez dźwięku** i **Tekst**.
-2. Aby wysłać filmy, obrazy, PDF, prezentacje lub strony na dodatkowe ekrany, kliknij przycisk elementu, aby otworzyć okno sterowania, a w nim pomarańczowy przycisk ze strzałką.
-3. Po zakończeniu można użyć **Oznacz jako ukończone**; **Oznacz jako oczekujące** cofa oznaczenie.
+2. Aby pokazać filmy, obrazy, PDF lub strony na dodatkowych ekranach, kliknij przycisk elementu; jeśli okno sterowania otworzy się bez projekcji, kliknij pomarańczowy przycisk ze strzałką. Prezentacje otwierają się od razu na ekranach albo, gdy wybrano inny program do prezentacji, w tym programie. Gdy wybrano zewnętrzny odtwarzacz wideo, filmy z komputera otwierają się w nim, bez okna sterowania.
+3. Ukończony element (zwykle od razu po otwarciu) ma wyłączone przyciski otwierania. Aby użyć go ponownie, wybierz **Oznacz jako oczekujące**.
 
 Przed nabożeństwem sprawdź ekrany, dźwięk i pliki. Filmy i strony online wymagają internetu, poza już pobranymi filmami.
 

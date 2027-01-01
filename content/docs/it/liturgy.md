@@ -46,8 +46,8 @@ Quando aggiungi o modifichi un elemento **Musica**, il pulsante **Importa .slja*
 ## Come avvio e proietto?
 
 1. Usa i pulsanti dell’elemento. Per la musica: **Cantato**, **Base**, **Senza audio** e **Testo**.
-2. Per mandare video, immagini, PDF, presentazioni o siti sugli schermi estesi, fai clic sul pulsante dell’elemento per aprire la finestra di controllo e poi sul pulsante arancione con la freccia.
-3. Al termine puoi usare **Segna come completato**; **Segna come in sospeso** annulla.
+2. Per mostrare video, immagini, PDF o siti sugli schermi estesi, fai clic sul pulsante dell’elemento; se la finestra di controllo si apre senza proiettare, fai clic sul pulsante arancione con la freccia. Le presentazioni si aprono già in proiezione o, se è scelto un altro programma di presentazione, in quel programma. Con un lettore video esterno, i video del computer si aprono in quel lettore, senza la finestra di controllo.
+3. Un elemento completato (di solito appena viene aperto) ha i pulsanti di apertura disattivati. Per riusarlo, scegli **Segna come in sospeso**.
 
 Prova schermi, audio e file prima del culto. Video e siti online richiedono internet, salvo i video già scaricati.
 

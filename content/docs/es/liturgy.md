@@ -46,8 +46,8 @@ Al añadir o editar un elemento de **Música**, el botón **Importar .slja** de 
 ## ¿Cómo ejecutar y proyectar?
 
 1. Usa los botones del elemento. En músicas: **Cantado**, **Pista**, **Sin audio** y **Letra**.
-2. Para enviar videos, imágenes, PDF, presentaciones o sitios a las pantallas extendidas, haz clic en el botón del elemento para abrir la ventana de control y, en ella, en el botón naranja con una flecha.
-3. Al terminar, el elemento se puede señalar con **Marcar como completado**; **Marcar como pendiente** lo deshace.
+2. Para mostrar videos, imágenes, PDF o sitios en las pantallas extendidas, haz clic en el botón del elemento; si la ventana de control se abre sin proyectar, haz clic en el botón naranja con una flecha. Las presentaciones se abren ya proyectadas o, si hay otro programa de presentaciones elegido, en ese programa. Con un reproductor de video externo elegido, los videos del equipo se abren en él, sin la ventana de control.
+3. Un elemento concluido (por lo general, en cuanto se abre) tiene desactivados los botones de abrir. Para usarlo de nuevo, elige **Marcar como pendiente**.
 
 Prueba pantallas, audio y archivos antes del culto. Los videos y sitios en línea necesitan internet, salvo videos ya descargados.
 

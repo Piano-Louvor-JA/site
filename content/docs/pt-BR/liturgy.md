@@ -45,8 +45,8 @@ Ao adicionar ou editar um item de **Música**, o botão **Importar .slja**, na j
 ## Como executar e projetar?
 
 1. Use os botões do item. Em músicas: **Cantado**, **Playback**, **Sem áudio** e **Letra**.
-2. Para levar vídeos, imagens, PDF, apresentações ou sites às telas estendidas, clique no botão do item para abrir a janela de controle e, nela, no botão laranja com uma seta.
-3. Ao terminar, o item pode ser marcado com **Marcar como concluído**; **Marcar como pendente** desfaz.
+2. Para levar vídeos, imagens, PDF ou sites às telas estendidas, clique no botão do item; se a janela de controle abrir sem projetar, clique no botão laranja com uma seta. Apresentações já abrem projetando ou, se outro programa de apresentação estiver escolhido, abrem nele. Com um player de vídeo externo escolhido, os vídeos do computador abrem nele, sem a janela de controle.
+3. Um item concluído (em geral, assim que é aberto) fica com os botões de abrir desativados. Para usar de novo, escolha **Marcar como pendente**.
 
 Teste telas, áudio e arquivos antes do culto. Vídeos e sites online dependem de internet, salvo vídeos já baixados.
 

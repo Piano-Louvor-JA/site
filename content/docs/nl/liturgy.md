@@ -46,8 +46,8 @@ Als je een item **Muziek** toevoegt of bewerkt, importeert de knop **.slja impor
 ## Hoe voer ik uit en projecteer ik?
 
 1. Gebruik de knoppen van het item. Bij muziek: **Gezongen**, **Begeleiding**, **Zonder audio** en **Tekst**.
-2. Om video’s, afbeeldingen, PDF’s, presentaties of websites naar de uitgebreide schermen te sturen, klik je op de knop van het item om het bedieningsvenster te openen en daarin op de oranje knop met de pijl.
-3. Na afloop kun je **Markeren als voltooid** gebruiken; **Markeren als in afwachting** maakt dat ongedaan.
+2. Om video’s, afbeeldingen, PDF’s of websites op de uitgebreide schermen te tonen, klik je op de knop van het item; opent het bedieningsvenster zonder te projecteren, klik dan op de oranje knop met de pijl. Presentaties openen al geprojecteerd of, als een ander presentatieprogramma is gekozen, in dat programma. Met een externe videospeler openen video’s van de computer in die speler, zonder bedieningsvenster.
+3. Bij een voltooid item (meestal zodra je het opent) zijn de openknoppen uitgeschakeld. Kies **Markeren als in afwachting** om het opnieuw te gebruiken.
 
 Test schermen, geluid en bestanden vóór de dienst. Online video’s en sites vereisen internet, behalve al gedownloade video’s.
 
