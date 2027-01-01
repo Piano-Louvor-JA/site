@@ -23,13 +23,14 @@ Is de dag leeg en heeft een andere dag items, dan kopieert **Liturgie klonen** d
 
 ## Welke items kan ik toevoegen?
 
-| Groep         | Typen                                                                                         |
-| ------------- | --------------------------------------------------------------------------------------------- |
-| Basis         | **Categorie/Scheidingsteken**, **Muziek**, **Afspeellijst**, **Geplande items**, **Notities** |
-| Interne media | **Audio**, **Video's**, **Afbeeldingen**, **PDF's**, **PPT-presentaties**, **Overige**        |
-| Links         | **YouTube/Vimeo/Overige**, **Websites/Sociale media**                                         |
+| Groep           | Typen                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| Basis           | **Categorie/Scheidingsteken**, **Muziek**, **Afspeellijst**, **Geplande items**, **Notities** |
+| Interne media   | **Audio**, **Video's**, **Afbeeldingen**, **PDF's**, **PPT-presentaties**, **Overige**        |
+| Links           | **YouTube/Vimeo/Overige**, **Websites/Sociale media**                                         |
+| Interne bronnen | **Achtergrondmuziek**, **Timers**, **Sabbatschool**, **Mededelingen en presentaties**         |
 
-Bij een muziekitem importeert **.slja importeren** een `.slja`-bestand. In de desktopapp kun je ook bestanden van de computer naar het scherm slepen.
+Als je een item **Muziek** toevoegt of bewerkt, importeert de knop **.slja importeren** in het itemvenster een `.slja`-bestand. In de desktopapp kun je ook bestanden van de computer naar het scherm slepen.
 
 ## Hoe beheer ik de tijden?
 
@@ -60,19 +61,12 @@ Test schermen, geluid en bestanden vóór de dienst. Online video’s en sites v
 
 - **Liturgie exporteren** bewaart de week (dagen, losse diensten en notities) in een `.json`-bestand. Mediabestanden op de computer gaan niet mee.
 - **Liturgie importeren** opent dat `.json`. Zijn er al items, kies dan **Vervangen** of **Toevoegen**.
-- **.ja importeren** haalt de liturgie uit de oude LouvorJA op (`.ja`-bestand). Bij dubbele items kies je **Dagen overschrijven** of **Behouden en nieuwe toevoegen**.
+- **.ja importeren** haalt de liturgie uit de oude LouvorJA op (`.ja`-bestand). Bij dubbele items kies je **Dagen overschrijven** of **Behouden en nieuwe toevoegen**. Importeren van .ja-bestanden is alleen beschikbaar in de desktop-app.
 - **Geplande items importeren** leest de XML-bestanden met geplande items van de oude LouvorJA: eerst de categorieën, dan de items.
 
-## Hoe win ik ruimte en gebruik ik sneltoetsen?
+## Hoe win ik schermruimte?
 
-De knop **Paneel inklappen** verbergt het zijpaneel en **Paneel uitklappen** toont het weer.
-
-| Toets | Actie                                   |
-| ----- | --------------------------------------- |
-| `J`   | Zijpaneel in- of uitklappen             |
-| `N`   | **Categorie/Scheidingsteken toevoegen** |
-
-De toetsen werken niet tijdens het typen, met een venster open of als **Sneltoetsen inschakelen** uit staat.
+Het zijpaneel (overzicht, tijden en notities) is eerst verborgen. Gebruik de pijlknop aan de zijkant: **Overzicht en notities tonen** opent het paneel en **Overzicht en notities verbergen** sluit het. De app onthoudt je keuze.
 
 ## Wat als er iets misgaat?
 

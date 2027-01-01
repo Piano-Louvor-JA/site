@@ -22,13 +22,14 @@ If the day is empty and another day has items, **Clone Liturgy** copies that pro
 
 ## Which items can I add?
 
-| Group          | Types                                                                               |
-| -------------- | ----------------------------------------------------------------------------------- |
-| Default        | **Category/Divider**, **Music**, **Playlist**, **Scheduled Items**, **Annotations** |
-| Internal media | **Audio**, **Videos**, **Images**, **PDFs**, **PPT Presentations**, **Others**      |
-| Links          | **YouTube/Vimeo/Others**, **Websites/Social Media**                                 |
+| Group              | Types                                                                                   |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| Default            | **Category/Divider**, **Music**, **Playlist**, **Scheduled Items**, **Annotations**     |
+| Internal media     | **Audio**, **Videos**, **Images**, **PDFs**, **PPT Presentations**, **Others**          |
+| Links              | **YouTube/Vimeo/Others**, **Websites/Social Media**                                     |
+| Internal resources | **Background Music**, **Timers**, **Sabbath School**, **Announcements & Presentations** |
 
-In a music item, **Import .slja** imports a `.slja` file. In the desktop app you can also drag files from your computer onto the screen.
+When you add or edit a **Music** item, the **Import .slja** button in the item window imports a `.slja` file. In the desktop app you can also drag files from your computer onto the screen.
 
 ## How do I control times?
 
@@ -59,19 +60,12 @@ Test screens, audio and files before the service. Online videos and sites need i
 
 - **Export liturgy** saves the week (days, extra services and notes) to a `.json` file. Media files on the computer are not included.
 - **Import liturgy** opens that `.json`. If there are items already, choose **Replace** or **Append**.
-- **Import .ja** brings in the liturgy from the old LouvorJA (`.ja` file). With repeated items, choose **Overwrite days** or **Keep and add new**.
+- **Import .ja** brings in the liturgy from the old LouvorJA (`.ja` file). With repeated items, choose **Overwrite days** or **Keep and add new**. Importing .ja files is desktop-only.
 - **Import scheduled items** reads the old LouvorJA scheduled-item XML files: first the categories file, then the items file.
 
-## How do I gain space and use shortcuts?
+## How do I gain screen space?
 
-The **Collapse panel** button hides the side panel and **Expand panel** shows it again.
-
-| Key | Action                            |
-| --- | --------------------------------- |
-| `J` | Collapse or expand the side panel |
-| `N` | **Add Category/Divider**          |
-
-The keys do not work while you type, with a window open, or with **Enable shortcuts** turned off.
+The side panel (summary, times and notes) starts hidden. Use the arrow button at the side: **Show summary and notes** opens the panel and **Hide summary and notes** closes it. The app remembers your choice.
 
 ## What if something goes wrong?
 

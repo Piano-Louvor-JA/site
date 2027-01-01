@@ -22,13 +22,14 @@ Se o dia estiver vazio e outro dia já tiver itens, **Clonar Liturgia** copia a 
 
 ## Quais itens posso adicionar?
 
-| Grupo           | Tipos                                                                                 |
-| --------------- | ------------------------------------------------------------------------------------- |
-| Padrão          | **Categoria/Separador**, **Música**, **Playlist**, **Itens Agendados**, **Anotações** |
-| Mídias internas | **Áudio**, **Videos**, **Imagens**, **Pdfs**, **Apresentações PPT**, **Outros**       |
-| Links           | **Youtube/Vimeo/Outros**, **Sites/Redes Sociais**                                     |
+| Grupo             | Tipos                                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------------- |
+| Padrão            | **Categoria/Separador**, **Música**, **Playlist**, **Itens Agendados**, **Anotações**    |
+| Mídias internas   | **Áudio**, **Videos**, **Imagens**, **Pdfs**, **Apresentações PPT**, **Outros**          |
+| Links             | **Youtube/Vimeo/Outros**, **Sites/Redes Sociais**                                        |
+| Recursos internos | **Fundo Musical**, **Temporizadores**, **Escola Sabatina**, **Anúncios e Apresentações** |
 
-No item de música, **Importar .slja** importa um arquivo `.slja`. No app desktop também é possível arrastar arquivos do computador para a tela.
+Ao adicionar ou editar um item de **Música**, o botão **Importar .slja**, na janela do item, importa um arquivo `.slja`. No app desktop também é possível arrastar arquivos do computador para a tela.
 
 ## Como controlar os horários?
 
@@ -59,19 +60,12 @@ Teste telas, áudio e arquivos antes do culto. Vídeos e sites online dependem d
 
 - **Exportar liturgia** salva a semana (dias, avulsas e anotações) em um arquivo `.json`. Os arquivos de mídia do computador não vão junto.
 - **Importar liturgia** abre esse `.json`. Se já houver itens, escolha **Substituir** ou **Acrescentar**.
-- **Importar .ja** traz a liturgia do LouvorJA antigo (arquivo `.ja`). Com itens repetidos, escolha **Sobrescrever dias** ou **Manter e adicionar novos**.
+- **Importar .ja** traz a liturgia do LouvorJA antigo (arquivo `.ja`). Com itens repetidos, escolha **Sobrescrever dias** ou **Manter e adicionar novos**. Importação de arquivo .ja disponível apenas no aplicativo desktop.
 - **Importar itens agendados** lê os arquivos XML de itens agendados do LouvorJA antigo: primeiro o das categorias, depois o dos itens.
 
-## Como ganhar espaço e usar atalhos?
+## Como ganhar espaço na tela?
 
-O botão **Recolher painel** esconde o painel lateral e **Expandir painel** o mostra de novo.
-
-| Tecla | Ação                                  |
-| ----- | ------------------------------------- |
-| `J`   | Recolher ou expandir o painel lateral |
-| `N`   | **Adicionar Categoria/Separador**     |
-
-As teclas não funcionam enquanto você digita, com uma janela aberta ou com **Habilitar atalhos** desligado.
+O painel lateral (resumo, horários e notas) começa escondido. Use o botão de seta na lateral: **Mostrar resumo e notas** abre o painel e **Ocultar resumo e notas** o esconde. O app lembra a sua escolha.
 
 ## E se algo der errado?
 

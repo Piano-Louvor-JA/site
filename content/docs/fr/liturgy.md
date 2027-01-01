@@ -23,13 +23,14 @@ Si le jour est vide et qu’un autre contient des éléments, **Cloner la liturg
 
 ## Quels éléments puis-je ajouter ?
 
-| Groupe          | Types                                                                                   |
-| --------------- | --------------------------------------------------------------------------------------- |
-| De base         | **Catégorie/Séparateur**, **Musique**, **Playlist**, **Éléments programmés**, **Notes** |
-| Médias internes | **Audio**, **Vidéos**, **Images**, **PDF**, **Présentations PPT**, **Autres**           |
-| Liens           | **YouTube/Vimeo/Autres**, **Sites/Réseaux sociaux**                                     |
+| Groupe              | Types                                                                                   |
+| ------------------- | --------------------------------------------------------------------------------------- |
+| De base             | **Catégorie/Séparateur**, **Musique**, **Playlist**, **Éléments programmés**, **Notes** |
+| Médias internes     | **Audio**, **Vidéos**, **Images**, **PDF**, **Présentations PPT**, **Autres**           |
+| Liens               | **YouTube/Vimeo/Autres**, **Sites/Réseaux sociaux**                                     |
+| Ressources internes | **Fond musical**, **Minuteries**, **École du sabbat**, **Annonces et présentations**    |
 
-Dans un élément musical, **Importer .slja** importe un fichier `.slja`. Sur l’application de bureau, vous pouvez aussi glisser des fichiers sur l’écran.
+Lorsque vous ajoutez ou modifiez un élément **Musique**, le bouton **Importer .slja** de la fenêtre de l’élément importe un fichier `.slja`. Sur l’application de bureau, vous pouvez aussi glisser des fichiers sur l’écran.
 
 ## Comment gérer les horaires ?
 
@@ -60,19 +61,12 @@ Testez écrans, son et fichiers avant le culte. Les vidéos et sites en ligne ex
 
 - **Exporter la liturgie** enregistre la semaine (jours, liturgies ponctuelles et notes) dans un fichier `.json`. Les fichiers multimédias de l’ordinateur ne sont pas inclus.
 - **Importer la liturgie** ouvre ce `.json`. S’il y a déjà des éléments, choisissez **Remplacer** ou **Ajouter**.
-- **Importer un .ja** reprend la liturgie de l’ancien LouvorJA (fichier `.ja`). En cas de doublons, choisissez **Écraser les jours** ou **Conserver et ajouter les nouveaux**.
+- **Importer un .ja** reprend la liturgie de l’ancien LouvorJA (fichier `.ja`). En cas de doublons, choisissez **Écraser les jours** ou **Conserver et ajouter les nouveaux**. L'importation de fichiers .ja est disponible uniquement dans l'application de bureau.
 - **Importer les éléments programmés** lit les fichiers XML d’éléments programmés de l’ancien LouvorJA : d’abord les catégories, puis les éléments.
 
-## Comment gagner de la place et utiliser les raccourcis ?
+## Comment gagner de la place à l’écran ?
 
-Le bouton **Réduire le panneau** masque le panneau latéral et **Développer le panneau** le réaffiche.
-
-| Touche | Action                                 |
-| ------ | -------------------------------------- |
-| `J`    | Réduire ou déployer le panneau latéral |
-| `N`    | **Ajouter une catégorie/séparateur**   |
-
-Les touches sont inactives pendant la saisie, quand une fenêtre est ouverte ou si **Activer les raccourcis** est désactivé.
+Le panneau latéral (résumé, horaires et notes) est masqué au départ. Utilisez le bouton fléché sur le côté : **Afficher le résumé et les notes** ouvre le panneau et **Masquer le résumé et les notes** le referme. L’application retient votre choix.
 
 ## En cas de problème ?
 

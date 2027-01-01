@@ -23,13 +23,14 @@ Jeśli dzień jest pusty, a inny ma elementy, **Klonuj liturgię** skopiuje ten 
 
 ## Jakie elementy mogę dodać?
 
-| Grupa            | Typy                                                                                              |
-| ---------------- | ------------------------------------------------------------------------------------------------- |
-| Podstawowe       | **Kategoria/Separator**, **Muzyka**, **Lista odtwarzania**, **Zaplanowane elementy**, **Notatki** |
-| Media wewnętrzne | **Dźwięk**, **Wideo**, **Obrazy**, **PDF**, **Prezentacje PPT**, **Inne**                         |
-| Linki            | **YouTube/Vimeo/Inne**, **Strony/Media społecznościowe**                                          |
+| Grupa             | Typy                                                                                              |
+| ----------------- | ------------------------------------------------------------------------------------------------- |
+| Podstawowe        | **Kategoria/Separator**, **Muzyka**, **Lista odtwarzania**, **Zaplanowane elementy**, **Notatki** |
+| Media wewnętrzne  | **Dźwięk**, **Wideo**, **Obrazy**, **PDF**, **Prezentacje PPT**, **Inne**                         |
+| Linki             | **YouTube/Vimeo/Inne**, **Strony/Media społecznościowe**                                          |
+| Zasoby wewnętrzne | **Podkład muzyczny**, **Zegary i minutniki**, **Szkoła Sobotnia**, **Ogłoszenia i prezentacje**   |
 
-W elemencie muzycznym **Importuj .slja** importuje plik `.slja`. W aplikacji komputerowej można też przeciągać pliki na ekran.
+Przy dodawaniu lub edycji elementu **Muzyka** przycisk **Importuj .slja** w oknie elementu importuje plik `.slja`. W aplikacji komputerowej można też przeciągać pliki na ekran.
 
 ## Jak pilnować godzin?
 
@@ -60,19 +61,12 @@ Przed nabożeństwem sprawdź ekrany, dźwięk i pliki. Filmy i strony online wy
 
 - **Eksportuj liturgię** zapisuje tydzień (dni, liturgie dodatkowe i notatki) w pliku `.json`. Pliki multimedialne z komputera nie są dołączane.
 - **Importuj liturgię** otwiera ten `.json`. Jeśli są już elementy, wybierz **Zastąp** lub **Dodaj**.
-- **Importuj .ja** pobiera liturgię ze starego LouvorJA (plik `.ja`). Przy powtórzeniach wybierz **Nadpisz dni** lub **Zachowaj i dodaj nowe**.
+- **Importuj .ja** pobiera liturgię ze starego LouvorJA (plik `.ja`). Przy powtórzeniach wybierz **Nadpisz dni** lub **Zachowaj i dodaj nowe**. Import plików .ja jest dostępny tylko w aplikacji desktopowej.
 - **Importuj zaplanowane elementy** czyta pliki XML elementów zaplanowanych ze starego LouvorJA: najpierw kategorie, potem elementy.
 
-## Jak zyskać miejsce i używać skrótów?
+## Jak zyskać miejsce na ekranie?
 
-Przycisk **Zwiń panel** ukrywa panel boczny, a **Rozwiń panel** pokazuje go ponownie.
-
-| Klawisz | Działanie                     |
-| ------- | ----------------------------- |
-| `J`     | Zwiń lub rozwiń panel boczny  |
-| `N`     | **Dodaj kategorię/separator** |
-
-Klawisze nie działają podczas pisania, przy otwartym oknie ani gdy **Włącz skróty** jest wyłączone.
+Panel boczny (podsumowanie, godziny i notatki) jest na początku ukryty. Użyj przycisku ze strzałką z boku: **Pokaż podsumowanie i notatki** otwiera panel, a **Ukryj podsumowanie i notatki** go zamyka. Aplikacja zapamiętuje wybór.
 
 ## Co, jeśli coś pójdzie źle?
 

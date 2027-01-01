@@ -23,13 +23,14 @@ Gün boşsa ve başka bir günde öğe varsa, **Liturjiyi kopyala** o programı 
 
 ## Hangi öğeleri ekleyebilirim?
 
-| Grup         | Türler                                                                            |
-| ------------ | --------------------------------------------------------------------------------- |
-| Temel        | **Kategori/ayırıcı**, **Müzik**, **Çalma listesi**, **Planlı öğeler**, **Notlar** |
-| Dahili medya | **Ses**, **Video**, **Görseller**, **PDF**, **PPT sunumlar**, **Diğer**           |
-| Bağlantılar  | **YouTube/Vimeo vb.**, **Sitler/ağlar**                                           |
+| Grup             | Türler                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------- |
+| Temel            | **Kategori/ayırıcı**, **Müzik**, **Çalma listesi**, **Planlı öğeler**, **Notlar**  |
+| Dahili medya     | **Ses**, **Video**, **Görseller**, **PDF**, **PPT sunumlar**, **Diğer**            |
+| Bağlantılar      | **YouTube/Vimeo vb.**, **Sitler/ağlar**                                            |
+| Dahili kaynaklar | **Fon Müziği**, **Zamanlayıcılar**, **Sebt Günü Okulu**, **Duyurular ve Sunumlar** |
 
-Müzik öğesinde **.slja içe aktar** bir `.slja` dosyası içe aktarır. Masaüstü uygulamasında dosyaları ekrana sürükleyebilirsiniz.
+**Müzik** öğesi eklerken veya düzenlerken, öğe penceresindeki **.slja içe aktar** düğmesi bir `.slja` dosyası içe aktarır. Masaüstü uygulamasında dosyaları ekrana sürükleyebilirsiniz.
 
 ## Saatler nasıl takip edilir?
 
@@ -60,19 +61,12 @@ Müzik öğesinde **.slja içe aktar** bir `.slja` dosyası içe aktarır. Masa�
 
 - **Ayini dışa aktar** haftayı (günler, ek liturjiler ve notlar) bir `.json` dosyasına kaydeder. Bilgisayardaki medya dosyaları dahil edilmez.
 - **Ayini içe aktar** bu `.json` dosyasını açar. Öğe varsa **Değiştir** veya **Ekle** seçin.
-- **.ja içe aktar** eski LouvorJA liturjisini (`.ja` dosyası) getirir. Yinelenen öğelerde **Günleri değiştir** veya **Korumak ve yenilerini ekle** seçin.
+- **.ja içe aktar** eski LouvorJA liturjisini (`.ja` dosyası) getirir. Yinelenen öğelerde **Günleri değiştir** veya **Korumak ve yenilerini ekle** seçin. .ja dosyası içe aktarma yalnızca masaüstü sürümünde kullanılabilir.
 - **Planlı öğeleri içe aktar** eski LouvorJA planlı öğe XML dosyalarını okur: önce kategoriler, sonra öğeler.
 
-## Nasıl yer açılır ve kısayollar kullanılır?
+## Ekranda nasıl yer açılır?
 
-**Paneli daralt** düğmesi yan paneli gizler, **Paneli genişlet** yeniden gösterir.
-
-| Tuş | İşlem                           |
-| --- | ------------------------------- |
-| `J` | Yan paneli daralt veya genişlet |
-| `N` | **Kategori/ayırıcı ekle**       |
-
-Yazı yazarken, bir pencere açıkken veya **Kısayolları etkinleştir** kapalıyken tuşlar çalışmaz.
+Yan panel (özet, saatler ve notlar) başlangıçta gizlidir. Yandaki ok düğmesini kullanın: **Özeti ve notları göster** paneli açar, **Özeti ve notları gizle** kapatır. Uygulama seçiminizi hatırlar.
 
 ## Bir şeyler ters giderse?
 
