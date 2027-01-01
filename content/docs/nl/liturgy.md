@@ -79,10 +79,11 @@ Test schermen, geluid en bestanden vóór de dienst. Online video’s en sites v
 
 ### Notitie projecteren
 
-1. Klik bij het notitie-item op **Notitie projecteren** (pijl).
-2. Klik om te stoppen op **Notitieprojectie stoppen** of druk op `Esc`.
+1. Klik bij het notitie-item op **Notitie projecteren** (pijl): het bedieningsvenster van de tekst opent, nog zonder te projecteren.
+2. Klik daarin op de oranje knop met een pijl om te projecteren; kies zo nodig eerst de schermen via het monitorpictogram.
+3. Sluit het bedieningsvenster om te stoppen.
 
-Resultaat: de tekst verschijnt op de uitgebreide schermen. Zonder uitgebreid scherm opent een voorbeeld in de app, dat je sluit met **Sluiten**.
+Resultaat: de tekst verschijnt op de gekozen schermen. Het item is voltooid en de pijl is uitgeschakeld; kies **Markeren als in afwachting** om het opnieuw te openen.
 
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Notitie projecteren" width="1280" height="800" loading="lazy">
 
@@ -105,7 +106,7 @@ Resultaat: het item toont **Voltooid** en de openknoppen blijven uitgeschakeld t
 
 ## Hoe gebruik ik geplande items?
 
-1. Open **Geplande items** en gebruik **Nieuwe planning**.
+1. Open **Geplande items** en gebruik **Nieuwe planning**. De knop blijft uitgeschakeld totdat je de naam hebt getypt.
 2. Voer per datum de inhoud in, of gebruik **Kwartaal plakken**. **Provai e Vede (kwartaal downloaden)** downloadt de Provai e Vede-video’s (internet nodig).
 3. Voeg in de liturgie een item **Geplande items** toe: de inhoud van de datum wordt automatisch gekozen.
 

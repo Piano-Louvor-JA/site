@@ -79,10 +79,11 @@ Testez écrans, son et fichiers avant le culte. Les vidéos et sites en ligne ex
 
 ### Projeter l'annotation
 
-1. Sur l'élément d'annotation, cliquez sur **Projeter l'annotation** (flèche).
-2. Pour terminer, cliquez sur **Arrêter la projection de l'annotation** ou appuyez sur `Esc`.
+1. Sur l'élément d'annotation, cliquez sur **Projeter l'annotation** (flèche) : la fenêtre de contrôle du texte s'ouvre, sans projeter pour l'instant.
+2. Dans cette fenêtre, cliquez sur le bouton orange avec une flèche pour projeter ; au besoin, choisissez d'abord les écrans avec l'icône de moniteur.
+3. Pour terminer, fermez la fenêtre de contrôle.
 
-Résultat : le texte apparaît sur les écrans étendus. Sans écran étendu, un aperçu s'ouvre dans l'application ; fermez-le avec **Fermer**.
+Résultat : le texte apparaît sur les écrans choisis. L'élément est marqué comme terminé et la flèche est désactivée ; pour le rouvrir, choisissez **Marquer comme à faire**.
 
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Projeter l'annotation" width="1280" height="800" loading="lazy">
 
@@ -105,7 +106,7 @@ Résultat : l'élément affiche **Terminé** et ses boutons d'ouverture restent 
 
 ## Comment utiliser les éléments programmés ?
 
-1. Ouvrez **Éléments programmés** et utilisez **Nouvelle programmation**.
+1. Ouvrez **Éléments programmés** et utilisez **Nouvelle programmation**. Le bouton reste désactivé tant que vous n'avez pas saisi le nom.
 2. Saisissez le contenu de chaque date, ou utilisez **Coller le trimestre**. **Provai e Vede (télécharger le trimestre)** télécharge les vidéos Provai e Vede (Internet requis).
 3. Dans la liturgie, ajoutez un élément **Éléments programmés** : le contenu de la date est choisi automatiquement.
 

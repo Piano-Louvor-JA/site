@@ -79,10 +79,11 @@ Sonuç: kategori saatiyle listede görünür ve öğe eklemeye hazırdır.
 
 ### Notu yansıt
 
-1. Not öğesinde **Notu yansıt** (ok) düğmesine tıklayın.
-2. Bitirmek için **Not projeksiyonunu durdur** düğmesine tıklayın veya `Esc` tuşuna basın.
+1. Not öğesinde **Notu yansıt** (ok) düğmesine tıklayın: metin kontrol penceresi açılır, henüz yansıtılmaz.
+2. Bu pencerede yansıtmak için oklu turuncu düğmeye tıklayın; gerekirse önce monitör simgesinden ekranları seçin.
+3. Bitirmek için kontrol penceresini kapatın.
 
-Sonuç: metin genişletilmiş ekranlarda görünür. Genişletilmiş ekran yoksa uygulama içinde bir önizleme açılır; **Kapat** ile kapatırsınız.
+Sonuç: metin seçilen ekranlarda görünür. Öğe tamamlandı olur ve ok devre dışı kalır; yeniden açmak için **Beklemede işaretle** seçeneğini kullanın.
 
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Notu yansıt" width="1280" height="800" loading="lazy">
 
@@ -105,7 +106,7 @@ Sonuç: öğede **Bitti** görünür ve yeniden beklemeye alınana dek açma dü
 
 ## Planlı öğeler nasıl kullanılır?
 
-1. **Planlı öğeler** penceresini açın ve **Yeni rotasyon** kullanın.
+1. **Planlı öğeler** penceresini açın ve **Yeni rotasyon** kullanın. Siz adı yazana kadar düğme devre dışı kalır.
 2. Her tarihin içeriğini girin veya **Üç aylığı yapıştır** kullanın. **«Tadın ve Görün» (üç aylığı indir)** Provai e Vede videolarını indirir (internet gerekir).
 3. Liturjiye **Planlı öğeler** türünde öğe ekleyin: tarihin içeriği otomatik seçilir.
 

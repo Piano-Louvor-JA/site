@@ -53,6 +53,10 @@ describe('guia da Liturgia — 15 idiomas', () => {
     // pré-requisitos abrem o guia, logo após a nota sobre o idioma dos prints
     expect(/^## (.*)$/m.exec(md)![1]).toBe(BEFORE[l])
     expect(md.split(/^## /m)[0]).toMatch(/^> \*\*/m)
+    // desktop: a seta abre a janela de controle; projetar e encerrar são feitos nela
+    const note = md.split(/^(?=### )/m).find((sec) => sec.includes('liturgy-projetar.png'))!
+    expect(note.match(/^\d\. /gm)).toHaveLength(3)
+    expect(note).not.toContain('`Esc`')
     // nenhuma seção só com título e print
     const empty = md
       .split(/^(?=#{1,3} )/m)

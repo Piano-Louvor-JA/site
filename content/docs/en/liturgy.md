@@ -78,10 +78,11 @@ Test screens, audio and files before the service. Online videos and sites need i
 
 ### Project note
 
-1. On the annotation item, click **Project note** (arrow).
-2. To end it, click **Stop note projection** or press `Esc`.
+1. On the annotation item, click **Project note** (arrow): the text control window opens, without projecting yet.
+2. In it, click the orange arrow button to project; if needed, first pick the screens in the monitor icon.
+3. To end it, close the control window.
 
-Result: the text appears on the extended screens. Without an extended screen, a preview opens inside the app, which you end with **Close**.
+Result: the text appears on the chosen screens. The item is marked done and the arrow is disabled; to reopen it, choose **Mark as pending**.
 
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Project note" width="1280" height="800" loading="lazy">
 
@@ -104,7 +105,7 @@ Result: the item shows **Done** and its open buttons stay disabled until it is p
 
 ## How do I use scheduled items?
 
-1. Open **Scheduled Items** and create a **New rotation**.
+1. Open **Scheduled Items** and create a **New rotation**. The button stays disabled until you type the name.
 2. Register the content for each date, or use **Paste quarter**. **Taste and See (download quarter)** downloads the Provai e Vede videos (internet required).
 3. In the liturgy, add a **Scheduled Items** item: the content for the date is chosen automatically.
 

@@ -79,10 +79,11 @@ Prueba pantallas, audio y archivos antes del culto. Los videos y sitios en líne
 
 ### Proyectar anotación
 
-1. En el elemento de anotación, haga clic en **Proyectar anotación** (flecha).
-2. Para terminar, haga clic en **Detener proyección de la anotación** o pulse `Esc`.
+1. En el elemento de anotación, haga clic en **Proyectar anotación** (flecha): se abre la ventana de control del texto, todavía sin proyectar.
+2. En ella, haga clic en el botón naranja con una flecha para proyectar; si hace falta, elija antes las pantallas en el icono de monitor.
+3. Para terminar, cierre la ventana de control.
 
-Resultado: el texto aparece en las pantallas extendidas. Sin pantalla extendida, se abre una vista previa en la propia aplicación, que se cierra con **Cerrar**.
+Resultado: el texto aparece en las pantallas elegidas. El elemento queda completado y la flecha desactivada; para reabrirlo, elija **Marcar como pendiente**.
 
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Proyectar anotación" width="1280" height="800" loading="lazy">
 
@@ -105,7 +106,7 @@ Resultado: el elemento muestra **Completado** y sus botones de abrir quedan desa
 
 ## ¿Cómo usar elementos programados?
 
-1. Abre **Elementos agendados** y crea una **Nueva programación**.
+1. Abre **Elementos agendados** y crea una **Nueva programación**. El botón permanece desactivado hasta que escriba el nombre.
 2. Registra el contenido de cada fecha, o usa **Pegar trimestre**. **Provad y Ved (descargar trimestre)** descarga los videos de Probad y Ved (requiere internet).
 3. En la liturgia, agrega un elemento **Elementos Programados**: el contenido de la fecha se elige automáticamente.
 

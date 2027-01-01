@@ -79,10 +79,11 @@ Przed nabożeństwem sprawdź ekrany, dźwięk i pliki. Filmy i strony online wy
 
 ### Wyświetl notatkę
 
-1. Przy elemencie z notatką kliknij **Wyświetl notatkę** (strzałka).
-2. Aby zakończyć, kliknij **Zatrzymaj projekcję notatki** lub naciśnij `Esc`.
+1. Przy elemencie z notatką kliknij **Wyświetl notatkę** (strzałka): otworzy się okno sterowania tekstem, jeszcze bez wyświetlania.
+2. Kliknij w nim pomarańczowy przycisk ze strzałką, aby wyświetlić; w razie potrzeby najpierw wybierz ekrany ikoną monitora.
+3. Aby zakończyć, zamknij okno sterowania.
 
-Wynik: tekst pojawi się na ekranach rozszerzonych. Bez ekranu rozszerzonego otworzy się podgląd w aplikacji, który zamkniesz przyciskiem **Zamknij**.
+Wynik: tekst pojawi się na wybranych ekranach. Element zostaje ukończony, a strzałka wyłączona; aby otworzyć go ponownie, wybierz **Oznacz jako oczekujące**.
 
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Wyświetl notatkę" width="1280" height="800" loading="lazy">
 
@@ -105,7 +106,7 @@ Wynik: element pokazuje **Ukończono**, a przyciski otwierania są wyłączone, 
 
 ## Jak korzystać z elementów zaplanowanych?
 
-1. Otwórz **Zaplanowane elementy** i użyj **Nowy harmonogram**.
+1. Otwórz **Zaplanowane elementy** i użyj **Nowy harmonogram**. Przycisk jest wyłączony, dopóki nie wpiszesz nazwy.
 2. Wpisz treść dla każdej daty lub użyj **Wklej kwartał**. **Provai e Vede (pobierz kwartał)** pobiera filmy Provai e Vede (wymaga internetu).
 3. W liturgii dodaj element **Zaplanowane elementy**: treść dla daty zostanie wybrana automatycznie.
 

@@ -78,10 +78,11 @@ Teste telas, áudio e arquivos antes do culto. Vídeos e sites online dependem d
 
 ### Projetar anotação
 
-1. No item de anotação, clique em **Projetar anotação** (seta).
-2. Para encerrar, clique em **Parar projeção da anotação** ou tecle `Esc`.
+1. No item de anotação, clique em **Projetar anotação** (seta): abre a janela de controle do texto, ainda sem projetar.
+2. Nela, clique no botão laranja com uma seta para projetar; se precisar, escolha antes as telas no ícone de monitor.
+3. Para encerrar, feche a janela de controle.
 
-Resultado: o texto aparece nas telas estendidas. Sem tela estendida, abre uma pré-visualização no próprio app, que você encerra em **Fechar**.
+Resultado: o texto aparece nas telas escolhidas. O item fica concluído e a seta desativada; para reabrir, escolha **Marcar como pendente**.
 
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Projetar anotação" width="1280" height="800" loading="lazy">
 
@@ -104,7 +105,7 @@ Resultado: o item mostra **Concluído** e seus botões de abrir ficam desativado
 
 ## Como usar itens agendados?
 
-1. Abra **Itens Agendados** e crie uma **Nova programação**.
+1. Abra **Itens Agendados** e crie uma **Nova programação**. O botão fica desativado até você digitar o nome.
 2. Cadastre o conteúdo de cada data, ou use **Colar trimestre**. **Provai e Vede (baixar trimestre)** baixa os vídeos do Provai e Vede (precisa de internet).
 3. Na liturgia, adicione um item do tipo **Itens Agendados**: o conteúdo da data é escolhido automaticamente.
 

@@ -42,7 +42,7 @@
       presentationEngine: 'auto',
     }),
     B('online_video', 'Vídeo missionário', {
-      url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      url: 'https://example.com/video-missionario',
       durationMs: 240000,
     }),
     B('site', 'Site da igreja', { url: 'https://www.adventistas.org' }),

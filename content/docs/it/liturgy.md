@@ -79,10 +79,11 @@ Prova schermi, audio e file prima del culto. Video e siti online richiedono inte
 
 ### Proietta nota
 
-1. Nell'elemento di annotazione, fai clic su **Proietta nota** (freccia).
-2. Per terminare, fai clic su **Ferma proiezione nota** o premi `Esc`.
+1. Nell'elemento di annotazione, fai clic su **Proietta nota** (freccia): si apre la finestra di controllo del testo, ancora senza proiettare.
+2. Al suo interno, fai clic sul pulsante arancione con una freccia per proiettare; se serve, scegli prima gli schermi dall'icona del monitor.
+3. Per terminare, chiudi la finestra di controllo.
 
-Risultato: il testo compare sugli schermi estesi. Senza schermo esteso si apre un'anteprima nell'app, che chiudi con **Chiudi**.
+Risultato: il testo compare sugli schermi scelti. L'elemento risulta completato e la freccia è disattivata; per riaprirlo, scegli **Segna come in sospeso**.
 
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Proietta nota" width="1280" height="800" loading="lazy">
 
@@ -105,7 +106,7 @@ Risultato: l'elemento mostra **Completato** e i pulsanti di apertura restano dis
 
 ## Come uso gli elementi programmati?
 
-1. Apri **Elementi programmati** e usa **Nuova programmazione**.
+1. Apri **Elementi programmati** e usa **Nuova programmazione**. Il pulsante resta disattivato finché non digiti il nome.
 2. Inserisci il contenuto di ogni data, oppure usa **Incolla trimestre**. **Provai e Vede (scarica trimestre)** scarica i video Provai e Vede (serve internet).
 3. Nella liturgia aggiungi un elemento **Elementi programmati**: il contenuto della data viene scelto automaticamente.
 
