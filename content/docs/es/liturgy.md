@@ -46,7 +46,7 @@ Al añadir o editar un elemento de **Música**, el botón **Importar .slja** de 
 ## ¿Cómo ejecutar y proyectar?
 
 1. Usa los botones del elemento. En músicas: **Cantado**, **Pista**, **Sin audio** y **Letra**.
-2. Para enviar medios a las pantallas extendidas, usa el botón de proyección del elemento (**Play en pantallas extendidas**).
+2. Para enviar videos, imágenes, PDF, presentaciones o sitios a las pantallas extendidas, haz clic en el botón del elemento para abrir la ventana de control y, en ella, en el botón naranja con una flecha.
 3. Al terminar, el elemento se puede señalar con **Marcar como completado**; **Marcar como pendiente** lo deshace.
 
 Prueba pantallas, audio y archivos antes del culto. Los videos y sitios en línea necesitan internet, salvo videos ya descargados.
@@ -61,7 +61,7 @@ Prueba pantallas, audio y archivos antes del culto. Los videos y sitios en líne
 
 - **Exportar liturgia** guarda la semana (días, liturgias sueltas y notas) en un archivo `.json`. Los archivos multimedia de la computadora no se incluyen.
 - **Importar liturgia** abre ese `.json`. Si ya hay elementos, elige **Reemplazar** o **Agregar**.
-- **Importar .ja** trae la liturgia del LouvorJA antiguo (archivo `.ja`). Con elementos repetidos, elige **Sobrescribir días** o **Mantener y agregar nuevos**. Importar archivos .ja solo en el escritorio.
+- **Importar .ja** trae la liturgia del LouvorJA antiguo (archivo `.ja`). Con elementos repetidos, elige **Sobrescribir días** o **Mantener y agregar nuevos**.
 - **Importar ítems agendados** lee los archivos XML de elementos programados del LouvorJA antiguo: primero el de categorías y luego el de elementos.
 
 ## ¿Cómo ganar espacio en la pantalla?

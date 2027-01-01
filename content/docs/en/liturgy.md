@@ -45,7 +45,7 @@ When you add or edit a **Music** item, the **Import .slja** button in the item w
 ## How do I run and project?
 
 1. Use the item buttons. For music: **Sung**, **Playback**, **No audio** and **Lyrics**.
-2. To send media to extended screens, use the item's projection button (**Play on extended screens**).
+2. To send videos, images, PDFs, presentations or websites to the extended screens, click the item's button to open its control window, then click the orange arrow button there.
 3. When finished, the item can be flagged with **Mark as done**; **Mark as pending** undoes it.
 
 Test screens, audio and files before the service. Online videos and sites need internet, except videos already downloaded.
@@ -60,7 +60,7 @@ Test screens, audio and files before the service. Online videos and sites need i
 
 - **Export liturgy** saves the week (days, extra services and notes) to a `.json` file. Media files on the computer are not included.
 - **Import liturgy** opens that `.json`. If there are items already, choose **Replace** or **Append**.
-- **Import .ja** brings in the liturgy from the old LouvorJA (`.ja` file). With repeated items, choose **Overwrite days** or **Keep and add new**. Importing .ja files is desktop-only.
+- **Import .ja** brings in the liturgy from the old LouvorJA (`.ja` file). With repeated items, choose **Overwrite days** or **Keep and add new**.
 - **Import scheduled items** reads the old LouvorJA scheduled-item XML files: first the categories file, then the items file.
 
 ## How do I gain screen space?

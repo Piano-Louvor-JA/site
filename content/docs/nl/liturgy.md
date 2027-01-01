@@ -46,7 +46,7 @@ Als je een item **Muziek** toevoegt of bewerkt, importeert de knop **.slja impor
 ## Hoe voer ik uit en projecteer ik?
 
 1. Gebruik de knoppen van het item. Bij muziek: **Gezongen**, **Begeleiding**, **Zonder audio** en **Tekst**.
-2. Gebruik de projectieknop van het item (**Afspelen op uitgebreide schermen**) om media naar uitgebreide schermen te sturen.
+2. Om video’s, afbeeldingen, PDF’s, presentaties of websites naar de uitgebreide schermen te sturen, klik je op de knop van het item om het bedieningsvenster te openen en daarin op de oranje knop met de pijl.
 3. Na afloop kun je **Markeren als voltooid** gebruiken; **Markeren als in afwachting** maakt dat ongedaan.
 
 Test schermen, geluid en bestanden vóór de dienst. Online video’s en sites vereisen internet, behalve al gedownloade video’s.
@@ -61,7 +61,7 @@ Test schermen, geluid en bestanden vóór de dienst. Online video’s en sites v
 
 - **Liturgie exporteren** bewaart de week (dagen, losse diensten en notities) in een `.json`-bestand. Mediabestanden op de computer gaan niet mee.
 - **Liturgie importeren** opent dat `.json`. Zijn er al items, kies dan **Vervangen** of **Toevoegen**.
-- **.ja importeren** haalt de liturgie uit de oude LouvorJA op (`.ja`-bestand). Bij dubbele items kies je **Dagen overschrijven** of **Behouden en nieuwe toevoegen**. Importeren van .ja-bestanden is alleen beschikbaar in de desktop-app.
+- **.ja importeren** haalt de liturgie uit de oude LouvorJA op (`.ja`-bestand). Bij dubbele items kies je **Dagen overschrijven** of **Behouden en nieuwe toevoegen**.
 - **Geplande items importeren** leest de XML-bestanden met geplande items van de oude LouvorJA: eerst de categorieën, dan de items.
 
 ## Hoe win ik schermruimte?

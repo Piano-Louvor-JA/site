@@ -23,6 +23,10 @@ describe('guia da Liturgia — 15 idiomas', () => {
     expect(md).toMatch(/^platform: windows$/m)
     expect(md.match(/^\|.*\|$/gm)).toHaveLength(6) // cabeçalho, separador e 4 grupos de tipos
     expect(md).not.toMatch(/^\| `[JN]` +\|/m) // atalhos J/N não existem no app
+    // nem no texto nem na description (SEO)
+    expect(md).not.toMatch(
+      /atalho|shortcut|atajo|raccourci|scorciatoi|sneltoets|skrót|клавиш|клавіш|kısayol|اختصار|शॉर्टकट|ショートカット|キー操作|단축키|快捷键/i,
+    )
     expect(md).not.toMatch(/\{\w+\}/)
     // CommonMark: ** entre pontuação e letra não fecha o negrito (sai literal em ja/ko/zh)
     const bolds = md.match(/\*\*[^*\n]+\*\*[\p{L}\p{N}]?/gu) ?? []

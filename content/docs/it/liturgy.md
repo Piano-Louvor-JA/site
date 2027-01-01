@@ -46,7 +46,7 @@ Quando aggiungi o modifichi un elemento **Musica**, il pulsante **Importa .slja*
 ## Come avvio e proietto?
 
 1. Usa i pulsanti dell’elemento. Per la musica: **Cantato**, **Base**, **Senza audio** e **Testo**.
-2. Per inviare i media agli schermi estesi usa il pulsante di proiezione dell’elemento (**Riproduci sugli schermi estesi**).
+2. Per mandare video, immagini, PDF, presentazioni o siti sugli schermi estesi, fai clic sul pulsante dell’elemento per aprire la finestra di controllo e poi sul pulsante arancione con la freccia.
 3. Al termine puoi usare **Segna come completato**; **Segna come in sospeso** annulla.
 
 Prova schermi, audio e file prima del culto. Video e siti online richiedono internet, salvo i video già scaricati.
@@ -61,7 +61,7 @@ Prova schermi, audio e file prima del culto. Video e siti online richiedono inte
 
 - **Esporta liturgia** salva la settimana (giorni, liturgie extra e note) in un file `.json`. I file multimediali del computer non sono inclusi.
 - **Importa liturgia** apre quel `.json`. Se ci sono già elementi, scegli **Sostituisci** o **Aggiungi**.
-- **Importa .ja** importa la liturgia del vecchio LouvorJA (file `.ja`). Con elementi ripetuti scegli **Sovrascrivi giorni** o **Mantieni e aggiungi nuovi**. L'importazione di file .ja è disponibile solo nell'app desktop.
+- **Importa .ja** importa la liturgia del vecchio LouvorJA (file `.ja`). Con elementi ripetuti scegli **Sovrascrivi giorni** o **Mantieni e aggiungi nuovi**.
 - **Importa elementi programmati** legge i file XML degli elementi programmati del vecchio LouvorJA: prima le categorie, poi gli elementi.
 
 ## Come guadagno spazio sullo schermo?

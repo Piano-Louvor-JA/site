@@ -45,7 +45,7 @@ Ao adicionar ou editar um item de **Música**, o botão **Importar .slja**, na j
 ## Como executar e projetar?
 
 1. Use os botões do item. Em músicas: **Cantado**, **Playback**, **Sem áudio** e **Letra**.
-2. Para levar mídia às telas estendidas, use o botão de projeção do item (**Play nas telas estendidas**).
+2. Para levar vídeos, imagens, PDF, apresentações ou sites às telas estendidas, clique no botão do item para abrir a janela de controle e, nela, no botão laranja com uma seta.
 3. Ao terminar, o item pode ser marcado com **Marcar como concluído**; **Marcar como pendente** desfaz.
 
 Teste telas, áudio e arquivos antes do culto. Vídeos e sites online dependem de internet, salvo vídeos já baixados.
@@ -60,7 +60,7 @@ Teste telas, áudio e arquivos antes do culto. Vídeos e sites online dependem d
 
 - **Exportar liturgia** salva a semana (dias, avulsas e anotações) em um arquivo `.json`. Os arquivos de mídia do computador não vão junto.
 - **Importar liturgia** abre esse `.json`. Se já houver itens, escolha **Substituir** ou **Acrescentar**.
-- **Importar .ja** traz a liturgia do LouvorJA antigo (arquivo `.ja`). Com itens repetidos, escolha **Sobrescrever dias** ou **Manter e adicionar novos**. Importação de arquivo .ja disponível apenas no aplicativo desktop.
+- **Importar .ja** traz a liturgia do LouvorJA antigo (arquivo `.ja`). Com itens repetidos, escolha **Sobrescrever dias** ou **Manter e adicionar novos**.
 - **Importar itens agendados** lê os arquivos XML de itens agendados do LouvorJA antigo: primeiro o das categorias, depois o dos itens.
 
 ## Como ganhar espaço na tela?

@@ -46,7 +46,7 @@ Gün boşsa ve başka bir günde öğe varsa, **Liturjiyi kopyala** o programı 
 ## Nasıl çalıştırılır ve yansıtılır?
 
 1. Öğenin düğmelerini kullanın. Müzikte: **Sözlü**, **Playback**, **Sessiz** ve **Sözler**.
-2. Medyayı genişletilmiş ekranlara göndermek için öğenin yansıtma düğmesini kullanın (**Ek ekranlarda oynat**).
+2. Video, görsel, PDF, sunum veya siteleri ek ekranlara göndermek için öğenin düğmesine tıklayıp kontrol penceresini açın, ardından oradaki turuncu ok düğmesine tıklayın.
 3. Bitince **Tamamlandı işaretle** kullanılabilir; **Beklemede işaretle** geri alır.
 
 İbadetten önce ekranları, sesi ve dosyaları deneyin. Çevrimiçi video ve siteler, indirilmiş videolar dışında internet gerektirir.
@@ -61,7 +61,7 @@ Gün boşsa ve başka bir günde öğe varsa, **Liturjiyi kopyala** o programı 
 
 - **Ayini dışa aktar** haftayı (günler, ek liturjiler ve notlar) bir `.json` dosyasına kaydeder. Bilgisayardaki medya dosyaları dahil edilmez.
 - **Ayini içe aktar** bu `.json` dosyasını açar. Öğe varsa **Değiştir** veya **Ekle** seçin.
-- **.ja içe aktar** eski LouvorJA liturjisini (`.ja` dosyası) getirir. Yinelenen öğelerde **Günleri değiştir** veya **Korumak ve yenilerini ekle** seçin. .ja dosyası içe aktarma yalnızca masaüstü sürümünde kullanılabilir.
+- **.ja içe aktar** eski LouvorJA liturjisini (`.ja` dosyası) getirir. Yinelenen öğelerde **Günleri değiştir** veya **Korumak ve yenilerini ekle** seçin.
 - **Planlı öğeleri içe aktar** eski LouvorJA planlı öğe XML dosyalarını okur: önce kategoriler, sonra öğeler.
 
 ## Ekranda nasıl yer açılır?

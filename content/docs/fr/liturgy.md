@@ -46,7 +46,7 @@ Lorsque vous ajoutez ou modifiez un élément **Musique**, le bouton **Importer 
 ## Comment lancer et projeter ?
 
 1. Utilisez les boutons de l’élément. Pour la musique : **Chanté**, **Playback**, **Sans audio** et **Paroles**.
-2. Pour envoyer un média vers les écrans étendus, utilisez le bouton de projection de l’élément (**Lecture sur les écrans étendus**).
+2. Pour envoyer des vidéos, images, PDF, présentations ou sites vers les écrans étendus, cliquez sur le bouton de l’élément pour ouvrir la fenêtre de contrôle, puis sur le bouton orange avec une flèche.
 3. Une fois terminé, marquez-le avec **Marquer comme terminé** ; **Marquer comme à faire** annule.
 
 Testez écrans, son et fichiers avant le culte. Les vidéos et sites en ligne exigent Internet, sauf les vidéos déjà téléchargées.
@@ -61,7 +61,7 @@ Testez écrans, son et fichiers avant le culte. Les vidéos et sites en ligne ex
 
 - **Exporter la liturgie** enregistre la semaine (jours, liturgies ponctuelles et notes) dans un fichier `.json`. Les fichiers multimédias de l’ordinateur ne sont pas inclus.
 - **Importer la liturgie** ouvre ce `.json`. S’il y a déjà des éléments, choisissez **Remplacer** ou **Ajouter**.
-- **Importer un .ja** reprend la liturgie de l’ancien LouvorJA (fichier `.ja`). En cas de doublons, choisissez **Écraser les jours** ou **Conserver et ajouter les nouveaux**. L'importation de fichiers .ja est disponible uniquement dans l'application de bureau.
+- **Importer un .ja** reprend la liturgie de l’ancien LouvorJA (fichier `.ja`). En cas de doublons, choisissez **Écraser les jours** ou **Conserver et ajouter les nouveaux**.
 - **Importer les éléments programmés** lit les fichiers XML d’éléments programmés de l’ancien LouvorJA : d’abord les catégories, puis les éléments.
 
 ## Comment gagner de la place à l’écran ?

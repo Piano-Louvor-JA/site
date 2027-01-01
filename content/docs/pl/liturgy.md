@@ -46,7 +46,7 @@ Przy dodawaniu lub edycji elementu **Muzyka** przycisk **Importuj .slja** w okni
 ## Jak uruchamiać i wyświetlać?
 
 1. Użyj przycisków elementu. Dla muzyki: **Śpiewane**, **Podkład**, **Bez dźwięku** i **Tekst**.
-2. Aby wysłać media na ekrany rozszerzone, użyj przycisku projekcji elementu (**Odtwórz na dodatkowych ekranach**).
+2. Aby wysłać filmy, obrazy, PDF, prezentacje lub strony na dodatkowe ekrany, kliknij przycisk elementu, aby otworzyć okno sterowania, a w nim pomarańczowy przycisk ze strzałką.
 3. Po zakończeniu można użyć **Oznacz jako ukończone**; **Oznacz jako oczekujące** cofa oznaczenie.
 
 Przed nabożeństwem sprawdź ekrany, dźwięk i pliki. Filmy i strony online wymagają internetu, poza już pobranymi filmami.
@@ -61,7 +61,7 @@ Przed nabożeństwem sprawdź ekrany, dźwięk i pliki. Filmy i strony online wy
 
 - **Eksportuj liturgię** zapisuje tydzień (dni, liturgie dodatkowe i notatki) w pliku `.json`. Pliki multimedialne z komputera nie są dołączane.
 - **Importuj liturgię** otwiera ten `.json`. Jeśli są już elementy, wybierz **Zastąp** lub **Dodaj**.
-- **Importuj .ja** pobiera liturgię ze starego LouvorJA (plik `.ja`). Przy powtórzeniach wybierz **Nadpisz dni** lub **Zachowaj i dodaj nowe**. Import plików .ja jest dostępny tylko w aplikacji desktopowej.
+- **Importuj .ja** pobiera liturgię ze starego LouvorJA (plik `.ja`). Przy powtórzeniach wybierz **Nadpisz dni** lub **Zachowaj i dodaj nowe**.
 - **Importuj zaplanowane elementy** czyta pliki XML elementów zaplanowanych ze starego LouvorJA: najpierw kategorie, potem elementy.
 
 ## Jak zyskać miejsce na ekranie?
