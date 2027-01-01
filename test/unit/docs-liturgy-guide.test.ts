@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
@@ -21,12 +21,16 @@ describe('guia da Liturgia — 15 idiomas', () => {
     expect(description.length).toBeGreaterThanOrEqual(120)
     expect(description.length).toBeLessThanOrEqual(180)
     expect(md).toMatch(/^platform: windows$/m)
-    expect(md.match(/^\|.*\|$/gm)).toHaveLength(6) // cabeçalho, separador e 4 grupos de tipos
+    expect(md.match(/^\|.*\|$/gm)).toHaveLength(11) // 4 grupos de tipos + 3 atalhos, com cabeçalhos
     expect(md).not.toMatch(/^\| `[JN]` +\|/m) // atalhos J/N não existem no app
-    // nem no texto nem na description (SEO)
-    expect(md).not.toMatch(
-      /atalho|shortcut|atajo|raccourci|scorciatoi|sneltoets|skrót|клавиш|клавіш|kısayol|اختصار|शॉर्टकट|ショートカット|キー操作|단축키|快捷键/i,
-    )
+    // J/N não existem no app capturado
+    expect(md).not.toMatch(/^\| `[JN]` /m)
+
+    // cada print existe no repo e aparece em todos os idiomas
+    const imgs = [...md.matchAll(/src="(\/img\/docs-liturgy\/[^"]+)"/g)].map((m) => m[1]!)
+    expect(imgs).toHaveLength(13)
+    for (const src of imgs)
+      expect(existsSync(resolve(process.cwd(), `public${src}`)), src).toBe(true)
     expect(md).not.toMatch(/\{\w+\}/)
     // CommonMark: ** entre pontuação e letra não fecha o negrito (sai literal em ja/ko/zh)
     const bolds = md.match(/\*\*[^*\n]+\*\*[\p{L}\p{N}]?/gu) ?? []

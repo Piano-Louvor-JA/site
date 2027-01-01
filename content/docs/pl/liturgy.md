@@ -21,6 +21,12 @@ Ekran **Liturgia** porządkuje przebieg nabożeństwa i uruchamia każdy punkt w
 
 Jeśli dzień jest pusty, a inny ma elementy, **Klonuj liturgię** skopiuje ten program.
 
+<img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="Liturgia nabożeństwa" width="1280" height="800" loading="lazy">
+
+### Nowa kategoria/separator
+
+<img src="/img/docs-liturgy/liturgy-categoria.png" alt="Nowa kategoria/separator" width="1280" height="800" loading="lazy">
+
 ## Jakie elementy mogę dodać?
 
 | Grupa             | Typy                                                                                              |
@@ -32,16 +38,22 @@ Jeśli dzień jest pusty, a inny ma elementy, **Klonuj liturgię** skopiuje ten 
 
 Przy dodawaniu lub edycji elementu **Muzyka** przycisk **Importuj .slja** w oknie elementu importuje plik `.slja`. W aplikacji komputerowej można też przeciągać pliki na ekran.
 
+<img src="/img/docs-liturgy/liturgy-itens.png" alt="Dodaj podelement" width="1280" height="800" loading="lazy">
+
 ## Jak pilnować godzin?
 
 - Każda kategoria może mieć **Godzina rozpoczęcia** i **Godzina zakończenia**.
 - W panelu **Podsumowanie wydarzenia** ustaw **Rzeczywisty początek** i **Planowany koniec**; aplikacja pokaże **Szacowany koniec**.
 - Do odliczania służą **Rozpocznij odliczanie** i **Zatrzymaj odliczanie**.
 
+<img src="/img/docs-liturgy/liturgy-horarios.png" alt="Podsumowanie wydarzenia" width="1280" height="800" loading="lazy">
+
 ## Gdzie zapisać notatki?
 
 - W elemencie: pole **Notatki i szczegóły**.
 - Dla dnia: **Ogólne notatki dnia** w panelu bocznym, dla zespołu.
+
+<img src="/img/docs-liturgy/liturgy-aviso.png" alt="Ogólne notatki dnia" width="1280" height="800" loading="lazy">
 
 ## Jak uruchamiać i wyświetlać?
 
@@ -51,11 +63,25 @@ Przy dodawaniu lub edycji elementu **Muzyka** przycisk **Importuj .slja** w okni
 
 Przed nabożeństwem sprawdź ekrany, dźwięk i pliki. Filmy i strony online wymagają internetu, poza już pobranymi filmami.
 
+### Wyświetl notatkę
+
+<img src="/img/docs-liturgy/liturgy-projetar.png" alt="Wyświetl notatkę" width="1280" height="800" loading="lazy">
+
+### Otwórz sterowanie obrazami
+
+<img src="/img/docs-liturgy/liturgy-controle.png" alt="Otwórz sterowanie obrazami" width="1280" height="800" loading="lazy">
+
+### Oznacz jako ukończone
+
+<img src="/img/docs-liturgy/liturgy-concluir.png" alt="Oznacz jako ukończone" width="1280" height="800" loading="lazy">
+
 ## Jak korzystać z elementów zaplanowanych?
 
 1. Otwórz **Zaplanowane elementy** i użyj **Nowy harmonogram**.
 2. Wpisz treść dla każdej daty lub użyj **Wklej kwartał**. **Provai e Vede (pobierz kwartał)** pobiera filmy Provai e Vede (wymaga internetu).
 3. W liturgii dodaj element **Zaplanowane elementy**: treść dla daty zostanie wybrana automatycznie.
+
+<img src="/img/docs-liturgy/liturgy-agendados.png" alt="Zaplanowane elementy" width="1280" height="800" loading="lazy">
 
 ## Jak importować i eksportować?
 
@@ -64,9 +90,21 @@ Przed nabożeństwem sprawdź ekrany, dźwięk i pliki. Filmy i strony online wy
 - **Importuj .ja** pobiera liturgię ze starego LouvorJA (plik `.ja`). Przy powtórzeniach wybierz **Nadpisz dni** lub **Zachowaj i dodaj nowe**.
 - **Importuj zaplanowane elementy** czyta pliki XML elementów zaplanowanych ze starego LouvorJA: najpierw kategorie, potem elementy.
 
+<img src="/img/docs-liturgy/liturgy-importar.png" alt="Importuj liturgię" width="1280" height="800" loading="lazy">
+
 ## Jak zyskać miejsce na ekranie?
 
 Panel boczny (podsumowanie, godziny i notatki) jest na początku ukryty. Użyj przycisku ze strzałką z boku: **Pokaż podsumowanie i notatki** otwiera panel, a **Ukryj podsumowanie i notatki** go zamyka. Aplikacja zapamiętuje wybór.
+
+<img src="/img/docs-liturgy/liturgy-painel.png" alt="Pokaż podsumowanie i notatki" width="1280" height="800" loading="lazy">
+
+## Skróty klawiszowe
+
+| ⌨            | Liturgia nabożeństwa                     |
+| ------------ | ---------------------------------------- |
+| `Ctrl+4`     | Liturgia nabożeństwa                     |
+| `Esc`        | ESC kończy projekcję                     |
+| `Ctrl+Alt+P` | Ctrl+Alt+P przełącza z ekranem operatora |
 
 ## Co, jeśli coś pójdzie źle?
 
@@ -74,3 +112,11 @@ Panel boczny (podsumowanie, godziny i notatki) jest na początku ukryty. Użyj p
 - Aby zapobiec zmianom w trakcie nabożeństwa, użyj **Zablokuj edycję i usuwanie**; **Odblokuj edycję i usuwanie** odblokowuje.
 - Usuwanie i **Wyczyść liturgię** wymagają potwierdzenia i nie da się ich cofnąć. Przed dużymi zmianami wyeksportuj kopię.
 - Nie znaleziono pliku (liturgia z innego komputera): edytuj element i wybierz plik ponownie.
+
+### Zablokuj edycję i usuwanie
+
+<img src="/img/docs-liturgy/liturgy-bloquear.png" alt="Zablokuj edycję i usuwanie" width="1280" height="800" loading="lazy">
+
+### Wyczyść liturgię
+
+<img src="/img/docs-liturgy/liturgy-apagar.png" alt="Wyczyść liturgię" width="1280" height="800" loading="lazy">

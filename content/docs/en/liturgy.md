@@ -20,6 +20,12 @@ The **Liturgy** screen organizes the service order and runs each moment at the r
 
 If the day is empty and another day has items, **Clone Liturgy** copies that program.
 
+<img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="Service Liturgy" width="1280" height="800" loading="lazy">
+
+### New Category/Divider
+
+<img src="/img/docs-liturgy/liturgy-categoria.png" alt="New Category/Divider" width="1280" height="800" loading="lazy">
+
 ## Which items can I add?
 
 | Group              | Types                                                                                   |
@@ -31,16 +37,22 @@ If the day is empty and another day has items, **Clone Liturgy** copies that pro
 
 When you add or edit a **Music** item, the **Import .slja** button in the item window imports a `.slja` file. In the desktop app you can also drag files from your computer onto the screen.
 
+<img src="/img/docs-liturgy/liturgy-itens.png" alt="Add Sub-item" width="1280" height="800" loading="lazy">
+
 ## How do I control times?
 
 - Each category can have **Start Time** and **End Time**.
 - In the **Event Summary** panel, set **Actual Start** and **Planned End**; the app shows **Estimated End**.
 - Use **Start countdown** and **Stop countdown** for the countdown.
 
+<img src="/img/docs-liturgy/liturgy-horarios.png" alt="Event Summary" width="1280" height="800" loading="lazy">
+
 ## Where do I write notes?
 
 - On the item: the **Notes and Details** field.
 - For the day: **General Day Notes**, in the side panel, for the team.
+
+<img src="/img/docs-liturgy/liturgy-aviso.png" alt="General Day Notes" width="1280" height="800" loading="lazy">
 
 ## How do I run and project?
 
@@ -50,11 +62,25 @@ When you add or edit a **Music** item, the **Import .slja** button in the item w
 
 Test screens, audio and files before the service. Online videos and sites need internet, except videos already downloaded.
 
+### Project note
+
+<img src="/img/docs-liturgy/liturgy-projetar.png" alt="Project note" width="1280" height="800" loading="lazy">
+
+### Open image control
+
+<img src="/img/docs-liturgy/liturgy-controle.png" alt="Open image control" width="1280" height="800" loading="lazy">
+
+### Mark as done
+
+<img src="/img/docs-liturgy/liturgy-concluir.png" alt="Mark as done" width="1280" height="800" loading="lazy">
+
 ## How do I use scheduled items?
 
 1. Open **Scheduled Items** and create a **New rotation**.
 2. Register the content for each date, or use **Paste quarter**. **Taste and See (download quarter)** downloads the Provai e Vede videos (internet required).
 3. In the liturgy, add a **Scheduled Items** item: the content for the date is chosen automatically.
+
+<img src="/img/docs-liturgy/liturgy-agendados.png" alt="Scheduled Items" width="1280" height="800" loading="lazy">
 
 ## How do I import and export?
 
@@ -63,9 +89,21 @@ Test screens, audio and files before the service. Online videos and sites need i
 - **Import .ja** brings in the liturgy from the old LouvorJA (`.ja` file). With repeated items, choose **Overwrite days** or **Keep and add new**.
 - **Import scheduled items** reads the old LouvorJA scheduled-item XML files: first the categories file, then the items file.
 
+<img src="/img/docs-liturgy/liturgy-importar.png" alt="Import liturgy" width="1280" height="800" loading="lazy">
+
 ## How do I gain screen space?
 
 The side panel (summary, times and notes) starts hidden. Use the arrow button at the side: **Show summary and notes** opens the panel and **Hide summary and notes** closes it. The app remembers your choice.
+
+<img src="/img/docs-liturgy/liturgy-painel.png" alt="Show summary and notes" width="1280" height="800" loading="lazy">
+
+## Keyboard shortcuts
+
+| ⌨            | Service Liturgy                              |
+| ------------ | -------------------------------------------- |
+| `Ctrl+4`     | Service Liturgy                              |
+| `Esc`        | ESC ends the projection                      |
+| `Ctrl+Alt+P` | Ctrl+Alt+P switches with the operator screen |
 
 ## What if something goes wrong?
 
@@ -73,3 +111,11 @@ The side panel (summary, times and notes) starts hidden. Use the arrow button at
 - To prevent changes during the service, use **Lock editing and deletions**; **Unlock editing and deletions** releases it.
 - Removing an item and **Clear liturgy** ask for confirmation and cannot be undone. Export a copy before big changes.
 - File not found (liturgy from another computer): edit the item and select the file again.
+
+### Lock editing and deletions
+
+<img src="/img/docs-liturgy/liturgy-bloquear.png" alt="Lock editing and deletions" width="1280" height="800" loading="lazy">
+
+### Clear liturgy
+
+<img src="/img/docs-liturgy/liturgy-apagar.png" alt="Clear liturgy" width="1280" height="800" loading="lazy">

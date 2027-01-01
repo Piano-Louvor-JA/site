@@ -21,6 +21,12 @@ translation_review: pending-native
 
 해당 요일이 비어 있고 다른 요일에 항목이 있으면 **예배 순서 복제**로 복사합니다.
 
+<img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="예배 순서" width="1280" height="800" loading="lazy">
+
+### 새 항목/구분
+
+<img src="/img/docs-liturgy/liturgy-categoria.png" alt="새 항목/구분" width="1280" height="800" loading="lazy">
+
 ## 어떤 항목을 추가할 수 있나요?
 
 | 그룹        | 종류                                                                        |
@@ -32,16 +38,22 @@ translation_review: pending-native
 
 **음악** 항목을 추가하거나 편집할 때 항목 창의 **.slja 가져오기** 버튼으로 `.slja` 파일을 가져옵니다. 데스크톱 앱에서는 파일을 화면으로 끌어 놓을 수도 있습니다.
 
+<img src="/img/docs-liturgy/liturgy-itens.png" alt="하위 항목 추가" width="1280" height="800" loading="lazy">
+
 ## 시간은 어떻게 관리하나요?
 
 - 각 분류에 **시작 시간**과 **종료 시간**을 지정할 수 있습니다.
 - **행사 요약** 패널에서 **실제 시작**과 **예정 종료**을 정하면 **추정 종료**이 표시됩니다.
 - 카운트다운에는 **카운트다운 시작**과 **카운트다운 정지**를 사용합니다.
 
+<img src="/img/docs-liturgy/liturgy-horarios.png" alt="행사 요약" width="1280" height="800" loading="lazy">
+
 ## 메모는 어디에 쓰나요?
 
 - 항목: **메모 및 세부 정보** 칸.
 - 그날 전체: 사이드 패널의 **오늘의 전체 메모**(팀용).
+
+<img src="/img/docs-liturgy/liturgy-aviso.png" alt="오늘의 전체 메모" width="1280" height="800" loading="lazy">
 
 ## 실행과 송출은 어떻게 하나요?
 
@@ -51,11 +63,25 @@ translation_review: pending-native
 
 예배 전에 화면, 소리, 파일을 점검하세요. 내려받은 영상을 제외한 온라인 영상과 사이트는 인터넷이 필요합니다.
 
+### 메모 투영
+
+<img src="/img/docs-liturgy/liturgy-projetar.png" alt="메모 투영" width="1280" height="800" loading="lazy">
+
+### 이미지 제어 열기
+
+<img src="/img/docs-liturgy/liturgy-controle.png" alt="이미지 제어 열기" width="1280" height="800" loading="lazy">
+
+### 완료 표시
+
+<img src="/img/docs-liturgy/liturgy-concluir.png" alt="완료 표시" width="1280" height="800" loading="lazy">
+
 ## 예약 항목은 어떻게 쓰나요?
 
 1. **예정 항목**을 열고 **새 로테이션**을 사용합니다.
 2. 날짜별 내용을 등록하거나 **분기 붙여넣기**를 사용합니다. **『맛보라, 보라』(분기 가져오기)** 는 Provai e Vede 영상을 내려받습니다(인터넷 필요).
 3. 예전에 **예정 항목** 항목을 추가하면 해당 날짜의 내용이 자동 선택됩니다.
+
+<img src="/img/docs-liturgy/liturgy-agendados.png" alt="예정 항목" width="1280" height="800" loading="lazy">
 
 ## 가져오기와 내보내기는 어떻게 하나요?
 
@@ -64,9 +90,21 @@ translation_review: pending-native
 - **.ja 가져오기**로 이전 LouvorJA의 예배 순서(`.ja` 파일)를 가져옵니다. 중복 항목은 **날짜 덮어쓰기** 또는 **유지하고 새 항목 추가**를 고릅니다.
 - **예정 항목 가져오기**는 이전 LouvorJA의 예약 항목 XML 파일을 읽습니다. 분류 파일을 먼저, 항목 파일을 다음에 고릅니다.
 
+<img src="/img/docs-liturgy/liturgy-importar.png" alt="예배 순서 가져오기" width="1280" height="800" loading="lazy">
+
 ## 화면을 넓게 쓰려면?
 
 사이드 패널(요약, 시간, 메모)은 처음에는 숨겨져 있습니다. 옆의 화살표 버튼을 사용하세요. **요약과 메모 표시**를 누르면 패널이 열리고 **요약과 메모 숨기기**를 누르면 닫힙니다. 앱이 선택한 상태를 기억합니다.
+
+<img src="/img/docs-liturgy/liturgy-painel.png" alt="요약과 메모 표시" width="1280" height="800" loading="lazy">
+
+## 키보드 단축키
+
+| ⌨            | 예배 순서                     |
+| ------------ | ----------------------------- |
+| `Ctrl+4`     | 예배 순서                     |
+| `Esc`        | ESC로 투영 종료               |
+| `Ctrl+Alt+P` | Ctrl+Alt+P로 운영자 화면 전환 |
 
 ## 문제가 생기면?
 
@@ -74,3 +112,11 @@ translation_review: pending-native
 - 예배 중 변경을 막으려면 **편집·삭제 잠금**를 사용하고, **편집·삭제 잠금 해제**로 해제합니다.
 - 항목 삭제와 **예배 순서 비우기**는 확인을 요청하며 되돌릴 수 없습니다. 큰 변경 전에는 내보내 두세요.
 - 파일을 찾을 수 없음(다른 컴퓨터의 예전): 항목을 편집해 파일을 다시 선택합니다.
+
+### 편집·삭제 잠금
+
+<img src="/img/docs-liturgy/liturgy-bloquear.png" alt="편집·삭제 잠금" width="1280" height="800" loading="lazy">
+
+### 예배 순서 비우기
+
+<img src="/img/docs-liturgy/liturgy-apagar.png" alt="예배 순서 비우기" width="1280" height="800" loading="lazy">

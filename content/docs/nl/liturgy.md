@@ -21,6 +21,12 @@ Het scherm **Liturgie** regelt de orde van dienst en start elk onderdeel op het 
 
 Is de dag leeg en heeft een andere dag items, dan kopieert **Liturgie klonen** dat programma.
 
+<img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="Eredienstliturgie" width="1280" height="800" loading="lazy">
+
+### Nieuwe Categorie/Scheidingsteken
+
+<img src="/img/docs-liturgy/liturgy-categoria.png" alt="Nieuwe Categorie/Scheidingsteken" width="1280" height="800" loading="lazy">
+
 ## Welke items kan ik toevoegen?
 
 | Groep           | Typen                                                                                         |
@@ -32,16 +38,22 @@ Is de dag leeg en heeft een andere dag items, dan kopieert **Liturgie klonen** d
 
 Als je een item **Muziek** toevoegt of bewerkt, importeert de knop **.slja importeren** in het itemvenster een `.slja`-bestand. In de desktopapp kun je ook bestanden van de computer naar het scherm slepen.
 
+<img src="/img/docs-liturgy/liturgy-itens.png" alt="Subitem toevoegen" width="1280" height="800" loading="lazy">
+
 ## Hoe beheer ik de tijden?
 
 - Elke categorie kan **Begintijd** en **Eindtijd** hebben.
 - Stel in het paneel **Evenementoverzicht** **Werkelijke start** en **Geplande eindtijd** in; de app toont **Geschat einde**.
 - Gebruik **Aftellen starten** en **Aftellen stoppen** voor het aftellen.
 
+<img src="/img/docs-liturgy/liturgy-horarios.png" alt="Evenementoverzicht" width="1280" height="800" loading="lazy">
+
 ## Waar schrijf ik notities?
 
 - Bij het item: het veld **Notities en details**.
 - Voor de dag: **Algemene dagnotities**, in het zijpaneel, voor het team.
+
+<img src="/img/docs-liturgy/liturgy-aviso.png" alt="Algemene dagnotities" width="1280" height="800" loading="lazy">
 
 ## Hoe voer ik uit en projecteer ik?
 
@@ -51,11 +63,25 @@ Als je een item **Muziek** toevoegt of bewerkt, importeert de knop **.slja impor
 
 Test schermen, geluid en bestanden vóór de dienst. Online video’s en sites vereisen internet, behalve al gedownloade video’s.
 
+### Notitie projecteren
+
+<img src="/img/docs-liturgy/liturgy-projetar.png" alt="Notitie projecteren" width="1280" height="800" loading="lazy">
+
+### Afbeeldingsbediening openen
+
+<img src="/img/docs-liturgy/liturgy-controle.png" alt="Afbeeldingsbediening openen" width="1280" height="800" loading="lazy">
+
+### Markeren als voltooid
+
+<img src="/img/docs-liturgy/liturgy-concluir.png" alt="Markeren als voltooid" width="1280" height="800" loading="lazy">
+
 ## Hoe gebruik ik geplande items?
 
 1. Open **Geplande items** en gebruik **Nieuwe planning**.
 2. Voer per datum de inhoud in, of gebruik **Kwartaal plakken**. **Provai e Vede (kwartaal downloaden)** downloadt de Provai e Vede-video’s (internet nodig).
 3. Voeg in de liturgie een item **Geplande items** toe: de inhoud van de datum wordt automatisch gekozen.
+
+<img src="/img/docs-liturgy/liturgy-agendados.png" alt="Geplande items" width="1280" height="800" loading="lazy">
 
 ## Hoe importeer en exporteer ik?
 
@@ -64,9 +90,21 @@ Test schermen, geluid en bestanden vóór de dienst. Online video’s en sites v
 - **.ja importeren** haalt de liturgie uit de oude LouvorJA op (`.ja`-bestand). Bij dubbele items kies je **Dagen overschrijven** of **Behouden en nieuwe toevoegen**.
 - **Geplande items importeren** leest de XML-bestanden met geplande items van de oude LouvorJA: eerst de categorieën, dan de items.
 
+<img src="/img/docs-liturgy/liturgy-importar.png" alt="Liturgie importeren" width="1280" height="800" loading="lazy">
+
 ## Hoe win ik schermruimte?
 
 Het zijpaneel (overzicht, tijden en notities) is eerst verborgen. Gebruik de pijlknop aan de zijkant: **Overzicht en notities tonen** opent het paneel en **Overzicht en notities verbergen** sluit het. De app onthoudt je keuze.
+
+<img src="/img/docs-liturgy/liturgy-painel.png" alt="Overzicht en notities tonen" width="1280" height="800" loading="lazy">
+
+## Sneltoetsen
+
+| ⌨            | Eredienstliturgie                           |
+| ------------ | ------------------------------------------- |
+| `Ctrl+4`     | Eredienstliturgie                           |
+| `Esc`        | ESC beëindigt projectie                     |
+| `Ctrl+Alt+P` | Ctrl+Alt+P wisselt met het bedieningsscherm |
 
 ## Wat als er iets misgaat?
 
@@ -74,3 +112,11 @@ Het zijpaneel (overzicht, tijden en notities) is eerst verborgen. Gebruik de pij
 - Gebruik **Bewerken en verwijderen vergrendelen** om wijzigingen tijdens de dienst te voorkomen; **Bewerken en verwijderen ontgrendelen** geeft vrij.
 - Verwijderen en **Liturgie wissen** vragen om bevestiging en zijn niet terug te draaien. Exporteer eerst een kopie bij grote wijzigingen.
 - Bestand niet gevonden (liturgie van een andere computer): bewerk het item en kies het bestand opnieuw.
+
+### Bewerken en verwijderen vergrendelen
+
+<img src="/img/docs-liturgy/liturgy-bloquear.png" alt="Bewerken en verwijderen vergrendelen" width="1280" height="800" loading="lazy">
+
+### Liturgie wissen
+
+<img src="/img/docs-liturgy/liturgy-apagar.png" alt="Liturgie wissen" width="1280" height="800" loading="lazy">

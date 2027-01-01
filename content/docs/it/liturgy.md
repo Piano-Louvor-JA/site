@@ -21,6 +21,12 @@ La schermata **Liturgia** organizza l’ordine del culto e avvia ogni momento al
 
 Se il giorno è vuoto e un altro ha elementi, **Clona Liturgia** copia quel programma.
 
+<img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="Liturgia del Culto" width="1280" height="800" loading="lazy">
+
+### Nuova Categoria/Separatore
+
+<img src="/img/docs-liturgy/liturgy-categoria.png" alt="Nuova Categoria/Separatore" width="1280" height="800" loading="lazy">
+
 ## Quali elementi posso aggiungere?
 
 | Gruppo          | Tipi                                                                                            |
@@ -32,16 +38,22 @@ Se il giorno è vuoto e un altro ha elementi, **Clona Liturgia** copia quel prog
 
 Quando aggiungi o modifichi un elemento **Musica**, il pulsante **Importa .slja** nella finestra dell’elemento importa un file `.slja`. Nell’app desktop puoi anche trascinare file dal computer sulla schermata.
 
+<img src="/img/docs-liturgy/liturgy-itens.png" alt="Aggiungi sotto-elemento" width="1280" height="800" loading="lazy">
+
 ## Come controllo gli orari?
 
 - Ogni categoria può avere **Ora di inizio** e **Ora di fine**.
 - Nel pannello **Riepilogo dell'evento** imposta **Inizio reale** e **Ora fine**; l’app mostra **Fine stimata**.
 - Usa **Avvia conto alla rovescia** e **Ferma conto** per il conto alla rovescia.
 
+<img src="/img/docs-liturgy/liturgy-horarios.png" alt="Riepilogo dell'evento" width="1280" height="800" loading="lazy">
+
 ## Dove scrivo le note?
 
 - Nell’elemento: il campo **Note e dettagli**.
 - Per il giorno: **Note generali del giorno**, nel pannello laterale, per il team.
+
+<img src="/img/docs-liturgy/liturgy-aviso.png" alt="Note generali del giorno" width="1280" height="800" loading="lazy">
 
 ## Come avvio e proietto?
 
@@ -51,11 +63,25 @@ Quando aggiungi o modifichi un elemento **Musica**, il pulsante **Importa .slja*
 
 Prova schermi, audio e file prima del culto. Video e siti online richiedono internet, salvo i video già scaricati.
 
+### Proietta nota
+
+<img src="/img/docs-liturgy/liturgy-projetar.png" alt="Proietta nota" width="1280" height="800" loading="lazy">
+
+### Apri controllo immagini
+
+<img src="/img/docs-liturgy/liturgy-controle.png" alt="Apri controllo immagini" width="1280" height="800" loading="lazy">
+
+### Segna come completato
+
+<img src="/img/docs-liturgy/liturgy-concluir.png" alt="Segna come completato" width="1280" height="800" loading="lazy">
+
 ## Come uso gli elementi programmati?
 
 1. Apri **Elementi programmati** e usa **Nuova programmazione**.
 2. Inserisci il contenuto di ogni data, oppure usa **Incolla trimestre**. **Provai e Vede (scarica trimestre)** scarica i video Provai e Vede (serve internet).
 3. Nella liturgia aggiungi un elemento **Elementi programmati**: il contenuto della data viene scelto automaticamente.
+
+<img src="/img/docs-liturgy/liturgy-agendados.png" alt="Elementi programmati" width="1280" height="800" loading="lazy">
 
 ## Come importo ed esporto?
 
@@ -64,9 +90,21 @@ Prova schermi, audio e file prima del culto. Video e siti online richiedono inte
 - **Importa .ja** importa la liturgia del vecchio LouvorJA (file `.ja`). Con elementi ripetuti scegli **Sovrascrivi giorni** o **Mantieni e aggiungi nuovi**.
 - **Importa elementi programmati** legge i file XML degli elementi programmati del vecchio LouvorJA: prima le categorie, poi gli elementi.
 
+<img src="/img/docs-liturgy/liturgy-importar.png" alt="Importa liturgia" width="1280" height="800" loading="lazy">
+
 ## Come guadagno spazio sullo schermo?
 
 Il pannello laterale (riepilogo, orari e note) all’inizio è nascosto. Usa il pulsante a freccia sul lato: **Mostra riepilogo e note** apre il pannello e **Nascondi riepilogo e note** lo chiude. L’app ricorda la tua scelta.
+
+<img src="/img/docs-liturgy/liturgy-painel.png" alt="Mostra riepilogo e note" width="1280" height="800" loading="lazy">
+
+## Scorciatoie da tastiera
+
+| ⌨            | Liturgia del Culto                                 |
+| ------------ | -------------------------------------------------- |
+| `Ctrl+4`     | Liturgia del Culto                                 |
+| `Esc`        | ESC termina la proiezione                          |
+| `Ctrl+Alt+P` | Ctrl+Alt+P alterna con la schermata dell'operatore |
 
 ## E se qualcosa va storto?
 
@@ -74,3 +112,11 @@ Il pannello laterale (riepilogo, orari e note) all’inizio è nascosto. Usa il 
 - Per evitare modifiche durante il culto usa **Blocca modifica ed eliminazioni**; **Sblocca modifica ed eliminazioni** sblocca.
 - La rimozione e **Cancella liturgia** chiedono conferma e non si possono annullare. Esporta una copia prima di grandi modifiche.
 - File non trovato (liturgia da un altro computer): modifica l’elemento e seleziona di nuovo il file.
+
+### Blocca modifica ed eliminazioni
+
+<img src="/img/docs-liturgy/liturgy-bloquear.png" alt="Blocca modifica ed eliminazioni" width="1280" height="800" loading="lazy">
+
+### Cancella liturgia
+
+<img src="/img/docs-liturgy/liturgy-apagar.png" alt="Cancella liturgia" width="1280" height="800" loading="lazy">

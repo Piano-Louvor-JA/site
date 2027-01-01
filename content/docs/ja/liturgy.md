@@ -21,6 +21,12 @@ translation_review: pending-native
 
 その日が空で別の日に項目がある場合は、**礼拝順序を複製**でプログラムをコピーできます。
 
+<img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="礼拝の順序" width="1280" height="800" loading="lazy">
+
+### 新しい区分／区切り
+
+<img src="/img/docs-liturgy/liturgy-categoria.png" alt="新しい区分／区切り" width="1280" height="800" loading="lazy">
+
 ## どんな項目を追加できますか？
 
 | グループ     | 種類                                                                      |
@@ -32,16 +38,22 @@ translation_review: pending-native
 
 **音楽** の項目を追加または編集するとき、項目ウィンドウの **.slja を読み込む** ボタンで `.slja` ファイルを読み込めます。デスクトップアプリではファイルを画面へドラッグすることもできます。
 
+<img src="/img/docs-liturgy/liturgy-itens.png" alt="サブ項目を追加" width="1280" height="800" loading="lazy">
+
 ## 時刻はどう管理しますか？
 
 - 各カテゴリには**開始時刻**と**終了時刻**を設定できます。
 - **行事のまとめ**パネルで**実際の開始**と**予定終了**を設定すると、**推定終了**が表示されます。
 - カウントダウンには**カウントダウン開始**と**カウントダウン停止**を使います。
 
+<img src="/img/docs-liturgy/liturgy-horarios.png" alt="行事のまとめ" width="1280" height="800" loading="lazy">
+
 ## メモはどこに書きますか？
 
 - 項目：**メモと詳細**欄。
 - その日全体：サイドパネルの**本日の全体メモ**（チーム向け）。
+
+<img src="/img/docs-liturgy/liturgy-aviso.png" alt="本日の全体メモ" width="1280" height="800" loading="lazy">
 
 ## 実行と投影はどうしますか？
 
@@ -51,11 +63,25 @@ translation_review: pending-native
 
 礼拝前に画面、音声、ファイルを確認してください。ダウンロード済みの動画を除き、オンライン動画とサイトにはインターネットが必要です。
 
+### メモを投影
+
+<img src="/img/docs-liturgy/liturgy-projetar.png" alt="メモを投影" width="1280" height="800" loading="lazy">
+
+### 画像操作を開く
+
+<img src="/img/docs-liturgy/liturgy-controle.png" alt="画像操作を開く" width="1280" height="800" loading="lazy">
+
+### 完了にする
+
+<img src="/img/docs-liturgy/liturgy-concluir.png" alt="完了にする" width="1280" height="800" loading="lazy">
+
 ## 予定項目はどう使いますか？
 
 1. **予定項目**を開き、**新しいローテーション**を使います。
 2. 日付ごとの内容を登録するか、**四半期を貼り付け**を使います。**『味わい、見よ』（四半期を読み込む）** は Provai e Vede の動画をダウンロードします（インターネットが必要）。
 3. 式次第に**予定項目**の項目を追加すると、その日付の内容が自動で選ばれます。
+
+<img src="/img/docs-liturgy/liturgy-agendados.png" alt="予定項目" width="1280" height="800" loading="lazy">
 
 ## 読み込みと書き出しはどうしますか？
 
@@ -64,9 +90,21 @@ translation_review: pending-native
 - **.ja を読み込む**で旧 LouvorJA の式次第（`.ja` ファイル）を取り込みます。重複がある場合は**日を上書き**か**保持して新規追加**を選びます。
 - **予定項目を読み込む**は旧 LouvorJA の予定項目 XML ファイルを読みます。先にカテゴリ、次に項目のファイルを選びます。
 
+<img src="/img/docs-liturgy/liturgy-importar.png" alt="礼拝順序を読み込む" width="1280" height="800" loading="lazy">
+
 ## 画面を広く使うには？
 
 サイドパネル（概要・時刻・メモ）は最初は隠れています。横の矢印ボタンで操作します。**概要とメモを表示** で開き、**概要とメモを隠す** で閉じます。選んだ状態はアプリが記憶します。
+
+<img src="/img/docs-liturgy/liturgy-painel.png" alt="概要とメモを表示" width="1280" height="800" loading="lazy">
+
+## キーボードショートカット
+
+| ⌨            | 礼拝の順序                      |
+| ------------ | ------------------------------- |
+| `Ctrl+4`     | 礼拝の順序                      |
+| `Esc`        | ESC で投影を終了                |
+| `Ctrl+Alt+P` | Ctrl+Alt+P で操作画面と切り替え |
 
 ## うまくいかないときは？
 
@@ -74,3 +112,11 @@ translation_review: pending-native
 - 礼拝中の変更を防ぐには**編集・削除をロック**を使います。**編集・削除のロックを解除**で解除します。
 - 項目の削除と**礼拝順序を空にする**は確認を求め、元に戻せません。大きな変更の前に書き出してください。
 - ファイルが見つからない（別のパソコンの式次第）：項目を編集してファイルを選び直します。
+
+### 編集・削除をロック
+
+<img src="/img/docs-liturgy/liturgy-bloquear.png" alt="編集・削除をロック" width="1280" height="800" loading="lazy">
+
+### 礼拝順序を空にする
+
+<img src="/img/docs-liturgy/liturgy-apagar.png" alt="礼拝順序を空にする" width="1280" height="800" loading="lazy">
