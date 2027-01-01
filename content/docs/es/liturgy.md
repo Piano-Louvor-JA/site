@@ -12,6 +12,14 @@ translation_review: pending-native
 
 La pantalla **Liturgia** organiza el orden del culto y ejecuta cada momento a su hora. Todo se guarda automáticamente en la computadora.
 
+> **Sobre las capturas:** muestran la interfaz en portugués; los nombres de los botones en el texto siguen el idioma de la aplicación.
+
+## Antes de empezar
+
+- Tenga PIANO LouvorJA de escritorio abierto en la pantalla **Liturgia del Culto** (`Ctrl+4`).
+- Guarde en este equipo los archivos que va a usar (videos, audios, imágenes, PDF y presentaciones).
+- Para proyectar, conecte el proyector o TV como pantalla extendida. Los elementos en línea necesitan internet.
+
 ## ¿Cómo armar el orden del culto?
 
 1. Elige el día en las pestañas, o **Personalizada** para un culto especial (créalo con **Nueva liturgia personalizada**).
@@ -24,6 +32,12 @@ Si el día está vacío y otro día tiene elementos, **Clonar Liturgia** copia e
 <img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="Liturgia del Culto" width="1280" height="800" loading="lazy">
 
 ### Nueva Categoría/Separador
+
+1. Haga clic en **Añadir Categoría/Separador**; se abre la ventana **Nueva Categoría/Separador**.
+2. Complete **Nombre del momento de la programación** y **Hora de Inicio**; **Hora de finalización** es opcional.
+3. Haga clic en **Añadir**.
+
+Resultado: la categoría aparece en la lista con su horario, lista para recibir elementos.
 
 <img src="/img/docs-liturgy/liturgy-categoria.png" alt="Nueva Categoría/Separador" width="1280" height="800" loading="lazy">
 
@@ -65,13 +79,27 @@ Prueba pantallas, audio y archivos antes del culto. Los videos y sitios en líne
 
 ### Proyectar anotación
 
+1. En el elemento de anotación, haga clic en **Proyectar anotación** (flecha).
+2. Para terminar, haga clic en **Detener proyección de la anotación** o pulse `Esc`.
+
+Resultado: el texto aparece en las pantallas extendidas. Sin pantalla extendida, se abre una vista previa en la propia aplicación, que se cierra con **Cerrar**.
+
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Proyectar anotación" width="1280" height="800" loading="lazy">
 
 ### Abrir control de imágenes
 
-<img src="/img/docs-liturgy/liturgy-controle.png" alt="Abrir control de imágenes" width="1280" height="800" loading="lazy">
+1. En el elemento de imágenes, haga clic en **Abrir control de imágenes**.
+2. Use las flechas de la ventana de control para retroceder o avanzar las imágenes.
+3. Haga clic en el botón naranja con una flecha para proyectar; si hace falta, elija antes las pantallas en el icono de monitor.
+
+Resultado: la imagen actual aparece en las pantallas elegidas y el contador muestra la posición.
 
 ### Marcar como completado
+
+1. Marque la casilla a la izquierda del elemento (**Marcar como completado**). En una categoría, esto marca todos sus elementos.
+2. Para usarlo de nuevo, desmarque la casilla (**Marcar como pendiente**).
+
+Resultado: el elemento muestra **Completado** y sus botones de abrir quedan desactivados hasta volver a pendiente.
 
 <img src="/img/docs-liturgy/liturgy-concluir.png" alt="Marcar como completado" width="1280" height="800" loading="lazy">
 
@@ -100,11 +128,11 @@ El panel lateral (resumen, horarios y notas) empieza oculto. Usa el botón de fl
 
 ## Atajos de teclado
 
-| ⌨            | Liturgia del Culto                              |
-| ------------ | ----------------------------------------------- |
-| `Ctrl+4`     | Liturgia del Culto                              |
-| `Esc`        | ESC termina la proyección                       |
-| `Ctrl+Alt+P` | Ctrl+Alt+P alterna con la pantalla del operador |
+| Atajo        | Acción                                                  | Observación                               |
+| ------------ | ------------------------------------------------------- | ----------------------------------------- |
+| `Ctrl+4`     | Abrir la pantalla **Liturgia del Culto**                | Desde cualquier pantalla de la aplicación |
+| `Esc`        | Terminar la proyección                                  | Durante la proyección                     |
+| `Ctrl+Alt+P` | Alternar entre la proyección y la pantalla del operador | Durante la proyección                     |
 
 ## ¿Y si algo sale mal?
 
@@ -115,8 +143,18 @@ El panel lateral (resumen, horarios y notas) empieza oculto. Usa el botón de fl
 
 ### Bloquear edición y eliminaciones
 
+1. Con elementos en el día, haga clic en el candado, **Bloquear edición y eliminaciones**.
+2. Para liberar, haga clic en el mismo candado, **Desbloquear edición y eliminaciones**.
+
+Resultado: los botones de editar, duplicar y eliminar desaparecen y **Borrar liturgia** queda desactivado en ese día.
+
 <img src="/img/docs-liturgy/liturgy-bloquear.png" alt="Bloquear edición y eliminaciones" width="1280" height="800" loading="lazy">
 
 ### Borrar liturgia
+
+1. Elija el día y haga clic en **Borrar liturgia**.
+2. En la confirmación, haga clic en **Eliminar** (o **Cancelar** para desistir).
+
+Resultado: solo se borra el día elegido y aparece **Liturgia vacía**.
 
 <img src="/img/docs-liturgy/liturgy-apagar.png" alt="Borrar liturgia" width="1280" height="800" loading="lazy">

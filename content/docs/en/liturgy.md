@@ -11,6 +11,14 @@ toc: true
 
 The **Liturgy** screen organizes the service order and runs each moment at the right time. Everything is saved automatically on the computer.
 
+> **About the screenshots:** they show the interface in Portuguese; the button names in the text follow the app language.
+
+## Before you start
+
+- Have PIANO LouvorJA for desktop open on the **Service Liturgy** screen (`Ctrl+4`).
+- Keep the files you will use (videos, audio, images, PDFs and presentations) on this computer.
+- To project, connect the projector or TV as an extended screen. Online items need internet.
+
 ## How do I build the service order?
 
 1. Pick the weekday in the tabs, or **Custom** for a special service (create it with **New custom liturgy**).
@@ -23,6 +31,12 @@ If the day is empty and another day has items, **Clone Liturgy** copies that pro
 <img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="Service Liturgy" width="1280" height="800" loading="lazy">
 
 ### New Category/Divider
+
+1. Click **Add Category/Divider**; the **New Category/Divider** window opens.
+2. Fill in **Program moment name** and **Start Time**; **End Time** is optional.
+3. Click **Add**.
+
+Result: the category appears in the list with its time, ready to receive items.
 
 <img src="/img/docs-liturgy/liturgy-categoria.png" alt="New Category/Divider" width="1280" height="800" loading="lazy">
 
@@ -64,13 +78,27 @@ Test screens, audio and files before the service. Online videos and sites need i
 
 ### Project note
 
+1. On the annotation item, click **Project note** (arrow).
+2. To end it, click **Stop note projection** or press `Esc`.
+
+Result: the text appears on the extended screens. Without an extended screen, a preview opens inside the app, which you end with **Close**.
+
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Project note" width="1280" height="800" loading="lazy">
 
 ### Open image control
 
-<img src="/img/docs-liturgy/liturgy-controle.png" alt="Open image control" width="1280" height="800" loading="lazy">
+1. On the images item, click **Open image control**.
+2. Use the arrows in the control window to move back or forward through the images.
+3. Click the orange arrow button to project; if needed, first pick the screens in the monitor icon.
+
+Result: the current image appears on the chosen screens and the counter shows its position.
 
 ### Mark as done
+
+1. Tick the box to the left of the item (**Mark as done**). On a category, this ticks all of its items.
+2. To use it again, untick the box (**Mark as pending**).
+
+Result: the item shows **Done** and its open buttons stay disabled until it is pending again.
 
 <img src="/img/docs-liturgy/liturgy-concluir.png" alt="Mark as done" width="1280" height="800" loading="lazy">
 
@@ -99,11 +127,11 @@ The side panel (summary, times and notes) starts hidden. Use the arrow button at
 
 ## Keyboard shortcuts
 
-| ⌨            | Service Liturgy                              |
-| ------------ | -------------------------------------------- |
-| `Ctrl+4`     | Service Liturgy                              |
-| `Esc`        | ESC ends the projection                      |
-| `Ctrl+Alt+P` | Ctrl+Alt+P switches with the operator screen |
+| Shortcut     | Action                                                | Note                       |
+| ------------ | ----------------------------------------------------- | -------------------------- |
+| `Ctrl+4`     | Open the **Service Liturgy** screen                   | From any screen in the app |
+| `Esc`        | End the projection                                    | While projecting           |
+| `Ctrl+Alt+P` | Switch between the projection and the operator screen | While projecting           |
 
 ## What if something goes wrong?
 
@@ -114,8 +142,18 @@ The side panel (summary, times and notes) starts hidden. Use the arrow button at
 
 ### Lock editing and deletions
 
+1. With items on the day, click the padlock, **Lock editing and deletions**.
+2. To release, click the same padlock, **Unlock editing and deletions**.
+
+Result: the edit, duplicate and remove buttons disappear and **Clear liturgy** is disabled for this day.
+
 <img src="/img/docs-liturgy/liturgy-bloquear.png" alt="Lock editing and deletions" width="1280" height="800" loading="lazy">
 
 ### Clear liturgy
+
+1. Pick the day and click **Clear liturgy**.
+2. In the confirmation, click **Remove** (or **Cancel** to give up).
+
+Result: only the chosen day is cleared and **Empty liturgy** is shown.
 
 <img src="/img/docs-liturgy/liturgy-apagar.png" alt="Clear liturgy" width="1280" height="800" loading="lazy">

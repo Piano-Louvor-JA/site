@@ -12,6 +12,14 @@ translation_review: pending-native
 
 La schermata **Liturgia** organizza l’ordine del culto e avvia ogni momento al momento giusto. Tutto viene salvato automaticamente sul computer.
 
+> **Sulle schermate:** mostrano l'interfaccia in portoghese; i nomi dei pulsanti nel testo seguono la lingua dell'app.
+
+## Prima di iniziare
+
+- Apri PIANO LouvorJA per computer nella schermata **Liturgia del Culto** (`Ctrl+4`).
+- Tieni su questo computer i file da usare (video, audio, immagini, PDF e presentazioni).
+- Per proiettare, collega il proiettore o la TV come schermo esteso. Gli elementi online richiedono internet.
+
 ## Come preparo l’ordine del culto?
 
 1. Scegli il giorno nelle schede, oppure **Personalizzata** per un culto speciale (crealo con **Nuova liturgia personalizzata**).
@@ -24,6 +32,12 @@ Se il giorno è vuoto e un altro ha elementi, **Clona Liturgia** copia quel prog
 <img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="Liturgia del Culto" width="1280" height="800" loading="lazy">
 
 ### Nuova Categoria/Separatore
+
+1. Fai clic su **Aggiungi Categoria/Separatore**; si apre la finestra **Nuova Categoria/Separatore**.
+2. Compila **Nome del momento del programma** e **Ora di inizio**; **Ora di fine** è facoltativo.
+3. Fai clic su **Aggiungi**.
+
+Risultato: la categoria compare nell'elenco con l'orario, pronta a ricevere elementi.
 
 <img src="/img/docs-liturgy/liturgy-categoria.png" alt="Nuova Categoria/Separatore" width="1280" height="800" loading="lazy">
 
@@ -65,13 +79,27 @@ Prova schermi, audio e file prima del culto. Video e siti online richiedono inte
 
 ### Proietta nota
 
+1. Nell'elemento di annotazione, fai clic su **Proietta nota** (freccia).
+2. Per terminare, fai clic su **Ferma proiezione nota** o premi `Esc`.
+
+Risultato: il testo compare sugli schermi estesi. Senza schermo esteso si apre un'anteprima nell'app, che chiudi con **Chiudi**.
+
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Proietta nota" width="1280" height="800" loading="lazy">
 
 ### Apri controllo immagini
 
-<img src="/img/docs-liturgy/liturgy-controle.png" alt="Apri controllo immagini" width="1280" height="800" loading="lazy">
+1. Nell'elemento delle immagini, fai clic su **Apri controllo immagini**.
+2. Usa le frecce della finestra di controllo per tornare indietro o avanzare tra le immagini.
+3. Fai clic sul pulsante arancione con una freccia per proiettare; se serve, scegli prima gli schermi dall'icona del monitor.
+
+Risultato: l'immagine corrente compare sugli schermi scelti e il contatore mostra la posizione.
 
 ### Segna come completato
+
+1. Spunta la casella a sinistra dell'elemento (**Segna come completato**). Su una categoria, spunta tutti i suoi elementi.
+2. Per usarlo di nuovo, togli la spunta (**Segna come in sospeso**).
+
+Risultato: l'elemento mostra **Completato** e i pulsanti di apertura restano disattivati finché non torna in sospeso.
 
 <img src="/img/docs-liturgy/liturgy-concluir.png" alt="Segna come completato" width="1280" height="800" loading="lazy">
 
@@ -100,11 +128,11 @@ Il pannello laterale (riepilogo, orari e note) all’inizio è nascosto. Usa il 
 
 ## Scorciatoie da tastiera
 
-| ⌨            | Liturgia del Culto                                 |
-| ------------ | -------------------------------------------------- |
-| `Ctrl+4`     | Liturgia del Culto                                 |
-| `Esc`        | ESC termina la proiezione                          |
-| `Ctrl+Alt+P` | Ctrl+Alt+P alterna con la schermata dell'operatore |
+| Scorciatoia  | Azione                                            | Nota                            |
+| ------------ | ------------------------------------------------- | ------------------------------- |
+| `Ctrl+4`     | Aprire la schermata **Liturgia del Culto**        | Da qualsiasi schermata dell'app |
+| `Esc`        | Terminare la proiezione                           | Durante la proiezione           |
+| `Ctrl+Alt+P` | Alternare tra proiezione e schermo dell'operatore | Durante la proiezione           |
 
 ## E se qualcosa va storto?
 
@@ -115,8 +143,18 @@ Il pannello laterale (riepilogo, orari e note) all’inizio è nascosto. Usa il 
 
 ### Blocca modifica ed eliminazioni
 
+1. Con elementi nel giorno, fai clic sul lucchetto, **Blocca modifica ed eliminazioni**.
+2. Per sbloccare, fai clic sullo stesso lucchetto, **Sblocca modifica ed eliminazioni**.
+
+Risultato: i pulsanti di modifica, duplicazione e rimozione scompaiono e **Cancella liturgia** è disattivato per quel giorno.
+
 <img src="/img/docs-liturgy/liturgy-bloquear.png" alt="Blocca modifica ed eliminazioni" width="1280" height="800" loading="lazy">
 
 ### Cancella liturgia
+
+1. Scegli il giorno e fai clic su **Cancella liturgia**.
+2. Nella conferma, fai clic su **Rimuovi** (o **Annulla** per rinunciare).
+
+Risultato: viene cancellato solo il giorno scelto e compare **Liturgia vuota**.
 
 <img src="/img/docs-liturgy/liturgy-apagar.png" alt="Cancella liturgia" width="1280" height="800" loading="lazy">

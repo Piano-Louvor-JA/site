@@ -29,8 +29,8 @@ def click(title: str, nth: int = 0) -> str:
 
 
 PANEL = "(()=>{const b=document.querySelector('.liturgy-view__sidebar-toggle');if(b.getAttribute('aria-expanded')!=='true')b.click()})()"
-# passos cujo print é de outra janela do app (projeção / controle)
-WINDOWS = {"projetar": "local-text-player", "controle": "image-control-bar.html"}
+# passos cujo print é de outra janela do app (projeção)
+WINDOWS = {"projetar": "local-text-player"}
 
 # passo -> (ações, texto que PRECISA estar na tela na hora do print)
 STEPS = {
@@ -53,7 +53,6 @@ STEPS = {
     "bloquear": ([click("Bloquear edição e exclusões")], "Liturgia do Culto"),
     "apagar": ([click("Apagar liturgia")], "Deseja apagar toda a liturgia"),
     "agendados": ([click("Itens Agendados")], "Nova programação"),
-    "controle": ([click("Abrir controle das imagens")], "Fotos da semana"),
     "importar": (["IMPORT"], "Substituir"),
 }
 

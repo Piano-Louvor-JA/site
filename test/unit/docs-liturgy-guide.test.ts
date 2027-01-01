@@ -11,6 +11,24 @@ const shape = (md: string) => ({
   rows: md.match(/^\|.*\|$/gm)?.length,
 })
 
+const BEFORE: Record<string, string> = {
+  'pt-BR': 'Antes de começar',
+  en: 'Before you start',
+  es: 'Antes de empezar',
+  fr: 'Avant de commencer',
+  it: 'Prima di iniziare',
+  nl: 'Voordat je begint',
+  pl: 'Zanim zaczniesz',
+  ru: 'Перед началом',
+  uk: 'Перед початком',
+  tr: 'Başlamadan önce',
+  ar: 'قبل أن تبدأ',
+  hi: 'शुरू करने से पहले',
+  ja: '始める前に',
+  ko: '시작하기 전에',
+  zh: '开始之前',
+}
+
 describe('guia da Liturgia — 15 idiomas', () => {
   it('cobre 15 locales', () => expect(LOCALES).toHaveLength(15))
 
@@ -28,10 +46,19 @@ describe('guia da Liturgia — 15 idiomas', () => {
 
     // cada print existe no repo e aparece em todos os idiomas
     const imgs = [...md.matchAll(/src="(\/img\/docs-liturgy\/[^"]+)"/g)].map((m) => m[1]!)
-    expect(imgs).toHaveLength(13)
+    expect(imgs).toHaveLength(12)
     for (const src of imgs)
       expect(existsSync(resolve(process.cwd(), `public${src}`)), src).toBe(true)
     expect(md).not.toMatch(/\{\w+\}/)
+    // pré-requisitos abrem o guia, logo após a nota sobre o idioma dos prints
+    expect(/^## (.*)$/m.exec(md)![1]).toBe(BEFORE[l])
+    expect(md.split(/^## /m)[0]).toMatch(/^> \*\*/m)
+    // nenhuma seção só com título e print
+    const empty = md
+      .split(/^(?=#{1,3} )/m)
+      .slice(1)
+      .filter((sec) => !sec.replace(/^#.*$|<img[^>]*>/gm, '').trim())
+    expect(empty).toEqual([])
     // CommonMark: ** entre pontuação e letra não fecha o negrito (sai literal em ja/ko/zh)
     const bolds = md.match(/\*\*[^*\n]+\*\*[\p{L}\p{N}]?/gu) ?? []
     expect(bolds.filter((b) => /\p{P}\*\*[\p{L}\p{N}]$/u.test(b))).toEqual([])

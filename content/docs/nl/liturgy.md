@@ -12,6 +12,14 @@ translation_review: pending-native
 
 Het scherm **Liturgie** regelt de orde van dienst en start elk onderdeel op het juiste moment. Alles wordt automatisch op de computer bewaard.
 
+> **Over de schermafbeeldingen:** ze tonen de interface in het Portugees; de knopnamen in de tekst volgen de taal van de app.
+
+## Voordat je begint
+
+- Open PIANO LouvorJA voor de computer op het scherm **Eredienstliturgie** (`Ctrl+4`).
+- Zet de bestanden die je gebruikt (video's, audio, afbeeldingen, PDF's en presentaties) op deze computer.
+- Sluit om te projecteren de beamer of tv aan als uitgebreid scherm. Online items hebben internet nodig.
+
 ## Hoe stel ik de orde van dienst samen?
 
 1. Kies de dag in de tabbladen, of **Aangepast** voor een bijzondere dienst (maak die met **Nieuwe aangepaste liturgie**).
@@ -24,6 +32,12 @@ Is de dag leeg en heeft een andere dag items, dan kopieert **Liturgie klonen** d
 <img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="Eredienstliturgie" width="1280" height="800" loading="lazy">
 
 ### Nieuwe Categorie/Scheidingsteken
+
+1. Klik op **Categorie/Scheidingsteken toevoegen**; het venster **Nieuwe Categorie/Scheidingsteken** opent.
+2. Vul **Naam van het programmamoment** en **Begintijd** in; **Eindtijd** is optioneel.
+3. Klik op **Toevoegen**.
+
+Resultaat: de categorie staat met tijd in de lijst, klaar om items te ontvangen.
 
 <img src="/img/docs-liturgy/liturgy-categoria.png" alt="Nieuwe Categorie/Scheidingsteken" width="1280" height="800" loading="lazy">
 
@@ -65,13 +79,27 @@ Test schermen, geluid en bestanden vóór de dienst. Online video’s en sites v
 
 ### Notitie projecteren
 
+1. Klik bij het notitie-item op **Notitie projecteren** (pijl).
+2. Klik om te stoppen op **Notitieprojectie stoppen** of druk op `Esc`.
+
+Resultaat: de tekst verschijnt op de uitgebreide schermen. Zonder uitgebreid scherm opent een voorbeeld in de app, dat je sluit met **Sluiten**.
+
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Notitie projecteren" width="1280" height="800" loading="lazy">
 
 ### Afbeeldingsbediening openen
 
-<img src="/img/docs-liturgy/liturgy-controle.png" alt="Afbeeldingsbediening openen" width="1280" height="800" loading="lazy">
+1. Klik bij het afbeeldingen-item op **Afbeeldingsbediening openen**.
+2. Gebruik de pijlen in het bedieningsvenster om terug of vooruit te gaan.
+3. Klik op de oranje knop met een pijl om te projecteren; kies zo nodig eerst de schermen via het monitorpictogram.
+
+Resultaat: de huidige afbeelding verschijnt op de gekozen schermen en de teller toont de positie.
 
 ### Markeren als voltooid
+
+1. Vink het vakje links van het item aan (**Markeren als voltooid**). Bij een categorie vink je al haar items aan.
+2. Vink het uit om het opnieuw te gebruiken (**Markeren als in afwachting**).
+
+Resultaat: het item toont **Voltooid** en de openknoppen blijven uitgeschakeld tot het weer in afwachting is.
 
 <img src="/img/docs-liturgy/liturgy-concluir.png" alt="Markeren als voltooid" width="1280" height="800" loading="lazy">
 
@@ -100,11 +128,11 @@ Het zijpaneel (overzicht, tijden en notities) is eerst verborgen. Gebruik de pij
 
 ## Sneltoetsen
 
-| ⌨            | Eredienstliturgie                           |
-| ------------ | ------------------------------------------- |
-| `Ctrl+4`     | Eredienstliturgie                           |
-| `Esc`        | ESC beëindigt projectie                     |
-| `Ctrl+Alt+P` | Ctrl+Alt+P wisselt met het bedieningsscherm |
+| Sneltoets    | Actie                                       | Opmerking                  |
+| ------------ | ------------------------------------------- | -------------------------- |
+| `Ctrl+4`     | Het scherm **Eredienstliturgie** openen     | Vanaf elk scherm in de app |
+| `Esc`        | Projectie beëindigen                        | Tijdens de projectie       |
+| `Ctrl+Alt+P` | Wisselen tussen projectie en operatorscherm | Tijdens de projectie       |
 
 ## Wat als er iets misgaat?
 
@@ -115,8 +143,18 @@ Het zijpaneel (overzicht, tijden en notities) is eerst verborgen. Gebruik de pij
 
 ### Bewerken en verwijderen vergrendelen
 
+1. Klik bij een dag met items op het hangslot, **Bewerken en verwijderen vergrendelen**.
+2. Klik op hetzelfde hangslot om vrij te geven, **Bewerken en verwijderen ontgrendelen**.
+
+Resultaat: de knoppen voor bewerken, dupliceren en verwijderen verdwijnen en **Liturgie wissen** is uitgeschakeld voor die dag.
+
 <img src="/img/docs-liturgy/liturgy-bloquear.png" alt="Bewerken en verwijderen vergrendelen" width="1280" height="800" loading="lazy">
 
 ### Liturgie wissen
+
+1. Kies de dag en klik op **Liturgie wissen**.
+2. Klik in de bevestiging op **Verwijderen** (of **Annuleren** om af te zien).
+
+Resultaat: alleen de gekozen dag wordt gewist en **Lege liturgie** verschijnt.
 
 <img src="/img/docs-liturgy/liturgy-apagar.png" alt="Liturgie wissen" width="1280" height="800" loading="lazy">

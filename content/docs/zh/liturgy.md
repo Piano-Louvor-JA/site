@@ -12,6 +12,14 @@ translation_review: pending-native
 
 **崇拜程序**页面用于编排崇拜顺序，并在合适的时间执行每个环节。所有内容都会自动保存在电脑上。
 
+> **关于截图:** 截图中的界面为葡萄牙语；正文中的按钮名称与应用语言一致。
+
+## 开始之前
+
+- 在电脑版 PIANO LouvorJA 中打开 **崇拜礼仪** 界面（`Ctrl+4`）。
+- 将要使用的文件（视频、音频、图片、PDF 和演示文稿）保存在这台电脑上。
+- 投影前请将投影仪或电视连接为扩展屏幕。在线项目需要联网。
+
 ## 如何编排崇拜顺序？
 
 1. 在标签页中选择星期几；特别聚会请选择**自定义**（用**新建自定义礼仪**创建）。
@@ -24,6 +32,12 @@ translation_review: pending-native
 <img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="崇拜礼仪" width="1280" height="800" loading="lazy">
 
 ### 新建分类/分隔
+
+1. 点击 **添加分类/分隔**，打开 **新建分类/分隔** 窗口。
+2. 填写 **程序环节名称** 和 **开始时间**；**结束时间** 为选填。
+3. 点击 **添加**。
+
+结果: 分类连同时间显示在列表中，可以向其中添加项目。
 
 <img src="/img/docs-liturgy/liturgy-categoria.png" alt="新建分类/分隔" width="1280" height="800" loading="lazy">
 
@@ -65,13 +79,27 @@ translation_review: pending-native
 
 ### 投影备注
 
+1. 在备注项目上点击 **投影备注**（箭头）。
+2. 要结束，请点击 **停止备注投影** 或按 `Esc`。
+
+结果: 文字显示在扩展屏幕上。没有扩展屏幕时，应用内会打开预览，点击 **关闭** 关闭。
+
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="投影备注" width="1280" height="800" loading="lazy">
 
 ### 打开图片控制
 
-<img src="/img/docs-liturgy/liturgy-controle.png" alt="打开图片控制" width="1280" height="800" loading="lazy">
+1. 在图片项目上点击 **打开图片控制**。
+2. 用控制窗口中的箭头向前或向后切换图片。
+3. 点击带箭头的橙色按钮进行投影；如有需要，先用显示器图标选择屏幕。
+
+结果: 当前图片显示在所选屏幕上，计数器显示其位置。
 
 ### 标记完成
+
+1. 勾选项目左侧的复选框（**标记完成**）。勾选分类会同时勾选其中所有项目。
+2. 要再次使用，请取消勾选（**标记待办**）。
+
+结果: 项目显示 **完成**，在改回待办之前，其打开按钮不可用。
 
 <img src="/img/docs-liturgy/liturgy-concluir.png" alt="标记完成" width="1280" height="800" loading="lazy">
 
@@ -100,11 +128,11 @@ translation_review: pending-native
 
 ## 键盘快捷键
 
-| ⌨            | 崇拜礼仪                    |
-| ------------ | --------------------------- |
-| `Ctrl+4`     | 崇拜礼仪                    |
-| `Esc`        | ESC 结束投影                |
-| `Ctrl+Alt+P` | Ctrl+Alt+P 与操作员屏幕切换 |
+| 快捷键       | 操作                       | 说明             |
+| ------------ | -------------------------- | ---------------- |
+| `Ctrl+4`     | 打开 **崇拜礼仪** 界面     | 在应用的任意界面 |
+| `Esc`        | 结束投影                   | 投影时           |
+| `Ctrl+Alt+P` | 在投影与操作员屏幕之间切换 | 投影时           |
 
 ## 出现问题怎么办？
 
@@ -115,8 +143,18 @@ translation_review: pending-native
 
 ### 锁定编辑和删除
 
+1. 当天有项目时，点击锁形按钮 **锁定编辑和删除**。
+2. 要解除，请点击同一个锁形按钮 **解锁编辑和删除**。
+
+结果: 编辑、复制和删除按钮消失，当天的 **清空礼仪** 不可用。
+
 <img src="/img/docs-liturgy/liturgy-bloquear.png" alt="锁定编辑和删除" width="1280" height="800" loading="lazy">
 
 ### 清空礼仪
+
+1. 选择日期并点击 **清空礼仪**。
+2. 在确认框中点击 **删除**（放弃则点击 **取消**）。
+
+结果: 只清空所选日期，并显示 **礼仪为空**。
 
 <img src="/img/docs-liturgy/liturgy-apagar.png" alt="清空礼仪" width="1280" height="800" loading="lazy">

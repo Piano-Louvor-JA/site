@@ -12,6 +12,14 @@ translation_review: pending-native
 
 Ekran **Liturgia** porządkuje przebieg nabożeństwa i uruchamia każdy punkt we właściwym czasie. Wszystko zapisuje się automatycznie na komputerze.
 
+> **O zrzutach ekranu:** pokazują interfejs po portugalsku; nazwy przycisków w tekście są zgodne z językiem aplikacji.
+
+## Zanim zaczniesz
+
+- Otwórz PIANO LouvorJA na komputerze na ekranie **Liturgia nabożeństwa** (`Ctrl+4`).
+- Trzymaj na tym komputerze pliki, których użyjesz (filmy, dźwięki, obrazy, PDF i prezentacje).
+- Aby wyświetlać, podłącz projektor lub telewizor jako ekran rozszerzony. Elementy online wymagają internetu.
+
 ## Jak ułożyć porządek nabożeństwa?
 
 1. Wybierz dzień na kartach lub **Własna** dla nabożeństwa specjalnego (utwórz je przez **Nowa własna liturgia**).
@@ -24,6 +32,12 @@ Jeśli dzień jest pusty, a inny ma elementy, **Klonuj liturgię** skopiuje ten 
 <img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="Liturgia nabożeństwa" width="1280" height="800" loading="lazy">
 
 ### Nowa kategoria/separator
+
+1. Kliknij **Dodaj kategorię/separator**; otworzy się okno **Nowa kategoria/separator**.
+2. Wypełnij **Nazwa momentu programu** i **Godzina rozpoczęcia**; **Godzina zakończenia** jest opcjonalne.
+3. Kliknij **Dodaj**.
+
+Wynik: kategoria pojawi się na liście z godziną, gotowa na elementy.
 
 <img src="/img/docs-liturgy/liturgy-categoria.png" alt="Nowa kategoria/separator" width="1280" height="800" loading="lazy">
 
@@ -65,13 +79,27 @@ Przed nabożeństwem sprawdź ekrany, dźwięk i pliki. Filmy i strony online wy
 
 ### Wyświetl notatkę
 
+1. Przy elemencie z notatką kliknij **Wyświetl notatkę** (strzałka).
+2. Aby zakończyć, kliknij **Zatrzymaj projekcję notatki** lub naciśnij `Esc`.
+
+Wynik: tekst pojawi się na ekranach rozszerzonych. Bez ekranu rozszerzonego otworzy się podgląd w aplikacji, który zamkniesz przyciskiem **Zamknij**.
+
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Wyświetl notatkę" width="1280" height="800" loading="lazy">
 
 ### Otwórz sterowanie obrazami
 
-<img src="/img/docs-liturgy/liturgy-controle.png" alt="Otwórz sterowanie obrazami" width="1280" height="800" loading="lazy">
+1. Przy elemencie z obrazami kliknij **Otwórz sterowanie obrazami**.
+2. Strzałkami w oknie sterowania cofaj lub przewijaj obrazy.
+3. Kliknij pomarańczowy przycisk ze strzałką, aby wyświetlić; w razie potrzeby najpierw wybierz ekrany ikoną monitora.
+
+Wynik: bieżący obraz pojawi się na wybranych ekranach, a licznik pokaże pozycję.
 
 ### Oznacz jako ukończone
+
+1. Zaznacz pole po lewej stronie elementu (**Oznacz jako ukończone**). W kategorii zaznacza to wszystkie jej elementy.
+2. Aby użyć go ponownie, odznacz pole (**Oznacz jako oczekujące**).
+
+Wynik: element pokazuje **Ukończono**, a przyciski otwierania są wyłączone, dopóki nie wróci do oczekujących.
 
 <img src="/img/docs-liturgy/liturgy-concluir.png" alt="Oznacz jako ukończone" width="1280" height="800" loading="lazy">
 
@@ -100,11 +128,11 @@ Panel boczny (podsumowanie, godziny i notatki) jest na początku ukryty. Użyj p
 
 ## Skróty klawiszowe
 
-| ⌨            | Liturgia nabożeństwa                     |
-| ------------ | ---------------------------------------- |
-| `Ctrl+4`     | Liturgia nabożeństwa                     |
-| `Esc`        | ESC kończy projekcję                     |
-| `Ctrl+Alt+P` | Ctrl+Alt+P przełącza z ekranem operatora |
+| Skrót        | Działanie                                         | Uwaga                        |
+| ------------ | ------------------------------------------------- | ---------------------------- |
+| `Ctrl+4`     | Otwarcie ekranu **Liturgia nabożeństwa**          | Z dowolnego ekranu aplikacji |
+| `Esc`        | Zakończenie projekcji                             | Podczas projekcji            |
+| `Ctrl+Alt+P` | Przełączanie między projekcją a ekranem operatora | Podczas projekcji            |
 
 ## Co, jeśli coś pójdzie źle?
 
@@ -115,8 +143,18 @@ Panel boczny (podsumowanie, godziny i notatki) jest na początku ukryty. Użyj p
 
 ### Zablokuj edycję i usuwanie
 
+1. Gdy dzień ma elementy, kliknij kłódkę, **Zablokuj edycję i usuwanie**.
+2. Aby odblokować, kliknij tę samą kłódkę, **Odblokuj edycję i usuwanie**.
+
+Wynik: przyciski edycji, powielania i usuwania znikają, a **Wyczyść liturgię** jest wyłączone dla tego dnia.
+
 <img src="/img/docs-liturgy/liturgy-bloquear.png" alt="Zablokuj edycję i usuwanie" width="1280" height="800" loading="lazy">
 
 ### Wyczyść liturgię
+
+1. Wybierz dzień i kliknij **Wyczyść liturgię**.
+2. W potwierdzeniu kliknij **Usuń** (lub **Anuluj**, aby zrezygnować).
+
+Wynik: usunięty zostanie tylko wybrany dzień i pojawi się **Pusta liturgia**.
 
 <img src="/img/docs-liturgy/liturgy-apagar.png" alt="Wyczyść liturgię" width="1280" height="800" loading="lazy">

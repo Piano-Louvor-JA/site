@@ -11,6 +11,14 @@ toc: true
 
 A tela **Liturgia** organiza a ordem do culto e executa cada momento na hora certa. Tudo é salvo automaticamente no computador.
 
+> **Sobre as capturas:** elas mostram a interface em português; os nomes dos botões no texto seguem o idioma do aplicativo.
+
+## Antes de começar
+
+- Tenha o PIANO LouvorJA para computador aberto na tela **Liturgia do Culto** (`Ctrl+4`).
+- Deixe neste computador os arquivos que vai usar (vídeos, áudios, imagens, PDF e apresentações).
+- Para projetar, conecte o projetor ou TV como tela estendida. Itens online precisam de internet.
+
 ## Como montar a ordem do culto?
 
 1. Escolha o dia da semana nas abas, ou **Avulsa** para um culto especial (crie com **Nova liturgia avulsa**).
@@ -23,6 +31,12 @@ Se o dia estiver vazio e outro dia já tiver itens, **Clonar Liturgia** copia a 
 <img src="/img/docs-liturgy/liturgy-visao-geral.png" alt="Liturgia do Culto" width="1280" height="800" loading="lazy">
 
 ### Nova Categoria/Separador
+
+1. Clique em **Adicionar Categoria/Separador**; abre a janela **Nova Categoria/Separador**.
+2. Preencha **Nome do momento da programação** e **Hora de Início**; **Hora término** é opcional.
+3. Clique em **Adicionar**.
+
+Resultado: a categoria aparece na lista com o horário, pronta para receber itens.
 
 <img src="/img/docs-liturgy/liturgy-categoria.png" alt="Nova Categoria/Separador" width="1280" height="800" loading="lazy">
 
@@ -64,13 +78,27 @@ Teste telas, áudio e arquivos antes do culto. Vídeos e sites online dependem d
 
 ### Projetar anotação
 
+1. No item de anotação, clique em **Projetar anotação** (seta).
+2. Para encerrar, clique em **Parar projeção da anotação** ou tecle `Esc`.
+
+Resultado: o texto aparece nas telas estendidas. Sem tela estendida, abre uma pré-visualização no próprio app, que você encerra em **Fechar**.
+
 <img src="/img/docs-liturgy/liturgy-projetar.png" alt="Projetar anotação" width="1280" height="800" loading="lazy">
 
 ### Abrir controle das imagens
 
-<img src="/img/docs-liturgy/liturgy-controle.png" alt="Abrir controle das imagens" width="1280" height="800" loading="lazy">
+1. No item de imagens, clique em **Abrir controle das imagens**.
+2. Use as setas da janela de controle para voltar ou avançar as imagens.
+3. Clique no botão laranja com uma seta para projetar; se precisar, escolha antes as telas no ícone de monitor.
+
+Resultado: a imagem atual aparece nas telas escolhidas e o contador mostra a posição.
 
 ### Marcar como concluído
+
+1. Marque a caixa à esquerda do item (**Marcar como concluído**). Na categoria, isso marca todos os itens dela.
+2. Para usar de novo, desmarque a caixa (**Marcar como pendente**).
+
+Resultado: o item mostra **Concluído** e seus botões de abrir ficam desativados até voltar a pendente.
 
 <img src="/img/docs-liturgy/liturgy-concluir.png" alt="Marcar como concluído" width="1280" height="800" loading="lazy">
 
@@ -99,11 +127,11 @@ O painel lateral (resumo, horários e notas) começa escondido. Use o botão de 
 
 ## Atalhos de teclado
 
-| ⌨            | Liturgia do Culto                         |
-| ------------ | ----------------------------------------- |
-| `Ctrl+4`     | Liturgia do Culto                         |
-| `Esc`        | ESC encerra a projeção                    |
-| `Ctrl+Alt+P` | Ctrl+Alt+P alterna com a tela do operador |
+| Atalho       | Ação                                           | Observação              |
+| ------------ | ---------------------------------------------- | ----------------------- |
+| `Ctrl+4`     | Abrir a tela **Liturgia do Culto**             | De qualquer tela do app |
+| `Esc`        | Encerrar a projeção                            | Durante a projeção      |
+| `Ctrl+Alt+P` | Alternar entre a projeção e a tela do operador | Durante a projeção      |
 
 ## E se algo der errado?
 
@@ -114,8 +142,18 @@ O painel lateral (resumo, horários e notas) começa escondido. Use o botão de 
 
 ### Bloquear edição e exclusões
 
+1. Com o dia já preenchido, clique no cadeado, **Bloquear edição e exclusões**.
+2. Para liberar, clique no mesmo cadeado, **Desbloquear edição e exclusões**.
+
+Resultado: os botões de editar, duplicar e remover somem e **Apagar liturgia** fica desativado neste dia.
+
 <img src="/img/docs-liturgy/liturgy-bloquear.png" alt="Bloquear edição e exclusões" width="1280" height="800" loading="lazy">
 
 ### Apagar liturgia
+
+1. Escolha o dia e clique em **Apagar liturgia**.
+2. Na confirmação, clique em **Remover** (ou **Cancelar** para desistir).
+
+Resultado: só o dia escolhido é apagado e aparece **Liturgia vazia**.
 
 <img src="/img/docs-liturgy/liturgy-apagar.png" alt="Apagar liturgia" width="1280" height="800" loading="lazy">
